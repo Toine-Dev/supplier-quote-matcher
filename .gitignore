@@ -1,10 +1,38 @@
 # Python-generated files
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
+
+# Secrets — never committed
+.env*
+!.env.example
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Editor settings: share only project settings and extension recommendations
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Local data and run artefacts
+*.db
+data/raw/
+mlruns/
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/settings.local.json
