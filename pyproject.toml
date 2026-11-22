@@ -7,7 +7,17 @@ authors = [
     { name = "Antoine Scarcella", email = "81959022+Toine-Dev@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-openai>=1.8.5",
+    "langgraph>=1.2.24",
+    "langsmith>=0.16.0",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pypdf>=7.1.1",
+]
 
 [project.scripts]
 supplier-quote-matcher = "supplier_quote_matcher:main"
@@ -15,3 +25,13 @@ supplier-quote-matcher = "supplier_quote_matcher:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
