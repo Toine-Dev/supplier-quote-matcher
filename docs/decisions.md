@@ -75,3 +75,26 @@ decision is marked *Superseded* and a new entry explains the change.
   data size, and less familiar to most client teams.
 - **Consequences:** Familiar to most maintainers; can be revisited if data
   volumes grow by orders of magnitude.
+
+## 006 — Postgres + pgvector for vector search
+- **Date:** 2026-11-23
+- **Status:** Accepted
+- **Context:** Quote lines are matched against a catalogue of a few thousand
+  products by semantic similarity, which means storing embeddings and
+  searching them by distance. The project also needs ordinary relational
+  data: catalogue rows, quote lines, match decisions and human approvals.
+- **Decision:** PostgreSQL 18 with the pgvector extension, run locally with
+  Docker Compose (`pgvector/pgvector:pg18`), with the data in a named volume.
+- **Alternatives considered:** A dedicated vector database (Qdrant, or
+  Pinecone as a managed cloud service): built for very large-scale vector
+  search, but a second system to run alongside a relational database. An
+  in-memory index (FAISS): fast, but nothing is persisted, and there are no
+  relational data or transactions.
+- **Consequences:** One database holds the vectors and the business data
+  they relate to, so a match and its approval can be stored together and
+  queried with plain SQL. Postgres is widely known, already run by many
+  clients, and can be hosted anywhere, including in the EU. Exact
+  nearest-neighbour search is fast enough at a few thousand rows; an
+  approximate index (HNSW) can be added if the catalogue grows to hundreds
+  of thousands of rows. Major Postgres upgrades need a deliberate migration,
+  so the image is pinned to `pg18`.
