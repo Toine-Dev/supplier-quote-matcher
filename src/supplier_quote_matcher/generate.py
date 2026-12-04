@@ -170,3 +170,40 @@ def _brand_omitted(spec, row, rng):
     """Brand dropped entirely. Can widen the answer from one code to several."""
     spec.brand_form = None
     return spec
+
+
+def resolve(
+    spec: LineSpec, live: pd.DataFrame, held_out_codes: set[str]
+) -> tuple[str, list[str]]:
+    """Determine the correct answer for a line. Declared rule, in order:
+
+    1. The source row was held out            -> absent
+    2. The reference survived intact          -> unique
+    3. Otherwise, candidates are the live rows that match on the fields the
+       line still conveys. One candidate -> unique; several -> ambiguous.
+    """
+    if spec.source_code in held_out_codes:
+        return "absent", []
+
+    if spec.ref_form and spec.ref_form == spec.source_code:
+        return "unique", [spec.source_code]
+
+    name_key = norm(spec.name_reduced or spec.name_form)
+    cand = live[live["name_key"] == name_key]
+
+    if spec.brand_form is not None:
+        cand = cand[cand["brand_key"] == norm(spec.brand_form)]
+
+    codes = sorted(cand["code"].tolist())
+
+    if spec.source_code not in codes:
+        # An invariant, not an expectation: a line must always be consistent
+        # with the row it was generated from. If this fires, the corruptions
+        # and the truth rule have drifted apart, and every metric downstream
+        # would be quietly wrong. Fail loudly at generation time.
+        raise AssertionError(
+            f"truth rule lost its own source row {spec.source_code!r}; "
+            f"corruptions={spec.corruptions}"
+        )
+
+    return ("unique" if len(codes) == 1 else "ambiguous"), codes
