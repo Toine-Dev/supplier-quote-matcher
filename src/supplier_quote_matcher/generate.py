@@ -11,6 +11,8 @@ See docs/decisions.md.
 from __future__ import annotations
 
 import unicodedata
+from collections.abc import Callable
+from dataclasses import dataclass, field
 from pathlib import Path
 from random import Random
 
@@ -70,3 +72,101 @@ def split_holdout(
     held_out = df.loc[sorted(idx[:cut])].copy()
     live = df.loc[sorted(idx[cut:])].copy()
     return live, held_out
+
+
+@dataclass
+class LineSpec:
+    """The structured record of what a quote line conveys.
+
+    `*_form` fields hold the value as rendered. `None` means the information
+    was destroyed (the field is absent from the line), which is different from
+    a field that was merely reworded.
+    """
+
+    source_code: str
+    name_form: str
+    brand_form: str | None
+    ref_form: str = ""
+    name_reduced: str | None = None
+    corruptions: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Corruption:
+    tag: str
+    fn: Callable[[LineSpec, pd.Series, Random], LineSpec]
+    destroys_information: bool
+    stresses: str  # "retrieval" | "extraction"
+
+
+CORRUPTIONS: dict[str, Corruption] = {}
+
+
+def corruption(tag: str, *, destroys: bool = False, stresses: str = "retrieval"):
+    """Register a corruption. Adding one is a function plus this decorator."""
+
+    def decorate(fn):
+        CORRUPTIONS[tag] = Corruption(tag, fn, destroys, stresses)
+        return fn
+
+    return decorate
+
+
+def apply_corruptions(spec: LineSpec, row: pd.Series, rng: Random, tags: list[str]):
+    for tag in tags:
+        spec = CORRUPTIONS[tag].fn(spec, row, rng)
+        spec.corruptions.append(tag)
+    return spec
+
+
+def make_spec(row: pd.Series) -> LineSpec:
+    """A pristine spec, before any corruption is applied."""
+    brands = row["brands"]
+    brand = None if pd.isna(brands) or not str(brands).strip() else str(brands).strip()
+    return LineSpec(
+        source_code=row["code"],
+        name_form=row["product_name"],
+        brand_form=brand,
+    )
+
+
+@corruption("name_exact")
+def _name_exact(spec, row, rng):
+    """Baseline: the designation carries the catalogue name verbatim."""
+    return spec
+
+
+@corruption("name_case")
+def _name_case(spec, row, rng):
+    """Supplier writes the designation in capitals. Measured: Almonds/ALMONDS."""
+    spec.name_form = spec.name_form.upper()
+    return spec
+
+
+@corruption("name_deaccent")
+def _name_deaccent(spec, row, rng):
+    """Accents dropped. Measured: Clement vs Clément Faugier."""
+    decomposed = unicodedata.normalize("NFKD", spec.name_form)
+    spec.name_form = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return spec
+
+
+@corruption("ref_exact")
+def _ref_exact(spec, row, rng):
+    """Supplier cites our barcode correctly."""
+    spec.ref_form = spec.source_code
+    return spec
+
+
+@corruption("ref_absent", destroys=True)
+def _ref_absent(spec, row, rng):
+    """No reference at all: the designation is the only route."""
+    spec.ref_form = ""
+    return spec
+
+
+@corruption("brand_omitted", destroys=True)
+def _brand_omitted(spec, row, rng):
+    """Brand dropped entirely. Can widen the answer from one code to several."""
+    spec.brand_form = None
+    return spec
