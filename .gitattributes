@@ -5,3 +5,7 @@
 *.jpg binary
 *.pdf binary
 *.parquet binary
+
+*.ipynb filter=nbstripout
+*.zpln filter=nbstripout
+*.ipynb diff=ipynb
