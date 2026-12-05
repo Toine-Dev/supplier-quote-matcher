@@ -10,9 +10,12 @@ See docs/decisions.md.
 
 from __future__ import annotations
 
+import json
 import unicodedata
+import zlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from datetime import date, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from random import Random
@@ -311,3 +314,190 @@ def render_line(spec: LineSpec, line_no: int, truth: Truth, rng: Random) -> Quot
         ),
         truth=truth,
     )
+
+
+SUPPLIERS = [
+    "Delmare Trading SARL",
+    "Comptoir Ferrand",
+    "Northgate Provisions Ltd",
+    "Établissements Vaquier",
+    "Orchard & Vine Imports",
+    "Sélection Gourmande SAS",
+]
+LINES_PER_QUOTE = (3, 6)
+
+
+class Quote(BaseModel):
+    quote_id: str
+    supplier: str
+    issue_date: str
+    currency: str = "EUR"
+    total_ht: Decimal = Field(
+        description="Sum of all line totals, excluding VAT. The document-level "
+        "half of the arithmetic redundancy that validates extraction."
+    )
+    lines: list[QuoteLine]
+
+
+def has_accents(s: pd.Series) -> pd.Series:
+    return s.map(lambda v: norm(v) != v.lower().strip())
+
+
+@dataclass
+class ModeSpec:
+    """One row of the sampling plan: a failure mode and how much of it to make.
+
+    `eligible` filters the rows a mode may draw from. Without it a corruption
+    can be a silent no-op -- de-accenting a name with no accents changes
+    nothing -- and the mode's metric quietly becomes a second copy of the
+    baseline.
+    """
+
+    name: str
+    corruptions: list[str]
+    n: int
+    source: str = "live"  # "live" | "held_out"
+    eligible: Callable[[pd.DataFrame], pd.Series] | None = None
+
+
+PILOT_PLAN: list[ModeSpec] = [
+    ModeSpec("baseline_ref", ["ref_exact", "name_exact"], 30),
+    ModeSpec("baseline_name", ["ref_absent", "name_exact"], 30),
+    ModeSpec(
+        "name_case",
+        ["ref_absent", "name_case"],
+        30,
+        eligible=lambda df: df["product_name"].str.contains("[a-z]", regex=True),
+    ),
+    ModeSpec(
+        "name_deaccent",
+        ["ref_absent", "name_deaccent"],
+        30,
+        eligible=lambda df: has_accents(df["product_name"]),
+    ),
+    ModeSpec(
+        "brand_omitted",
+        ["ref_absent", "brand_omitted"],
+        30,
+        eligible=lambda df: df["brand_key"] != "",
+    ),
+    ModeSpec(
+        "ambiguous_targeted",
+        ["ref_absent", "brand_omitted"],
+        20,
+        eligible=lambda df: (
+            df["name_key"].duplicated(keep=False) & (df["brand_key"] != "")
+        ),
+    ),
+    ModeSpec("absent", ["ref_absent", "name_exact"], 20, source="held_out"),
+]
+
+
+def build_lines(
+    plan: list[ModeSpec], live: pd.DataFrame, held_out: pd.DataFrame, seed: int
+) -> list[QuoteLine]:
+    """Generate every line the plan calls for, one independent RNG per line."""
+    held_codes = set(held_out["code"])
+    lines: list[QuoteLine] = []
+
+    for mode in plan:
+        pool = live if mode.source == "live" else held_out
+        if mode.eligible is not None:
+            pool = pool[mode.eligible(pool)]
+        if len(pool) < mode.n:
+            raise ValueError(
+                f"mode {mode.name!r} needs {mode.n} eligible rows, pool has {len(pool)}"
+            )
+
+        # zlib.crc32, not hash(): builtin hash() of a str is salted per process
+        # by PYTHONHASHSEED, so it would give a different sample every run.
+        picked = pool.sample(
+            n=mode.n, random_state=zlib.crc32(f"{seed}:{mode.name}".encode()) % 2**31
+        )
+
+        for i, (_, row) in enumerate(picked.iterrows()):
+            rng = Random(f"{seed}:{mode.name}:{row['code']}:{i}")
+            spec = apply_corruptions(make_spec(row), row, rng, mode.corruptions)
+            cls, codes = resolve(spec, live, held_codes)
+            truth = Truth(
+                cls=cls,
+                codes=codes,
+                corruptions=[mode.name, *spec.corruptions],
+                source_code=spec.source_code,
+            )
+            lines.append(render_line(spec, 0, truth, rng))
+
+    return lines
+
+
+def assemble_quotes(lines: list[QuoteLine], seed: int) -> list[Quote]:
+    """Group lines into documents. Grouping is cosmetic for retrieval but
+    becomes the unit of extraction in milestone 3."""
+    rng = Random(f"{seed}:assembly")
+    shuffled = lines[:]
+    rng.shuffle(shuffled)
+
+    quotes: list[Quote] = []
+    start = date(2026, 9, 1)
+    i = 0
+    while i < len(shuffled):
+        take = rng.randint(*LINES_PER_QUOTE)
+        chunk = shuffled[i : i + take]
+        i += take
+        n = len(quotes) + 1
+        for line_no, ql in enumerate(chunk, start=1):
+            ql.line_no = line_no
+        quotes.append(
+            Quote(
+                quote_id=f"Q-2026-{n:04d}",
+                supplier=rng.choice(SUPPLIERS),
+                issue_date=str(start + timedelta(days=rng.randint(0, 90))),
+                total_ht=money(sum((c.rendered.line_total for c in chunk), Decimal(0))),
+                lines=chunk,
+            )
+        )
+    return quotes
+
+
+def main(seed: int = 20261204, outdir: Path | None = None) -> None:
+    outdir = outdir or PROJECT_ROOT / "data" / "generated"
+    (outdir / "quotes").mkdir(parents=True, exist_ok=True)
+
+    df = load_catalogue()
+    live, held_out = split_holdout(df, Random(seed))
+    lines = build_lines(PILOT_PLAN, live, held_out, seed)
+    quotes = assemble_quotes(lines, seed)
+
+    for q in quotes:
+        (outdir / "quotes" / f"{q.quote_id}.json").write_text(
+            q.model_dump_json(indent=1), encoding="utf-8"
+        )
+
+    by_class: dict[str, int] = {}
+    by_mode: dict[str, int] = {}
+    for ql in lines:
+        by_class[ql.truth.cls] = by_class.get(ql.truth.cls, 0) + 1
+        by_mode[ql.truth.corruptions[0]] = by_mode.get(ql.truth.corruptions[0], 0) + 1
+
+    manifest = {
+        "seed": seed,
+        "catalogue_rows_usable": len(df),
+        "live_rows": len(live),
+        "held_out_rows": len(held_out),
+        "held_out_codes": sorted(held_out["code"]),
+        "quotes": len(quotes),
+        "lines": len(lines),
+        "lines_by_mode": by_mode,
+        "lines_by_class": by_class,
+    }
+    (outdir / "manifest.json").write_text(
+        json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8"
+    )
+
+    print(f"{len(quotes)} quotes, {len(lines)} lines -> {outdir}")
+    print("by class:", by_class)
+    print("by mode :", by_mode)
+
+
+if __name__ == "__main__":
+    main()
