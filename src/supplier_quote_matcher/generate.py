@@ -13,10 +13,12 @@ from __future__ import annotations
 import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from random import Random
 
 import pandas as pd
+from pydantic import BaseModel, Field
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = PROJECT_ROOT / "data" / "raw" / "catalogue.parquet"
@@ -87,6 +89,7 @@ class LineSpec:
     name_form: str
     brand_form: str | None
     ref_form: str = ""
+    pack_form: str | None = None
     name_reduced: str | None = None
     corruptions: list[str] = field(default_factory=list)
 
@@ -207,3 +210,104 @@ def resolve(
         )
 
     return ("unique" if len(codes) == 1 else "ambiguous"), codes
+
+
+class Rendered(BaseModel):
+    """One quote line exactly as it appears on the document.
+
+    This doubles as the EXTRACTION TARGET for milestone 3: the extractor's job
+    is to reproduce this object from the PDF. One schema in both directions
+    makes a round-trip test possible, and makes it impossible for the
+    extraction schema to disagree with what the documents actually contain.
+
+    The Field descriptions are not decoration: when this model is handed to a
+    structured-output call, they are serialised into the JSON schema sent to
+    the model, so they function as instructions.
+    """
+
+    ref: str = Field(
+        description="Reference exactly as cited by the supplier. Empty string "
+        "if the line cites no reference. May be a barcode or the "
+        "supplier's own internal code."
+    )
+    designation: str = Field(
+        description="Product description as written on the line, verbatim, "
+        "including any brand or packaging text."
+    )
+    quantity: int = Field(description="Number of units ordered.")
+    unit: str = Field(description="Unit of sale, e.g. carton, boite, sachet, kg.")
+    unit_price: Decimal = Field(
+        description="Price per unit, excluding VAT (HT), as printed."
+    )
+    line_total: Decimal = Field(
+        description="Line amount excluding VAT (HT), as printed. Should equal "
+        "quantity multiplied by unit_price."
+    )
+
+
+class Truth(BaseModel):
+    cls: str = Field(description="unique | ambiguous | absent")
+    codes: list[str] = Field(description="Always a list, even when it holds one code")
+    corruptions: list[str]
+    source_code: str | None
+
+
+class QuoteLine(BaseModel):
+    line_no: int
+    rendered: Rendered
+    truth: Truth
+
+
+CENTS = Decimal("0.01")
+UNITS = ["carton", "boite", "sachet", "colis", "unite"]
+QUANTITIES = [6, 12, 24, 36, 48, 96]
+
+
+def money(value: Decimal) -> Decimal:
+    """Round to two places, half up. Never let a float touch money."""
+    return value.quantize(CENTS, rounding=ROUND_HALF_UP)
+
+
+def render_designation(spec: LineSpec, rng: Random) -> str:
+    """Assemble the designation text from the spec.
+
+    The layout is varied deliberately -- suppliers do not agree on where the
+    brand goes. This is free: the truth rule reads the spec, never this
+    string, so rendering can be as messy as reality without any risk of
+    corrupting the answer key.
+    """
+    name = spec.name_form
+    if spec.brand_form is None:
+        text = name
+    else:
+        text = rng.choice(
+            [
+                f"{name} - {spec.brand_form}",
+                f"{spec.brand_form} {name}",
+                f"{name} ({spec.brand_form})",
+            ]
+        )
+    if spec.pack_form:
+        text = f"{text} - {spec.pack_form}"
+    return text
+
+
+def render_line(spec: LineSpec, line_no: int, truth: Truth, rng: Random) -> QuoteLine:
+    """Turn a spec into a line that looks like it came off a document."""
+    quantity = rng.choice(QUANTITIES)
+    # Stay inside Decimal end to end: pick cents as an integer, then scale.
+    unit_price = money(Decimal(rng.randrange(45, 2600)) / Decimal(100))
+    line_total = money(unit_price * quantity)
+
+    return QuoteLine(
+        line_no=line_no,
+        rendered=Rendered(
+            ref=spec.ref_form,
+            designation=render_designation(spec, rng),
+            quantity=quantity,
+            unit=rng.choice(UNITS),
+            unit_price=unit_price,
+            line_total=line_total,
+        ),
+        truth=truth,
+    )
