@@ -146,3 +146,185 @@ Exact resolution requires brand aliasing — deferred to decision 008.
 
 **Rejected.** (a) Committing the Parquet file — distributes a derived
 database for no engineering benefit. (b) Rebuilding with a random or prefix-stratified sample — the only cost of the bias is thin French-language content for cross-language retrieval testing, and whether that matters is not knowable until retrieval is measured at milestone 2. Revisit then, with evidence.
+
+
+
+## 010 — Catalogue text representation: settle it by experiment, with predictions recorded first
+
+**Date:** 2026-12-05 · outcome appended 2026-12-06
+
+**Context.** Retrieval compares a query vector against one vector per catalogue row. The
+embedding model takes a single string, so the four catalogue columns must be collapsed into
+one. That choice sets the ceiling on every recall figure in the project: information absent
+from the embedded string cannot influence retrieval, and information present in it that never
+appears in queries adds noise.
+
+Queries are supplier `désignation` strings — a product name, usually a brand, sometimes a pack
+size; six to twelve words. Retrieval degrades when the document side and the query side
+describe the same thing at different levels of detail.
+
+Three candidate representations:
+
+| Variant | Text | Known data constraint |
+|---|---|---|
+| A | `product_name` | Uniform across all rows |
+| B | `product_name — brands` | 14.4% of rows have no brand, so those rows are variant A inside a variant-B corpus |
+| C | `product_name — brands — categories` | 47.5% of rows have no category; taxonomy strings are long and unlike supplier wording |
+
+Embedding the full catalogue costs roughly 53,000 tokens per variant; at $0.02 per million
+tokens (`text-embedding-3-small`, 1536 dimensions) all three variants together cost about
+$0.003. The question is therefore cheaper to measure than to argue about.
+
+**Decision.**
+
+1. Build all three representations and choose between them by measurement on the existing
+   190-line evaluation set, rather than by reasoning. *(Amended at outcome: the planned
+   headline metric was recall@5, which turned out to be saturated. recall@1 was used instead.)*
+2. Where a field is empty, **omit it** rather than inserting a placeholder. Placeholder tokens
+   ("marque inconnue") inject meaningless signal into 14.4% of the corpus.
+3. **Do not normalise text before embedding in the first run.** Lowercasing and stripping
+   accents would make the `name_case` and `name_deaccent` modes score at ceiling by
+   construction, leaving no evidence of what those failure modes actually cost. Measure the
+   unnormalised baseline, then add normalisation as a second run and report the delta.
+4. Record predictions before measuring (below). Any embedding result admits a plausible
+   post-hoc explanation, which makes post-hoc explanation nearly uninformative. Predictions
+   recorded in advance turn the exercise from a demonstration into a test.
+
+**Consequences.**
+- Three representations to build and three evaluation runs, at negligible cost.
+- Variant B is not a single representation but two, mixed roughly 86/14. A sub-analysis must
+  compare branded against unbranded rows within B; if unbranded rows underperform materially,
+  that is an argument for sourcing brand data — a client conversation, not an engineering fix.
+- Normalisation becomes a measurable improvement with a stated size rather than an unexamined
+  default.
+- Separator and template wording (`name — brand` versus a labelled form) are a second-order
+  knob, deliberately not varied in this experiment.
+
+**Rejected.**
+- *Choosing a representation by argument.* At a third of a cent, measurement is cheaper than
+  the discussion.
+- *Normalising from the start.* Produces the same final system with none of the evidence.
+- *Testing text variants and normalisation together as a 3 × 2 factorial.* Still cheap, but it
+  doubles the analysis and obscures the narrative. Sequential is clearer: measure the problem,
+  then fix it, then report the recovery.
+
+### Recorded before measuring — 2026-12-05
+
+**Analysis plan.** The variants overlap: 38.2% of variant-C rows are byte-identical to variant
+B (no category), and 8.5% are identical to A (neither field). An all-rows comparison therefore
+dilutes the effect of each added field by the proportion of rows where that field is absent.
+Report the all-rows figure alongside a comparison stratified to rows where the variants
+actually differ. *(Amended at outcome: the all-rows figure was originally described here as
+"production-realistic". That was wrong — the mode mix was chosen for statistical power, not to
+match any real distribution of supplier quotes, so no figure from this set estimates production
+performance.)*
+
+**Embedded length.** Mean tokens per document: A 6.9, B 10.6, C 27.1. A supplier `désignation`
+is roughly 8–12 tokens, so variant B matches the query length distribution and variant C is
+~2.5× longer, the excess being taxonomy vocabulary absent from queries. Strengthens the prior
+that C underperforms.
+
+| # | Question | Prediction |
+|---|---|---|
+| 1 | Highest recall overall | B, by 3–6 points over A (confidence ~60%) |
+| 2 | Does C beat A? | No — C loses to both A and B |
+| 3 | `name_deaccent` versus `baseline_name` | Costs 2–5 points; subword tokenisers tolerate accent variation better than exact matching does |
+| 4 | `brand_omitted` under B versus under A | Worse under B — the query has lost a field the document still carries |
+| 5 | Unbranded rows within variant B | Underperform branded rows in the same corpus |
+
+### Outcome — measured 2026-12-06
+
+**Setup.** 190 generated lines (170 scorable, 20 `absent`), seed 20261204,
+`text-embedding-3-small`, exhaustive cosine search over 2,631 live rows,
+`use_reference=False` so the vector path is measured alone.
+
+**Decision: variant B — product name plus brand.**
+
+#### Headline
+
+recall@5 is saturated on this corpus (0.86–1.00 across every mode and variant) and cannot
+discriminate. **recall@1 is the metric that answers the question.** Paired sign test over the
+170 scorable lines:
+
+| Comparison | Discordant | Split | p | |
+|---|---|---|---|---|
+| B vs A | 20 | 18–2 | 0.0004 | significant |
+| B vs C | 26 | 24–2 | 0.00001 | significant |
+| A vs C | 30 | 18–12 | 0.36 | not significant |
+
+The unpaired comparison showed almost nothing: 150 of 170 lines scored identically under B and
+A, so the informative 20 were diluted in 150 uninformative ones and every Wilson interval
+overlapped. **The variants are scored on the same lines, so the comparison is paired and must
+be analysed that way.**
+
+#### The effect is concentrated, and larger than the average suggests
+
+Restricted to `unique` lines, split by whether the source row carried a brand — the only rows
+where A and B differ at all:
+
+| Source | n | A | B | Gain |
+|---|---|---|---|---|
+| Unbranded | 18 | 1.000 | 1.000 | 0 — documents are byte-identical |
+| **Branded** | **120** | **0.858** | **0.975** | **+11.7 points** |
+
+Paired on branded rows: B better on 14, A better on 0, tied on 106 (p = 1.2e-4). B's correct
+answers are a strict superset of A's.
+
+**Reportable statement:** on the 87% of lines where the two representations actually differ,
+adding the brand lifts recall@1 from 0.86 to 0.98 — a 5× reduction in the error rate. The
+all-rows figure of +1.0 point was diluted by rows where the two representations are the same
+string.
+
+#### Ambiguous lines
+
+recall@1 is capped at 1/|truth set| for ambiguous lines; with 32 such lines (mostly pairs, one
+with 7 codes) the attainable mean is **0.437**. Against that ceiling: A 87%, **B 96%**, C 76%.
+Variant C's worst result anywhere is ambiguous recall@3 at 0.706 against B's 0.912 — these
+groups share name *and* brand, so category is the only differentiator and it actively hurts.
+
+#### Reranking headroom
+
+recall@1 → recall@5 gap: A 0.18–0.21, B 0.06–0.07. Under A a reranker could recover a lot;
+under B there is little left to recover. **Reranking is not a priority given variant B.**
+
+#### Predictions, scored
+
+| # | Prediction | Outcome |
+|---|---|---|
+| 1 | B wins by 3–6 points | **Correct in direction.** All-rows gap 1.0 pt (diluted); effect on differing rows 11.7 pts |
+| 2 | C loses to both A and B | **Half wrong.** Loses to B decisively; indistinguishable from A (p = 0.36) |
+| 3 | `name_deaccent` costs 2–5 points | **Wrong.** A −3.9, B −1.4, C +4.5 at recall@1 — no consistent sign. Subword tokenisers absorb accent variation better than assumed |
+| 4 | `brand_omitted` worse under B than A | **Wrong direction, right mechanism.** It is the one mode where B's advantage vanishes entirely (both 0.917): the query has dropped a field the document still carries, so the advantage cancels rather than inverting |
+| 5 | Unbranded rows underperform within B | **Refuted.** At ceiling under both variants (18/18). No confident explanation; n = 18, Wilson [0.824, 1.000] |
+
+#### Methodological findings, for reuse
+
+1. **A saturated metric cannot discriminate.** recall@5 was at ceiling; recall@1 separated the
+   variants cleanly. Compute several k and report the one that is not saturated.
+2. **Paired data demands a paired test.** 88% of lines were ties; the unpaired analysis buried
+   a real effect.
+3. **Report the subset where treatments differ.** When two representations coincide on part of
+   the sample, the overall average understates the effect by roughly the proportion of
+   coincidence.
+4. **Internal consistency check that passed:** `baseline_ref` and `baseline_name` differ only
+   in a field the vector path ignores, and scored within one line of each other under every
+   variant.
+
+#### Consequences
+
+- Variant B is the representation for all subsequent work. Variants A and C stay in the
+  `embedding` table — they cost nothing to retain and document the comparison.
+- Headline metric for the scale-up is **recall@1**, with recall@5 reported alongside as the
+  reranking-headroom indicator.
+- Scale to n ≈ 100 per mode before quoting any figure externally; at n = 30 only the paired
+  comparisons reach significance.
+- Normalisation (lowercase, strip accents) is **not worth adding**: prediction 3 showed accent
+  variation costs nothing measurable, so the second run contemplated in decision point 3 is
+  cancelled.
+
+#### Still open
+
+- Cross-language retrieval (French query against English catalogue entry) has no corruption
+  mode yet and was not measured. This was the stated trigger for reconsidering the catalogue
+  rebuild in decision 007.
+- Why unbranded rows sit at ceiling is unexplained. n = 18.
