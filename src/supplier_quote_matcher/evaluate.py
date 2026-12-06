@@ -146,6 +146,10 @@ def run_variant(
             "n_truth": len(line["truth_codes"]),
             "truth_codes": line["truth_codes"],
             "top1_similarity": cands[0].similarity if cands else float("nan"),
+            "top2_similarity": cands[1].similarity if len(cands) > 1 else float("nan"),
+            "margin": (cands[0].similarity - cands[1].similarity)
+            if len(cands) > 1
+            else float("nan"),
             "top1_code": codes[0] if codes else None,
             "path": cands[0].path if cands else None,
         }
