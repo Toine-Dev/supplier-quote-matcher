@@ -433,3 +433,105 @@ result deleted a planned component rather than adding one.
 - A **relative** margin, (top1 − top2) / top1, was not tested and may behave better where
   absolute similarities differ in scale.
 - `wrong` has n = 3. Its effect size (2.36) is the least reliable number in the table.
+
+## 012 — Take LangChain's retriever interface, not its vector store
+
+**Date:** 2026-12-06
+
+### Context
+
+Milestone 5 runs the pipeline as a LangGraph graph. LangGraph nodes consume
+`Runnable` objects, and retrieval is one of those nodes. Two ways to get there:
+
+1. Replace `retrieve.py` with `langchain-postgres`' `PGVector` store, which
+   manages its own tables and exposes `.as_retriever()`.
+2. Keep `retrieve.py`, the schema, the SQL and the query-embedding cache, and
+   wrap them in a `BaseRetriever` subclass. `BaseRetriever` inherits
+   `Runnable`, so the node contract is satisfied either way.
+
+Option 1 was attempted first, on the assumption that a maintained library
+beats hand-written SQL.
+
+### Decision
+
+Option 2. `src/supplier_quote_matcher/lc_retriever.py` exposes
+`CatalogueRetriever(BaseRetriever)` over the existing `embed_queries` and
+`search_vector` functions. `langchain-core` is declared as a direct
+dependency because it is imported directly; `langchain-postgres` is not a
+dependency of this project.
+
+### Evidence
+
+**The library will not install (2026-12-06).** `uv add langchain-postgres`
+fails to resolve. Every published version of `langchain-postgres` pins
+`pgvector<0.4`; this project already depends on `pgvector>=0.5.1`, which the
+Postgres 18 / pgvector 0.8.7 server and the `register_vector` type adapters
+require. No version of the pair satisfies both constraints. This is a
+point-in-time observation of the resolver output, not a permanent property of
+the package.
+
+**The schema does not fit the store's model.** `embedding` has primary key
+`(code, variant, model)` — three rows per catalogue item, one per text
+representation. That shape is what made the decision-010 comparison possible:
+variants A, B and C are queried by changing one `WHERE` clause against the
+same table. `PGVector` expects one row per document with its own id column and
+a JSONB metadata blob, and manages that table itself. Adopting it would mean
+either abandoning the variant axis or encoding the variant in metadata and
+filtering on it — which is the current schema with worse ergonomics and an
+extra layer between the query and the SQL.
+
+**Retrieval quality is not a property of the store.** What determines which
+codes come back, in which order, is the chain `source_text → embedding model →
+distance metric → index type`. All four are decisions this project already
+owns: `variant_text()` builds the source text (decision 010 settled on
+variant B), `text-embedding-3-small` is the model, `<=>` is cosine distance,
+and there is deliberately no ANN index (decision 006), so search is exhaustive
+and the ranking is exact. A different client library executing the same
+comparison over the same vectors returns the same ordering. The store choice
+is therefore plumbing, and the hand-written path was never the thing at risk.
+
+**The wrapper does not distort the result.** For two sample queries, the codes
+returned through `CatalogueRetriever.invoke()` are list-equal — identical
+codes in identical rank order — to those returned by `search_vector()`
+directly. Scope caveat: `CatalogueRetriever` *calls* `search_vector`
+internally, so the two cannot diverge on ranking. This check rules out wrapper
+bugs (dropped metadata, reordering, silent truncation to a different `k`), not
+disagreement between two implementations. The genuine cross-implementation
+comparison is the one the dependency conflict blocked, and it was not run.
+
+### Consequences
+
+- The LangGraph node contract for milestone 5 is satisfied. `invoke`, `batch`,
+  `stream` and callback tracing come from `Runnable` for free.
+- The schema, SQL, query-embedding cache and `use_reference` cascade stay
+  under direct control, which keeps decision 010 reproducible and keeps the
+  retrieval path auditable in a client-facing write-up.
+- `langchain-core` is the only LangChain dependency of the retrieval layer.
+  `langchain` and `langgraph` enter at milestone 5 for the agent and the graph,
+  not for storage.
+- `Document.page_content` currently carries the *query* text, with the code
+  and similarity in `metadata`. That is deliberate — the catalogue row's text
+  lives in Postgres and is fetched when needed — but it is unusual for a
+  LangChain retriever and will need a comment or a change if an LLM ever reads
+  these `Document` objects directly.
+
+### Rejected
+
+- **Downgrade `pgvector` to <0.4 to satisfy the pin.** Would break
+  `register_vector` against pgvector 0.8.7 on the server and trade a working
+  component for an untested one, to gain a store that does not fit the schema.
+- **Reshape the schema to the store's model.** Loses the variant axis, which
+  is the basis of the only retrieval decision taken so far on evidence.
+- **Vendor or patch `langchain-postgres`.** Maintenance burden with no
+  measurable gain, given that retrieval quality cannot differ.
+
+### Still open
+
+- Revisit if the pin is lifted *and* a store-only feature becomes worth having:
+  hybrid (dense + lexical) search, or metadata filtering at a scale where
+  hand-written SQL stops being readable.
+- An ANN index (HNSW or IVFFlat) will eventually be needed if the catalogue
+  grows past the point where exhaustive scan is acceptable. At that point the
+  exactness argument above weakens — approximate search *can* differ between
+  implementations through index parameters — and the comparison should be rerun
+  rather than assumed.
