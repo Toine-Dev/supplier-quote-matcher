@@ -328,3 +328,108 @@ under B there is little left to recover. **Reranking is not a priority given var
   mode yet and was not measured. This was the stated trigger for reconsidering the catalogue
   rebuild in decision 007.
 - Why unbranded rows sit at ceiling is unexplained. n = 18.
+
+## 011 — Confidence gate: the top1−top2 margin, not absolute similarity
+
+**Date:** 2026-12-06
+
+**Context.** Milestone 4 must decide, per quote line, whether to auto-approve the match or
+route it to a human. The gate sees only what can be computed without knowing the answer. It
+must separate lines where the system is right *and unambiguous* from every other case.
+
+Four outcomes, and the gate must distinguish the first from all three others:
+
+| Outcome | n (variant B, 190 lines) | Correct gate action |
+|---|---|---|
+| `correct_unique` — one right answer, ranked first | 135 | Auto-approve |
+| `ambiguous` — several indistinguishable candidates | 32 | Route to human |
+| `absent` — product not in the catalogue | 20 | Never match |
+| `wrong` — product present, wrong row ranked first | 3 | Never match |
+
+**`ambiguous` is classed as a failure even when top-1 is one of the correct codes.** Picking
+one of *m* indistinguishable candidates is wrong (m−1)/m of the time, so a correct top-1 there
+is a coin that landed well, not a success.
+
+The costs are asymmetric: routing a line to a human costs ~20 seconds; auto-approving a wrong
+one sends an incorrect price to a supplier. The gate must therefore operate far out on the
+precision end.
+
+**Decision.**
+
+1. **The gate signal is the top1 − top2 similarity margin.**
+2. **Absolute top-1 similarity is not used.** It adds nothing measurable (see evidence).
+3. **No threshold value is fixed.** The present evaluation set cannot support one; see
+   "Still open".
+4. Report **coverage at several precision targets**, not a single threshold. Which error rate
+   is acceptable is the client's decision, not an engineering one.
+
+**Evidence.** Mean score by outcome, 190 lines, variant B:
+
+| Outcome | n | Similarity | Margin |
+|---|---|---|---|
+| `correct_unique` | 135 | 0.908 | **0.204** |
+| `wrong` | 3 | 0.892 | 0.019 |
+| `ambiguous` | 32 | 0.868 | 0.035 |
+| `absent` | 20 | 0.756 | 0.045 |
+
+Effect size (Cohen's d) for `correct_unique` against each failure group:
+
+| Failure group | n | Similarity | Margin |
+|---|---|---|---|
+| `absent` | 20 | 1.66 | 1.81 |
+| `ambiguous` | 32 | **0.56** | 1.93 |
+| `wrong` | 3 | **0.26** | 2.36 |
+
+Against absent products the two signals are comparable. Against ambiguity and mismatch,
+similarity collapses while the margin holds — and **35 of the 55 failures are of that kind**,
+outnumbering absent lines nearly two to one.
+
+Coverage achievable with zero false positives:
+
+| Gate | Coverage |
+|---|---|
+| Similarity alone | 1.1% (2 lines) |
+| **Margin alone** | **15.8% (30 lines)** |
+| Both signals, 2D grid sweep | 15.8% — the optimiser set the similarity threshold to the minimum value in the data, i.e. no constraint |
+
+**Why similarity fails.** Every row in the corpus is a food product, so when a given product is
+absent the nearest row is still something closely related and the top score stays high.
+Generally: *in a homogeneous corpus, absolute similarity cannot detect absence, because absence
+does not look like absence — it looks like a slightly worse match.*
+
+**Why the margin also catches absence.** When nothing matches well, the leading candidates are
+all mediocre *and similar to one another*, so the margin collapses there too. The margin is a
+sufficient statistic for all three failure modes.
+
+**Expectation that was wrong.** Before measuring, the stated expectation was that both signals
+would be required — similarity for absence, margin for ambiguity. The 2D sweep refuted it. This
+was not formally pre-registered in the manner of decision 010, but it is recorded because the
+result deleted a planned component rather than adding one.
+
+**Consequences.**
+- Milestone 4 builds a single-signal gate on the margin. `top2_similarity` and `margin` are
+  already persisted per line in `eval_results.parquet`.
+- Absolute similarity is still recorded — it costs nothing and would be needed if the corpus
+  ever became heterogeneous, which would change the argument above.
+- Threshold selection must use a **split evaluation set**: choose the threshold on a tuning
+  portion, report performance on a held-out portion that played no part in choosing it. A grid
+  search fits a parameter, so coverage reported at a searched threshold is optimistic.
+- The client-facing artifact is the coverage/precision table, not an accuracy figure.
+
+**Rejected.**
+- *A similarity threshold.* 1.1% coverage at zero errors. Unusable here.
+- *A two-signal gate.* Measured; the second constraint was inactive. The simpler gate is the
+  same gate.
+- *Quoting a threshold or an automation percentage now.* See below.
+
+**Still open.**
+- **No threshold value is quotable at n = 190.** In the sweep, the rows for precision targets
+  1.000, 0.999 and 0.990 were identical — with 30 approvals a single error drops precision to
+  0.967, so 99% precision cannot be *observed* at this sample size. Distinguishing 99% from
+  100% needs several hundred approvals at minimum. Revisit after scaling to n ≈ 100 per mode.
+- At 0.95 precision the margin gate reaches 66.8% coverage (127 approved, 6 errors). Whether
+  that trade is acceptable is a client question and the figures are not yet reliable enough to
+  put it to one.
+- A **relative** margin, (top1 − top2) / top1, was not tested and may behave better where
+  absolute similarities differ in scale.
+- `wrong` has n = 3. Its effect size (2.36) is the least reliable number in the table.
