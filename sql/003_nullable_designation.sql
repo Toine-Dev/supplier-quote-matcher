@@ -1,0 +1,21 @@
+-- Decision 013: rows with no product designation are catalogue members.
+--
+-- 77 of the 3,000 source rows carry a barcode, often a brand, and no name.
+-- They belong in `catalogue` so that an exact-reference lookup can find them
+-- and report "found, no description" -- a real outcome distinct from `absent`.
+-- They are kept out of `embedding` by the predicate in rows_to_embed(): a bare
+-- brand name with no product attached embeds to a vector near every query
+-- mentioning that brand, and would act as a decoy against precisely the brand
+-- signal decision 010 found to be load-bearing.
+--
+-- NULL rather than '': an empty string would be a sentinel value meaning
+-- "missing", which is the antipattern verify_holdout's sentinel check exists
+-- to forbid. SQL has NULL for this.
+--
+-- The NOT NULL constraint previously enforced an invariant that actually came
+-- from an undocumented filter in generate.load_catalogue(). Its protective
+-- role passes to db.EMBEDDABLE_ROWS, which is stronger: it catches a real
+-- designation going missing AND a designation appearing where there should be
+-- none.
+
+ALTER TABLE catalogue ALTER COLUMN product_name DROP NOT NULL;

@@ -148,6 +148,27 @@ Exact resolution requires brand aliasing — deferred to decision 008.
 database for no engineering benefit. (b) Rebuilding with a random or prefix-stratified sample — the only cost of the bias is thin French-language content for cross-language retrieval testing, and whether that matters is not knowable until retrieval is measured at milestone 2. Revisit then, with evidence.
 
 
+## 008 — Brand aliasing
+**Date:** reserved 2026-12-03 · **Status:** Deferred, not yet decided
+**Question.** `M&S` / `Marks & Spencer` / `Marks And Spencer` / `M&S Food` are
+the same brand under four strings, so brand equality understates duplication
+(decision 007 measures a ≥3.3% floor on rows not separable by name + brand).
+Intended shape: an offline LLM enrichment step producing a reviewable CSV, not
+a runtime component — deterministic, auditable, client-signable. Benefit to be
+measured against the 190-line evaluation set.
+**Blocked on.** Nothing. Measurable now that the evaluation set exists. The ~40
+description-less `Marks & Spencer` rows from decision 013 are a ready worked
+example.
+
+## 009 — PDF rendering toolchain
+**Date:** reserved 2026-12-03 · **Status:** Deferred, not yet decided
+**Question.** ReportLab or WeasyPrint for rendering the 43 generated quotes to
+PDF (milestone 1b). Neither is currently a dependency. The choice is not a
+library preference: it decides how hard milestone 3's extraction is, since a
+clean HTML-derived text layer and a deliberately awkward layout are different
+extraction problems.
+**Blocked on.** Nothing. This is the next decision to take.
+
 
 ## 010 — Catalogue text representation: settle it by experiment, with predictions recorded first
 
@@ -535,3 +556,123 @@ comparison is the one the dependency conflict blocked, and it was not run.
   exactness argument above weakens — approximate search *can* differ between
   implementations through index parameters — and the comparison should be rerun
   rather than assumed.
+
+## 013 — Unembeddable catalogue rows: loaded, not embedded
+
+**Date:** 2026-12-07
+
+### Context
+
+An audit after a machine restart found `catalogue` holding 2,631 rows, not the
+2,708 expected from 3,000 source rows minus 292 held out. The 77-row gap is the
+set with unusable `product_name`, which `claude/milestone-1a-complete.md`
+records as a deliberate inclusion: *"Excluded as quote sources; kept in
+catalogue as realistic noise."* The loader excluded them from the catalogue
+entirely. The documented intent and the implementation disagreed, and the
+disagreement was never surfaced because the row-count assertion was
+self-referential (see below).
+
+### Decision
+
+Load all 2,708 non-held-out rows into `catalogue`. Exclude rows with no
+`product_name` from `embedding`, by an **explicit, asserted predicate** rather
+than as a side effect of an upstream filter.
+
+The invariant changes:
+
+    embedding_rows = (catalogue_rows - unembeddable_rows) x variants
+    7,893          = (2,708 - 77) x 3
+
+### Evidence
+
+**All 77 rows have a blank `product_name`.** Verified: `product_name` is null
+or whitespace for 77 of 77. Many carry a brand — `Marks & Spencer` appears
+~40 times, plus the aliases `M&S` and `Marks And Spencer` (relevant to the
+still-open decision 008).
+
+**Embedding them would confound decision 010.** `variant_text()` yields the
+empty string for variant A, and the bare brand name for B and C. A brand name
+with no product attached embeds to a vector near every query mentioning that
+brand, with no product description to dilute it. Loading them would place ~40
+brand-only decoys in B and C's corpus and none in A's — since A's text is
+empty and unembeddable — so the variant comparison would be measuring corpus
+membership, not representation. The decoys would attack specifically the brand
+signal that decision 010 found to be the source of B's advantage.
+
+**Absence is not noise.** A row with no product name cannot be retrieved by
+product description under any implementation. It is not a hard case; it is a
+case with no answer. Its correct channel is the exact-reference lookup, where
+a supplier quoting its barcode should learn that the code exists and the
+catalogue has no description for it.
+
+**The row-count check could not have caught this.** `load_live_catalogue`
+called `verify_holdout(conn, expected=len(rows))`, where `rows` is the set the
+loader had just assembled. The assertion therefore confirmed that the loader
+loaded what the loader intended to load — true for any filter, correct or not.
+The same circularity the truth rule avoids by never parsing its own output
+(1a handoff, §3.1). `expected` is now derived from the source row count and
+the manifest, both independent of the loader's filter.
+
+### Consequences
+
+- `catalogue`: 2,631 → 2,708 rows. `embedding`: unchanged at 7,893.
+- **Decisions 010 and 011 stand without re-measurement.** The embedding corpus
+  is byte-identical, so recall@k, the paired tests and the margin distribution
+  underlying decision 011's coverage/precision figures are all unaffected. This
+  is the main reason to prefer this option over embedding everything.
+- `lookup_exact_ref()` can now resolve these codes. A line whose reference hits
+  an unembeddable row should report *found, no description* — distinct from both
+  `absent` and a successful resolution. **This is a fourth outcome the pipeline
+  does not yet model** and it needs handling in milestone 3 or 4.
+- The clean `emb = cat x var` invariant is gone. Any future integrity check must
+  subtract the unembeddable count, read from the same predicate the loader uses.
+- A deliverable falls out for free: the list of 77 unmatchable SKUs with the
+  reason. Data-quality finding, not a model limitation.
+- `sql/001_schema.sql` declared `product_name TEXT NOT NULL`. That constraint
+  encoded an invariant which actually originated in `generate.load_catalogue()`'s
+  undocumented filter — the constraint and the filter were coupled and neither
+  said so. Dropped in `sql/003_nullable_designation.sql`. Its protective role
+  passes to `db.EMBEDDABLE_ROWS`, which is stronger: it catches a designation
+  going missing *and* one appearing where there should be none.
+- `db.py` no longer imports `generate.py`. It reads
+  `data/raw/catalogue.parquet` directly through `load_catalogue_all()`, because
+  catalogue membership and quote-source eligibility are different questions. The
+  practical gain: a change to the loader cannot move `split_holdout()`'s input
+  and therefore cannot alter the hold-out or invalidate the evaluation set. The
+  cost is the parquet path appearing in two modules.
+- `db.py` gained a `main()` and `__main__` guard. It had neither, so
+  `python -m supplier_quote_matcher.db` exited silently — indistinguishable from
+  a successful load.
+
+### Rejected
+
+- **Load and embed everything.** Confounds decision 010 as argued above, and
+  variant A cannot embed an empty string regardless.
+- **Keep the exclusion and correct the documentation.** Defensible, and nearly
+  free, but it discards the reference-lookup realism for no gain. The rows exist
+  in the client's catalogue; a system that denies they exist is wrong in a way a
+  client would notice the first time a supplier quotes one.
+- **Impute a placeholder description** (`"PRODUIT SANS DESIGNATION"`). Creates a
+  synthetic cluster of ~77 mutually identical vectors — the decoy problem with
+  extra steps, plus a fabricated field in reference data.
+- **Store `''` rather than NULL** to satisfy the NOT NULL constraint. An empty
+  string used to mean "missing" is a sentinel value, which is the antipattern
+  `verify_holdout`'s sentinel check exists to forbid.
+- **Split the predicate inside `generate.py`** so `load_live_catalogue` could
+  call an unfiltered variant there. `load_catalogue()` feeds
+  `split_holdout(df, rng, frac=0.10)`, so any change to the row count it
+  returns changes which codes are held out, changes the manifest, and stops
+  seed 20261204 reproducing the 190 lines decisions 010 and 011 were measured
+  on. Not worth that exposure to fix a 77-row bookkeeping error.
+
+### Still open
+
+- The fourth outcome (*found by reference, no description*) needs a place in the
+  answer-class model. Currently `unique` / `ambiguous` / `absent`.
+- The ~40 `Marks & Spencer` / `M&S` / `Marks And Spencer` rows here are a clean
+  worked example for decision 008's alias table, and cheap to use because none
+  of them need embedding.
+- `apply_schema()` applies `sql/001_schema.sql` only. `002` and now `003` are
+  applied by hand, so a fresh clone gets 001 and then fails at the first load
+  with a NOT NULL violation. This change turned a latent gap into a
+  reproducibility break and it needs fixing before the repo is shown to anyone.

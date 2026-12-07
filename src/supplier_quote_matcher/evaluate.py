@@ -193,7 +193,7 @@ def main(k: int = 5, use_reference: bool = False) -> None:
     from openai import OpenAI
 
     from .config import Settings
-    from .db import connect
+    from .db import connect, verify_embeddings
     from .retrieve import embed_queries
 
     settings = Settings()
@@ -205,6 +205,12 @@ def main(k: int = 5, use_reference: bool = False) -> None:
 
     frames = []
     with connect(settings) as conn:
+        # Before anything is measured -- and before any query embedding is
+        # paid for. An incomplete index does not crash the evaluation, it
+        # quietly lowers every recall figure, which is the failure mode most
+        # likely to be mistaken for a genuine result.
+        verify_embeddings(conn)
+
         vectors = embed_queries(
             conn, [line["designation"] for line in lines], client, model
         )
