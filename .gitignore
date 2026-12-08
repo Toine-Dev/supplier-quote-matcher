@@ -42,3 +42,10 @@ Thumbs.db
 
 # Generated data
 data/generated/
+
+spikes/out/
+
+# Personal, never committed
+CLAUDE.local.md
+notes/
+.claude/settings.local.json
