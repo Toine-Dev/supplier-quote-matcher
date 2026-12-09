@@ -4,9 +4,12 @@ Matches the lines of supplier quotes (PDF *devis*) to a product catalogue. Each 
 resolved, flagged, or reported as absent. A confidence gate auto-approves the confident
 matches and sends the rest to a human. No reply reaches a supplier without human approval.
 
-Pipeline: PDF → text (pypdf) → structured lines (LLM + pydantic `Rendered`) → exact
+Target pipeline: PDF → text (pypdf) → structured lines (LLM + pydantic `Rendered`) → exact
 reference lookup, then cosine search in pgvector → margin gate → human approval in n8n →
 results.
+
+Built so far: generation, loading, embedding, retrieval and evaluation. Extraction, the API
+and n8n are not built yet.
 
 ## Commands
 
@@ -23,8 +26,10 @@ results.
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
 - `docs/decisions.md` is the decision log. Decisions 001–013 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided on 9 Dec 2026. The next new number is 014.
-- `sql/` holds numbered schema files, applied in order by `apply_schema()`.
+  009 (PDF toolchain) is a reserved stub, decided next. The next new number is 014.
+- `sql/` holds numbered schema files, all safe to run twice. Today `apply_schema()` in
+  `db.py` applies only 001, `retrieve.apply_query_cache_schema()` applies 002, and nothing
+  applies 003. Making one function apply all of them in order is in progress.
 
 ## Invariants
 
@@ -42,15 +47,19 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
   anywhere in that chain is a bug.
 - Randomness: one `random.Random` per line, seeded from a stable key. Never seed from `hash()`.
 - Variant B (name + brand) is the production text representation. Changing `variant_text()`
-  for B invalidates decisions 010 and 011.
-- The extractor outputs the same `Rendered` model the generator consumes, so round-trip
-  tests stay possible.
+  for B invalidates the evidence for decisions 010, 011 and 012.
+- The extractor (not built yet) must output the same `Rendered` model defined in
+  `generate.py`, so round-trip tests stay possible.
 - Missing values: `float('nan')` is truthy, and pandas 3 uses NaN for missing strings. Check
   text previews with `repr()` before any paid run.
 - Every file in `sql/` must be safe to run twice.
-- Entry points print what they did (row counts, files written). A run that prints nothing
-  counts as a failure.
-- Inside Docker Compose, services reach each other by service name, never `localhost`.
+- Entry points (`db`, `db_smoke`, `embed`, `evaluate`, `generate`, `smoke`, `threshold`)
+  print what they did; a run that prints nothing counts as a failure. Library modules such
+  as `retrieve`, `lc_retriever` and `config` have no `__main__`, so `python -m` on them
+  does nothing by design.
+- When other services run in Docker Compose, they reach the database by its service name
+  `db`, not `localhost`. Set `POSTGRES_HOST` in `compose.yaml`; keep the `localhost`
+  default in `config.py` for scripts run from the host.
 
 ## Secrets and cost
 
@@ -61,10 +70,11 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 
 ## Scope
 
-In progress, in order: PDF rendering (Jinja2 + WeasyPrint, two layouts) → extraction →
-matching + gate → FastAPI + Docker → n8n workflow → README and case study.
+In progress, in order: PDF rendering (two layouts; toolchain per decision 009) →
+extraction → matching + gate → FastAPI + Docker → n8n workflow → README and case study.
 
-Deliberately out of scope: LangGraph, brand aliasing (decision 008), cross-language
+Deliberately out of scope: LangGraph (declared in pyproject.toml for the dropped
+milestone 5; don't import it), brand aliasing (decision 008), cross-language
 retrieval, an ANN index, OCR for scanned PDFs. Don't build these. If one starts to look
 necessary, say so and suggest adding it to `notes/parking-lot.md`.
 
@@ -76,3 +86,5 @@ No dependency, Python or n8n upgrades until the scope above is finished.
 - When a command fails, show the error and stop before changing anything.
 - Decision log entries are short: the decision, the alternatives, one line of reasoning.
 - Don't commit or push unless asked. One concern per commit.
+- Before calling a piece done, run `git status -u` and list anything untracked or
+  uncommitted.
