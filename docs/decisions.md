@@ -173,6 +173,14 @@ layout-mode extraction is identical. Drawing order is a hidden property of real
 PDFs, and ReportLab lets us control it. Points milestone 3 towards layout-mode
 extraction.
 
+→ Amended 2026-12-10: characters above U+FFFF (emoji; 2 of 700 lines) are
+removed by `printable()`, shared by the renderer and all checks, because
+ReportLab 5.1.3 writes them to the text layer in a form pypdf can't read, and
+doesn't shape flags; and runs of whitespace are collapsed to one space, because
+a printed page can't show the difference and layout-mode extraction reads a
+wide gap as a column break. The answer key is unaffected: it refers to
+catalogue codes, not text.
+
 
 ## 010 — Catalogue text representation: settle it by experiment, with predictions recorded first
 
