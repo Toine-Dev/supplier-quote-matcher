@@ -160,14 +160,18 @@ measured against the 190-line evaluation set.
 description-less `Marks & Spencer` rows from decision 013 are a ready worked
 example.
 
-## 009 — PDF rendering toolchain
-**Date:** reserved 2026-12-03 · **Status:** Deferred, not yet decided
-**Question.** ReportLab or WeasyPrint for rendering the 43 generated quotes to
-PDF (milestone 1b). Neither is currently a dependency. The choice is not a
-library preference: it decides how hard milestone 3's extraction is, since a
-clean HTML-derived text layer and a deliberately awkward layout are different
-extraction problems.
-**Blocked on.** Nothing. This is the next decision to take.
+## 009 — PDF toolchain: ReportLab (canvas)
+**Date:** 2026-12-10 · **Status:** Accepted
+
+Each test quote is drawn from one visual template in two orders, row by row and
+column by column, giving pixel-identical pages with different text layers.
+Alternative: WeasyPrint, which is easier to style, but its text order follows
+the HTML, so it can't vary the text layer independently of how the page looks,
+and it needs Pango system libraries. Reason: `spikes/spike_009_text_order.py`
+showed that plain pypdf extraction differs between the two orders while
+layout-mode extraction is identical. Drawing order is a hidden property of real
+PDFs, and ReportLab lets us control it. Points milestone 3 towards layout-mode
+extraction.
 
 
 ## 010 — Catalogue text representation: settle it by experiment, with predictions recorded first
