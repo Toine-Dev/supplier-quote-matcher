@@ -17,7 +17,7 @@ and n8n are not built yet.
   `docker compose down -v` (it deletes the data volume).
 - Run a module: `uv run python -m supplier_quote_matcher.<module>`
 - Tests: `uv run pytest`
-- Lint and format: `uv run ruff check --fix`, then `uv run ruff format`
+- Lint and format: `uv run ruff check --fix src tests`, then `uv run ruff format src tests`
 - Dependencies: `uv add` / `uv remove` only after approval. Commit `pyproject.toml` and
   `uv.lock` together.
 
