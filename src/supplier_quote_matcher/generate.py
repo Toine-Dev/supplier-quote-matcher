@@ -361,35 +361,35 @@ class ModeSpec:
 
 
 PILOT_PLAN: list[ModeSpec] = [
-    ModeSpec("baseline_ref", ["ref_exact", "name_exact"], 30),
-    ModeSpec("baseline_name", ["ref_absent", "name_exact"], 30),
+    ModeSpec("baseline_ref", ["ref_exact", "name_exact"], 100),
+    ModeSpec("baseline_name", ["ref_absent", "name_exact"], 100),
     ModeSpec(
         "name_case",
         ["ref_absent", "name_case"],
-        30,
+        100,
         eligible=lambda df: df["product_name"].str.contains("[a-z]", regex=True),
     ),
     ModeSpec(
         "name_deaccent",
         ["ref_absent", "name_deaccent"],
-        30,
+        100,
         eligible=lambda df: has_accents(df["product_name"]),
     ),
     ModeSpec(
         "brand_omitted",
         ["ref_absent", "brand_omitted"],
-        30,
+        100,
         eligible=lambda df: df["brand_key"] != "",
     ),
     ModeSpec(
         "ambiguous_targeted",
         ["ref_absent", "brand_omitted"],
-        20,
+        100,
         eligible=lambda df: (
             df["name_key"].duplicated(keep=False) & (df["brand_key"] != "")
         ),
     ),
-    ModeSpec("absent", ["ref_absent", "name_exact"], 20, source="held_out"),
+    ModeSpec("absent", ["ref_absent", "name_exact"], 100, source="held_out"),
 ]
 
 

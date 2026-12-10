@@ -25,8 +25,8 @@ and n8n are not built yet.
 
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–013 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 014.
+- `docs/decisions.md` is the decision log. Decisions 001–014 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 015.
 - `sql/` holds numbered schema files, all safe to run twice. `db.apply_schema()` applies
   every file in name order, in one transaction; `python -m supplier_quote_matcher.db`
   calls it before loading.

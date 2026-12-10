@@ -668,6 +668,7 @@ the manifest, both independent of the loader's filter.
   returns changes which codes are held out, changes the manifest, and stops
   seed 20261204 reproducing the 190 lines decisions 010 and 011 were measured
   on. Not worth that exposure to fix a 77-row bookkeeping error.
+  → Amended 2026-12-10: see decision 014.
 
 ### Still open
 
@@ -683,3 +684,18 @@ the manifest, both independent of the loader's filter.
   → Resolved 2026-12-10: apply_schema() now applies every sql/ file in name
   order, and db.main() calls it before loading, so a fresh clone builds the
   full schema.
+
+
+## 014 — Evaluation set: 100 lines per mode
+**Date:** 2026-12-10 · **Status:** Accepted
+
+All seven modes generate 100 lines (previously 30, or 20 for
+`ambiguous_targeted` and `absent`), 700 in total, seed 20261204.
+Alternatives: keep 30 (95% intervals of about ±14 points, too wide to quote);
+400 (about ±4, but the `ambiguous_targeted` pool holds only 230 rows). Reason:
+about ±8 points is enough to quote. Every pool holds at least 100 rows, no
+source row repeats, and `held_out_codes` is unchanged. The new set contains all
+190 previous lines unchanged, so results on it are not independent of decisions
+010–012, while the 510 new lines are. The previous set is archived outside the
+repo at `../supplier-quote-matcher-archive/generated-190-seed20261204/`, with
+`SHA256SUMS`.
