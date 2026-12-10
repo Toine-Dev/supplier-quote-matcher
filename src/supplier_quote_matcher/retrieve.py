@@ -15,12 +15,8 @@ representations under test.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from pathlib import Path
 
 from openai import OpenAI
-
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-QUERY_CACHE_SQL = PROJECT_ROOT / "sql" / "002_query_cache.sql"
 
 EMBED_BATCH = 256
 
@@ -30,11 +26,6 @@ class Candidate:
     code: str
     similarity: float
     path: str  # "exact_ref" | "vector"
-
-
-def apply_query_cache_schema(conn) -> None:
-    conn.execute(QUERY_CACHE_SQL.read_text(encoding="utf-8"))
-    conn.commit()
 
 
 def _as_list(v) -> list[float]:

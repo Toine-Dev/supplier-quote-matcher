@@ -21,6 +21,7 @@ therefore cannot invalidate the evaluation set.
 from __future__ import annotations
 
 import json
+import re
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -31,7 +32,7 @@ from pgvector.psycopg import register_vector
 from .config import Settings
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-SCHEMA_SQL = PROJECT_ROOT / "sql" / "001_schema.sql"
+SQL_DIR = PROJECT_ROOT / "sql"
 MANIFEST = PROJECT_ROOT / "data" / "generated" / "manifest.json"
 CATALOGUE_PARQUET = PROJECT_ROOT / "data" / "raw" / "catalogue.parquet"
 
@@ -66,15 +67,42 @@ def dsn(settings: Settings | None = None) -> str:
 
 
 @contextmanager
-def connect(settings: Settings | None = None):
+def connect(settings: Settings | None = None, register: bool = True):
+    """Open a connection, by default with pgvector's type adapters registered.
+
+    register=False is for setting up the schema: register_vector() looks up the
+    `vector` type, which an empty database does not have until
+    sql/001_schema.sql has created the extension.
+    """
     with psycopg.connect(dsn(settings)) as conn:
-        register_vector(conn)
+        if register:
+            register_vector(conn)
         yield conn
 
 
-def apply_schema(conn) -> None:
-    conn.execute(SCHEMA_SQL.read_text(encoding="utf-8"))
+def apply_schema(conn) -> list[str]:
+    """Apply every file in sql/ in name order, in one transaction.
+
+    The only place the database structure is set up. Every file must be safe
+    to run twice, so this both builds an empty database and brings an
+    existing one up to date. One commit at the end: Postgres DDL is
+    transactional, so a failure part-way leaves nothing half-applied.
+
+    Names must be `NNN_*.sql`. Name order is numeric order only because of the
+    zero padding; a file named otherwise would be applied out of sequence with
+    no warning, so it is refused instead.
+    """
+    files = sorted(SQL_DIR.glob("*.sql"))
+    if not files:
+        raise FileNotFoundError(f"no .sql files in {SQL_DIR}")
+    misnamed = [f.name for f in files if not re.fullmatch(r"\d{3}_\w+\.sql", f.name)]
+    if misnamed:
+        raise ValueError(f"sql/ files not named NNN_*.sql: {misnamed}")
+
+    for f in files:
+        conn.execute(f.read_text(encoding="utf-8"))
     conn.commit()
+    return [f.name for f in files]
 
 
 def held_out_codes() -> set[str]:
@@ -243,13 +271,21 @@ def verify_embeddings(conn) -> None:
 
 
 def main() -> None:
-    """Load the catalogue and assert its contracts.
+    """Set up the schema, load the catalogue and assert its contracts.
 
     Exists so that `python -m supplier_quote_matcher.db` does something
     visible. A module with no entry point exits silently when invoked with
-    -m, which looks exactly like success.
+    -m, which looks exactly like success. The database name is printed first
+    so the target of every run is on screen before anything is written.
+
+    Connects without registering pgvector (see connect()). Nothing here needs
+    it afterwards either: the load writes only TEXT columns and verify_holdout
+    only counts rows, so no vector value crosses this connection.
     """
-    with connect() as conn:
+    with connect(register=False) as conn:
+        print(f"database: {conn.info.dbname}")
+        applied = apply_schema(conn)
+        print(f"applied schema: {', '.join(applied)}")
         n = load_live_catalogue(conn)
         print(f"loaded {n} catalogue rows")
 

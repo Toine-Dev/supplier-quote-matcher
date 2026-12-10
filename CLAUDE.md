@@ -27,9 +27,9 @@ and n8n are not built yet.
   `held_out_codes`.
 - `docs/decisions.md` is the decision log. Decisions 001–013 exist; 008 is a reserved stub;
   009 (PDF toolchain) is a reserved stub, decided next. The next new number is 014.
-- `sql/` holds numbered schema files, all safe to run twice. Today `apply_schema()` in
-  `db.py` applies only 001, `retrieve.apply_query_cache_schema()` applies 002, and nothing
-  applies 003. Making one function apply all of them in order is in progress.
+- `sql/` holds numbered schema files, all safe to run twice. `db.apply_schema()` applies
+  every file in name order, in one transaction; `python -m supplier_quote_matcher.db`
+  calls it before loading.
 
 ## Invariants
 

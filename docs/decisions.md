@@ -676,3 +676,6 @@ the manifest, both independent of the loader's filter.
   applied by hand, so a fresh clone gets 001 and then fails at the first load
   with a NOT NULL violation. This change turned a latent gap into a
   reproducibility break and it needs fixing before the repo is shown to anyone.
+  → Resolved 2026-12-10: apply_schema() now applies every sql/ file in name
+  order, and db.main() calls it before loading, so a fresh clone builds the
+  full schema.
