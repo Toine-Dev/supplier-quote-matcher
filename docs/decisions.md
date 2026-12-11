@@ -707,3 +707,37 @@ source row repeats, and `held_out_codes` is unchanged. The new set contains all
 010–012, while the 510 new lines are. The previous set is archived outside the
 repo at `../supplier-quote-matcher-archive/generated-190-seed20261204/`, with
 `SHA256SUMS`.
+
+## 015 — Extraction input: pypdf layout-mode text
+**Date:** 2026-12-11 · **Status:** Accepted
+
+The extractor sends gpt-4.1-mini the page's text as read by pypdf in layout mode,
+which keeps column gaps as runs of spaces. Alternative: plain mode, pypdf's
+default. Reason: on the evaluation set, every field of every line was copied
+correctly from layout text, against 97.4% from plain text drawn row by row and
+70.1% drawn column by column (decision 009's two orders).
+
+Evidence (`data/generated/extractions/results.md`):
+- Run: snapshot `gpt-4.1-mini-2025-04-14`, temperature 0, prompt version 1.
+  471 calls, of which 0 failed: 392,432 input and 107,228 output tokens, $0.33.
+  Rerunning from the cache costs $0 and gives a byte-identical `results.json`.
+- Sample: n = 157 documents / 700 lines. Layout text was identical in both
+  orders for 157/157 quotes, so layout is counted once.
+
+| All fields correct per line (Wilson 95%) | Result |
+|---|---|
+| layout | 100.0% [99.5–100.0] |
+| plain, rows | 97.4% [96.0–98.4] |
+| plain, columns | 70.1% [66.6–73.4] |
+
+- Quantities, prices, amounts, units, quote number, date and supplier are 100%
+  in all three. No line was missed, merged, split or added.
+- Plain, rows: where the reference column is empty, the description's first
+  words were read as a reference (18 lines).
+- Plain, columns: 42 descriptions in 23 quotes moved whole to another line
+  ("shifted"), and 7 references were taken from another line. By specification,
+  the shifted column counts only descriptions, so it doesn't include those 7.
+- The intervals are slightly optimistic, since lines on the same quote are not
+  independent.
+- Scope: one page template. Other supplier layouts have not been measured (see
+  the parking lot).

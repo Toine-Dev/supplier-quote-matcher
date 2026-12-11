@@ -8,8 +8,8 @@ Target pipeline: PDF → text (pypdf) → structured lines (LLM + pydantic `Rend
 reference lookup, then cosine search in pgvector → margin gate → human approval in n8n →
 results.
 
-Built so far: generation, loading, embedding, retrieval, evaluation and PDF rendering.
-Extraction, the API and n8n are not built yet.
+Built so far: generation, loading, embedding, retrieval, evaluation, PDF rendering and
+extraction. The API and n8n are not built yet.
 
 ## Commands
 
@@ -25,8 +25,8 @@ Extraction, the API and n8n are not built yet.
 
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–014 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 015.
+- `docs/decisions.md` is the decision log. Decisions 001–015 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 016.
 - `sql/` holds numbered schema files, all safe to run twice. `db.apply_schema()` applies
   every file in name order, in one transaction; `python -m supplier_quote_matcher.db`
   calls it before loading.
@@ -42,6 +42,8 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
   evaluation. Never add a condition that lets either be skipped.
 - An assertion's expected value comes from a source the checked code can't influence (the
   manifest, an audited constant, the source file), never from that code's own output.
+- Extracted text is compared against `printable(record)`, never the raw record (decision
+  009 amendment).
 - `db.py` must not import `generate.py`.
 - `code` is TEXT everywhere (leading zeros matter). Money is `Decimal` end to end; a float
   anywhere in that chain is a bug.
@@ -53,8 +55,8 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 - Missing values: `float('nan')` is truthy, and pandas 3 uses NaN for missing strings. Check
   text previews with `repr()` before any paid run.
 - Every file in `sql/` must be safe to run twice.
-- Entry points (`db`, `db_smoke`, `embed`, `evaluate`, `generate`, `render`, `smoke`,
-  `threshold`) print what they did; a run that prints nothing counts as a failure. Library modules such
+- Entry points (`db`, `db_smoke`, `embed`, `evaluate`, `extract`, `generate`, `render`,
+  `smoke`, `threshold`) print what they did; a run that prints nothing counts as a failure. Library modules such
   as `retrieve`, `lc_retriever` and `config` have no `__main__`, so `python -m` on them
   does nothing by design.
 - When other services run in Docker Compose, they reach the database by its service name
@@ -70,8 +72,8 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 
 ## Scope
 
-In progress, in order: PDF rendering (two layouts; toolchain per decision 009) →
-extraction → matching + gate → FastAPI + Docker → n8n workflow → README and case study.
+In progress, in order: matching + gate → FastAPI + Docker → n8n workflow → README and
+case study.
 
 Deliberately out of scope: LangGraph (declared in pyproject.toml for the dropped
 milestone 5; don't import it), brand aliasing (decision 008), cross-language
