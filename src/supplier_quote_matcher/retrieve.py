@@ -102,6 +102,11 @@ def search_vector(
     Ordered by distance rather than by the derived similarity: the two are
     monotonically related, but the distance form is what an ANN index would
     be able to use later.
+
+    Exact ties are broken by code, inside the SQL and before LIMIT. Twins
+    (identical text) have identical vectors and tie exactly, and Postgres
+    does not order ties deterministically, so without `code` a tie straddling
+    the LIMIT could change which rows come back at all.
     """
     with conn.cursor() as cur:
         cur.execute(
@@ -109,7 +114,7 @@ def search_vector(
             SELECT code, 1 - (vec <=> %s::vector) AS similarity
             FROM embedding
             WHERE variant = %s AND model = %s
-            ORDER BY vec <=> %s::vector
+            ORDER BY vec <=> %s::vector, code
             LIMIT %s
             """,
             (qvec, variant, model, qvec, k),

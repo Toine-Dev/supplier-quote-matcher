@@ -55,6 +55,8 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 - Missing values: `float('nan')` is truthy, and pandas 3 uses NaN for missing strings. Check
   text previews with `repr()` before any paid run.
 - Every file in `sql/` must be safe to run twice.
+- Exact similarity ties (twins have identical vectors) are broken by `code`, in the SQL
+  before `LIMIT` (`retrieve.search_vector`). Don't re-sort candidates afterwards.
 - Entry points (`db`, `db_smoke`, `embed`, `evaluate`, `extract`, `generate`, `render`,
   `smoke`, `threshold`) print what they did; a run that prints nothing counts as a failure. Library modules such
   as `retrieve`, `lc_retriever` and `config` have no `__main__`, so `python -m` on them
