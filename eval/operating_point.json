@@ -1,0 +1,15 @@
+{
+ "chosen_on": "tuning lines, vector path only (eval/split.json)",
+ "embedding_model": "text-embedding-3-small",
+ "guard_k": 5,
+ "signal": "top1 - top2 cosine similarity (decision 011)",
+ "target_precision": 0.99,
+ "threshold": 0.2826180170550594,
+ "tuning": {
+  "coverage": 0.289474,
+  "precision": 1.0,
+  "vector_coverage": 0.15625,
+  "vector_precision": 1.0
+ },
+ "variant": "B"
+}

@@ -741,3 +741,149 @@ Evidence (`data/generated/extractions/results.md`):
   independent.
 - Scope: one page template. Other supplier layouts have not been measured (see
   the parking lot).
+
+## 016 — Operating point: 99% precision target, margin threshold 0.2826
+**Date:** 2026-12-14 · **Status:** Accepted
+
+A line without a barcode is approved automatically when its top1 − top2 margin
+is ≥ 0.2826180170550594. Otherwise it goes to a person.
+
+**How the threshold was set.** Among the margins observed on the 160 tuning
+description-path lines, it is the lowest one at which the lines approved
+(margin ≥ it) reach the precision target. The 510 test lines play no part.
+Margins are compared with `>=`, with no tolerance. The threshold is
+stored unrounded in `eval/operating_point.json`. Tests check both sides of it:
+a margin equal to the threshold is approved, and a threshold one float step
+higher sends the line to a person.
+
+**Alternatives:** a 95% target (98% selects the same threshold). **Reason:**
+99% was chosen on 2026-12-13, before any measurement. A wrong automatic
+approval (the wrong product ordered or invoiced) costs more than a person's
+check, so the gate starts strict, and the trade-off table is what a client uses
+to relax it. The test lines, measured afterwards, support the choice: at 95%,
+test precision on the description path was 91.5% [86.9–94.5], entirely below
+the target.
+
+Evidence (`data/generated/gate/results.md`; precision with Wilson 95%):
+
+| Target | Threshold | Tuning, description path | Test, description path | Test, all lines |
+|---|---|---|---|---|
+| 0.95 | 0.1100 | 89/160 approved, 4 wrong, 95.5% [89.0–98.2] | 211/440, 18 wrong, 91.5% [86.9–94.5] | 281/510, 18 wrong, 93.6% [90.1–95.9] |
+| 0.98 | 0.2826 | 25/160, 0 wrong, 100% [86.7–100] | 53/440, 1 wrong, 98.1% [90.1–99.7] | 123/510, 1 wrong, 99.2% [95.5–99.9] |
+| 0.99 | 0.2826 | 25/160, 0 wrong, 100% [86.7–100] | 53/440, 1 wrong, 98.1% [90.1–99.7] | 123/510, 1 wrong, 99.2% [95.5–99.9] |
+
+- **What the 95% row shows.** All 18 test errors at 95% were trap lines, meaning
+  lines whose answer is `absent` or `ambiguous`: 13 absent, 4 from
+  `ambiguous_targeted`, and 1 `name_case` line whose answer is ambiguous. Trap
+  lines are 32.5% of description-path lines in tuning (52/160) and 40.9% in
+  test (180/440). Counting only the two trap modes, the figures are 25% and 36%.
+  The set was built to test exactly these lines, so these rates are not a
+  production estimate.
+- **What the threshold rests on.** The 98% and 99% targets pick the same point,
+  which is the lowest threshold with no errors on tuning (25/160, lower bound
+  86.7%). On unseen lines, the support is the test result: 52 of 53 correct,
+  98.1% [90.1–99.7]. This set cannot confirm a precision of 99% or more, even
+  with no errors: that needs about 380 error-free approvals (Wilson lower bound
+  ≥ 0.99 at n = 381).
+- **Barcode path.** 70/70 test barcodes were approved, all correct. This only
+  shows that the barcode path works mechanically: generated barcodes are always
+  right, so it says nothing about real suppliers' barcodes (see decision 017).
+- **The one error.** Q-2026-0151/3 reads "Bull's Eye Original (Bull’s Eye)".
+  That product is held out of the catalogue. The line was approved as "Bull's
+  Eye BBQ Sauce" (similarity 0.7317, next 0.4483), with a margin of 0.28344,
+  just 0.0008 above the threshold. The threshold was deliberately not moved: it
+  was chosen on tuning, and tuning it on a test error would make the test
+  figures optimistic.
+- **The cost of the stricter target.** Moving from 95% to 99% sends 158 more
+  test lines to a person (281 → 123 approved) and prevents 17 errors (18 → 1).
+- **What extraction cost.** Description-path recall@1 on the 170 scorable
+  tuning lines is 0.8734 from extracted text, the same as from the archived
+  generator text. Only 1 text differs, an emoji removed by `printable()`. Four
+  ambiguous lines changed their top-1 between two exactly tied twins, because
+  ties are now broken by code in the SQL (Q-2026-0067/1, 0112/5, 0119/3,
+  0142/2). Both codes in each tie are correct answers, so recall doesn't move.
+  A mutation test checked that recall@1 responds to the extracted text:
+  swapping two correct lines' descriptions in memory lowered it by exactly
+  2/170.
+- Rerunning at $0 gives byte-identical results; both `eval/` files are read
+  back and checked, never rewritten.
+
+## 017 — Barcode guard (top-5 agreement) and GTIN-14 normalisation
+**Date:** 2026-12-14 · **Status:** Accepted
+
+A barcode found in the catalogue is approved automatically only if that
+product is among the top 5 description-path candidates for the line's
+description. If it isn't, the line goes to a person with the reason "barcode
+disagrees with description". A barcode not in the catalogue goes to a person,
+as does a barcode whose product has no description. Alternatives: trust the
+barcode alone, or require agreement at top 1. Reason: k = 5 rests on
+judgement, not on these measurements. It was fixed before measuring, and it
+stays: the barcode is the stronger evidence, so the description only has to be
+compatible with it. These rank measurements don't separate top-1 from top-5. On the
+108 tuning unique-answer lines from `baseline_name`, `name_case`,
+`name_deaccent` and `brand_omitted` (unaltered descriptions, or descriptions altered by letter case, accents or a
+missing brand), the true
+product was rank 1 for 107 (99.1% [94.9–99.8]) and in the top 5 for all 108
+(100% [96.6–100]). Per mode, rank 1 was 100% except `name_deaccent`, 27/28.
+Which rule is better depends on how often real barcodes are wrong, and how.
+Synthetic data can't measure that, so it belongs in the client conversation.
+
+For context, both rules on the same lines and swaps:
+
+| Rule | Swaps missed (tuning) | Swaps missed (test) | Correct barcodes blocked |
+|---|---|---|---|
+| Top-5 (chosen) | 5/2970 | 9/6930 | 0/30 tuning, 0/70 test |
+| Top-1 | 0/2970 | 0/6930 | 2/30 tuning, 2/70 test (1 of the 4 is an exact tie) |
+
+Top-1 would have caught every swap, at the price of sending 4 correct barcodes
+to a person. This comparison was made after the fact and did not change k: on
+these numbers, choosing between the two is a choice about which kind of error
+matters more, and switching rules after seeing the test lines would bias the
+test figures.
+
+This sits in tension with decision 016, which starts the gate strict: by that
+logic top-1 is the stricter guard, and on these numbers it costs 4 checks per
+100 barcode lines. On a client's own quotes, whose descriptions are likely
+messier than these, measure top-1's cost first and propose it if that cost is
+acceptable.
+
+Evidence (`data/generated/gate/results.md`):
+- **Correct barcodes wrongly blocked:** 0/30 in tuning and 0/70 in test
+  [Wilson 0.0–5.2].
+- **Swap test.** In memory, at no API cost, each barcode line was given every
+  other barcode line's barcode, skipping twins. Swaps caught: 2965/2970 in
+  tuning and 6921/6930 in test. Lines whose every swap was caught: 25/30
+  [66.4–92.7] and 61/70 [77.3–93.1]. The intervals are on lines, not swaps,
+  because each line appears in about 99 swaps.
+- **The 14 misses.** All are at rank 3–5.
+  - 4 are two mirrored pairs of sibling products ("Chocolate Fudge Cake" /
+    "Clotted cream fudge"; two Doritos Nacho Cheese products). Their names
+    differ, so brand aliasing (decision 008) would not make them twins.
+  - 6 are weak candidates, with similarity 0.43–0.57.
+  - 4 are other products from the same brand, with similarity 0.67–0.74
+    (Pringles, and three Marks & Spencer products).
+- **Routes with no lines.** "Barcode not in catalogue", "barcode found, no
+  description" and "barcode disagrees with description" had 0 lines in this
+  data. Unit tests are their only coverage.
+
+**GTIN-14 normalisation.** The milestone-2 handoff said lookup used GTIN-14
+normalisation. It didn't: `lookup_exact_ref()` was a plain string match. Now
+the exact string is tried first. If that fails, the code is padded to 14
+digits, but only when it is digits only, has a GTIN length (8, 12, 13 or 14)
+and passes the GS1 check digit. Anything else is compared as an exact string.
+On load, the run fails if two catalogue codes become equal after
+normalisation (none do). 0 lookups needed normalisation in this data, so it
+is unit-tested but not measured.
+
+9 of the 2,708 catalogue codes fail the check. All 9 have 8 digits. Expanded
+as UPC-E, 5 give a UPC-A with a valid check digit (00132927, 00222535,
+00301019, 00312422, 00335033). The other 4 (00013029, 00018097, 00031858,
+00138679) fail both checks. All 9 are left as exact strings, so a supplier
+quoting the 12–14-digit form of one of the UPC-E five goes to a person.
+
+**Limitations, not changed (parked).** The guard checks only rank, not the
+size of the gap. Random swaps are easier to catch than real mistakes, such as
+the right product in the wrong size, so the swap test flatters the guard.
+8 of the 14 misses are other products from the same brand, the mirrored pairs
+included. A likely cause, not tested: variant B puts the brand in the text, so
+same-brand products crowd a line's top 5.
