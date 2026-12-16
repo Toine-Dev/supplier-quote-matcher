@@ -1,6 +1,6 @@
 """Application settings, read from environment variables and, in development, from .env."""
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +20,15 @@ class Settings(BaseSettings):
     postgres_db: str = "sqm"
     postgres_host: str = "localhost"
     postgres_port: int = 5432
+
+
+class ApiSettings(Settings):
+    """Settings only the API needs. A subclass, so the batch scripts, which call
+    Settings(), do not require an API key."""
+
+    api_key: SecretStr  # required: the API refuses to start without it
+    api_allow_paid: bool = False  # paid extraction/embedding calls are refused
+    max_upload_mb: int = Field(default=5, gt=0)
 
 
 def get_settings() -> Settings:

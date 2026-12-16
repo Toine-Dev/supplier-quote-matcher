@@ -887,3 +887,40 @@ the right product in the wrong size, so the swap test flatters the guard.
 8 of the 14 misses are other products from the same brand, the mirrored pairs
 included. A likely cause, not tested: variant B puts the brand in the text, so
 same-brand products crowd a line's top 5.
+
+## 018 — HTTP API: one uploaded PDF, paid calls off, API key, synchronous
+**Date:** 2026-12-16 · **Status:** Accepted
+
+`POST /quotes` takes one PDF as a multipart upload (field `file`) and returns,
+per line, the same decision `match` makes in batch, at the stored operating
+point. Proven on all 314 PDFs: 1,400 lines, 0 differences in route, path or
+code, $0.
+
+- **Input: an upload.** Alternatives: a file path, a URL to fetch, or JSON
+  with already-extracted text (moves extraction out of the API). Reason: n8n
+  sends the file it holds, and the service reads nothing it wasn't given.
+- **Paid calls off by default** (`API_ALLOW_PAID=false`). An uncached
+  extraction or uncached query texts return 402 with the cost estimate, and
+  no client is built. Alternative: pay on demand under a cap. Reason: the
+  project has an $8 cap, and a loop in a workflow should not be able to spend it.
+- **An API key** on `/quotes` (`X-API-Key`, compared in constant time).
+  Alternatives: no auth on localhost, or OAuth. Reason: the service will sit
+  behind n8n on a network; a shared secret is the least that is enough.
+- **Interactive docs open:** `/docs` and `/openapi.json` need no key (the
+  schema holds no secrets); requests from the docs page send the key through
+  Authorize. `/health` is open too.
+- **Synchronous, one PDF per request.** Alternative: a job queue with
+  polling. Reason: a quote takes seconds, and at one quote per incoming email
+  a queue adds a second moving part for no gain. Revisit for multi-page
+  documents or higher volume.
+
+Limitations, accepted:
+- **Single page only.** Extraction reads page 1 (`read_texts`), so a
+  multi-page PDF is refused (422) rather than silently truncated.
+- **No OCR.** A PDF without a text layer is refused (422). OCR stays out of
+  scope.
+- **The size limit runs after the upload is received.** `MAX_UPLOAD_MB` is
+  checked in the handler; an outer limit belongs to the Docker/proxy piece.
+- **Concurrent paid requests.** Two simultaneous paid requests for the same
+  new PDF can both pay; the cache write is atomic, so nothing is corrupted,
+  and paid calls are off by default.

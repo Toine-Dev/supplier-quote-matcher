@@ -9,7 +9,8 @@ reference lookup, then cosine search in pgvector → margin gate → human appro
 results.
 
 Built so far: generation, loading, embedding, retrieval, evaluation, PDF rendering,
-extraction, and matching with the confidence gate. The API and n8n are not built yet.
+extraction, matching with the confidence gate, and the HTTP API (`api.py`, no Docker
+image yet). n8n is not built yet.
 
 ## Commands
 
@@ -22,6 +23,13 @@ extraction, and matching with the confidence gate. The API and n8n are not built
   cache. If any query text still needs embedding, it prints the cost estimate and exits
   with code 2 without calling the API; `--pay` embeds them. A rerun costs $0 and is
   byte-identical.
+- API: `API_KEY=… uv run python -m supplier_quote_matcher.api` (or
+  `uv run uvicorn supplier_quote_matcher.api:create_app --factory --host 127.0.0.1 --port 8000`).
+  Binds 127.0.0.1:8000. `POST /quotes` (multipart field `file`, one single-page PDF,
+  header `X-API-Key`) returns one gate decision per line. Open routes, no key: `GET /health`
+  (echoes the stored threshold), `/docs` and `/openapi.json` (the key goes in through
+  Authorize). PDFs are accepted as `application/pdf` or `application/octet-stream`; the
+  `%PDF-` header decides.
 - Tests: `uv run pytest`
 - Lint and format: `uv run ruff check --fix src tests`, then `uv run ruff format src tests`
 - Dependencies: `uv add` / `uv remove` only after approval. Commit `pyproject.toml` and
@@ -31,8 +39,13 @@ extraction, and matching with the confidence gate. The API and n8n are not built
 
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–017 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 018.
+- `docs/decisions.md` is the decision log. Decisions 001–018 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 019.
+- API settings live in `config.ApiSettings` (a subclass, so batch scripts need no API key):
+  `API_KEY` (required, SecretStr; startup fails without it), `API_ALLOW_PAID` (default
+  false), `MAX_UPLOAD_MB` (default 5). The API reads `eval/operating_point.json` once at
+  startup and refuses to start if it is missing, invalid, or names another variant,
+  guard_k or embedding model.
 - `eval/split.json` (190 tuning + 510 test line keys) and `eval/operating_point.json`
   (target, threshold, tuning figures) are tracked. Read them; never overwrite them. The
   split was built once from the archived 190-line set, which a fresh clone doesn't have.
@@ -71,10 +84,19 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
   back to make a decision.
 - Exact similarity ties (twins have identical vectors) are broken by `code`, in the SQL
   before `LIMIT` (`retrieve.search_vector`). Don't re-sort candidates afterwards.
-- `match` builds its embedding client with `extract.openai_client()` (60 s timeout,
-  2 retries), the same limits as extraction. Not yet the batch scripts `embed`,
-  `evaluate` and `smoke`, which still use the library default (600 s, 2 retries).
-- Entry points (`db`, `db_smoke`, `embed`, `evaluate`, `extract`, `generate`, `match`,
+- API paid guard: an uncached extraction or uncached query texts return 402 with the cost
+  estimate unless `API_ALLOW_PAID` is true, and no OpenAI client is built. Never weaken
+  this check or flip the default.
+- API auth: `X-API-Key` compared with `hmac.compare_digest`, checked in middleware before
+  the body is read. Never log or print the key (a test checks captured logs). Only
+  `/health`, `/docs` and `/openapi.json` are open; every other route needs the key.
+- `api.py` must not use `from __future__ import annotations`: FastAPI resolves string
+  hints against module globals, so `Security(...)` on a key header created inside
+  `create_app()` is lost and the key becomes a required query parameter.
+- The API and `match` build their OpenAI client with `extract.openai_client()` (60 s
+  timeout, 2 retries), for extraction and embedding alike. Not yet the batch scripts
+  `embed`, `evaluate` and `smoke`, which still use the library default (600 s, 2 retries).
+- Entry points (`api`, `db`, `db_smoke`, `embed`, `evaluate`, `extract`, `generate`, `match`,
   `render`, `smoke`, `threshold`) print what they did; a run that prints nothing counts as a failure. Library modules such
   as `retrieve`, `lc_retriever` and `config` have no `__main__`, so `python -m` on them
   does nothing by design.
