@@ -37,6 +37,8 @@ image yet). n8n is not built yet.
 
 ## Things you can't guess from the code
 
+- `db.connect` has a 5 s connect timeout (`db.CONNECT_TIMEOUT_S`), so `/health` and the
+  container health check fail fast instead of hanging.
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
 - `docs/decisions.md` is the decision log. Decisions 001–018 exist; 008 is a reserved stub;

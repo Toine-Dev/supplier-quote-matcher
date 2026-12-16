@@ -49,6 +49,7 @@ CATALOGUE_COLUMNS = ["code", "product_name", "brands", "categories"]
 SOURCE_ROWS = 3000
 EMBEDDABLE_ROWS = 2631
 VARIANTS = 3  # A, B, C -- see sql/001_schema.sql
+CONNECT_TIMEOUT_S = 5
 
 
 def dsn(settings: Settings | None = None) -> str:
@@ -57,12 +58,17 @@ def dsn(settings: Settings | None = None) -> str:
     The password is a SecretStr, so it must be unwrapped explicitly. That
     friction is the point: a SecretStr will not be printed or logged by
     accident.
+
+    connect_timeout: a server that accepts the connection but never answers
+    would otherwise hang the caller (/health, the container health check)
+    instead of failing (tests/test_db.py).
     """
     s = settings or Settings()
     return (
         f"host={s.postgres_host} port={s.postgres_port} "
         f"dbname={s.postgres_db} user={s.postgres_user} "
-        f"password={s.postgres_password.get_secret_value()}"
+        f"password={s.postgres_password.get_secret_value()} "
+        f"connect_timeout={CONNECT_TIMEOUT_S}"
     )
 
 
