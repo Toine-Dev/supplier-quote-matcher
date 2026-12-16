@@ -1,6 +1,12 @@
+# Local stack: Postgres + pgvector, the HTTP API, n8n. Decision 019.
+# Published on the host's 127.0.0.1 only. Inside this network, services reach
+# each other by service name: n8n calls http://api:8000, the API uses db:5432.
+# Never `docker compose down -v`: it deletes pgdata and n8n_data.
+
 services:
   db:
-    image: pgvector/pgvector:pg18
+    # pg18 pinned by digest: the image already in use, not an upgrade.
+    image: pgvector/pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -16,5 +22,65 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build: .
+    image: supplier-quote-matcher-api:local
+    restart: unless-stopped
+    # The whole .env (it holds variables the API does not need). Acceptable
+    # locally; a client deployment gives each service only its own variables.
+    env_file: .env
+    environment:
+      # Override the host-run values in .env: inside the network, db is "db".
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Only what the API reads at runtime from git-ignored paths. A missing
+      # host path stops `up` instead of becoming an empty root-owned folder:
+      # on a fresh clone, run generate first.
+      - type: bind
+        source: ./data/generated/manifest.json  # held_out_codes, per request
+        target: /app/data/generated/manifest.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./data/generated/extractions/cache  # extraction cache
+        target: /app/data/generated/extractions/cache
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      # No curl in the image. /health answers 503 when the database is down
+      # (urlopen raises), and db.connect gives up after 5 s.
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=8)"
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  n8n:
+    # From ~/code/n8n-workflows/compose.yaml, with its own volume in this project.
+    # No env_file: n8n never sees the OpenAI key or the database password.
+    image: docker.n8n.io/n8nio/n8n:2.49.5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set N8N_ENCRYPTION_KEY in .env before the first start}
+      GENERIC_TIMEZONE: ${N8N_TIMEZONE:-Europe/Paris}
+      TZ: ${N8N_TIMEZONE:-Europe/Paris}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+
 volumes:
   pgdata:
+  n8n_data:

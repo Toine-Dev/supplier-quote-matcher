@@ -9,13 +9,15 @@ reference lookup, then cosine search in pgvector → margin gate → human appro
 results.
 
 Built so far: generation, loading, embedding, retrieval, evaluation, PDF rendering,
-extraction, matching with the confidence gate, and the HTTP API (`api.py`, no Docker
-image yet). n8n is not built yet.
+extraction, matching with the confidence gate, the HTTP API (`api.py`) and its Docker
+image, run in compose next to Postgres and n8n (decision 019). The n8n workflow is not
+built yet.
 
 ## Commands
 
-- Database: `docker compose up -d`; pause with `docker compose stop`. Never run
-  `docker compose down -v` (it deletes the data volume).
+- Stack: `docker compose up -d --build` starts db, api and n8n; pause with
+  `docker compose stop`. `docker compose up -d db` starts the database alone, for host
+  runs. Never run `docker compose down -v` (it deletes `pgdata` and `n8n_data`).
 - Run a module: `uv run python -m supplier_quote_matcher.<module>`
 - Match and gate: `uv run python -m supplier_quote_matcher.match` matches every extracted
   line, gates it at the stored operating point, and writes `data/generated/gate/`
@@ -25,11 +27,11 @@ image yet). n8n is not built yet.
   byte-identical.
 - API: `API_KEY=… uv run python -m supplier_quote_matcher.api` (or
   `uv run uvicorn supplier_quote_matcher.api:create_app --factory --host 127.0.0.1 --port 8000`).
-  Binds 127.0.0.1:8000. `POST /quotes` (multipart field `file`, one single-page PDF,
-  header `X-API-Key`) returns one gate decision per line. Open routes, no key: `GET /health`
-  (echoes the stored threshold), `/docs` and `/openapi.json` (the key goes in through
-  Authorize). PDFs are accepted as `application/pdf` or `application/octet-stream`; the
-  `%PDF-` header decides.
+  Binds 127.0.0.1:8000 by default (`--host`, `--port`). `POST /quotes` (multipart field
+  `file`, one single-page PDF, header `X-API-Key`) returns one gate decision per line.
+  Open routes, no key: `GET /health` (echoes the stored threshold), `/docs` and
+  `/openapi.json` (the key goes in through Authorize). PDFs are accepted as
+  `application/pdf` or `application/octet-stream`; the `%PDF-` header decides.
 - Tests: `uv run pytest`
 - Lint and format: `uv run ruff check --fix src tests`, then `uv run ruff format src tests`
 - Dependencies: `uv add` / `uv remove` only after approval. Commit `pyproject.toml` and
@@ -37,12 +39,32 @@ image yet). n8n is not built yet.
 
 ## Things you can't guess from the code
 
+- Compose services, all published on the host's 127.0.0.1 only: `db` (5432), `api`
+  (8000), `n8n` (5678). Inside the compose network, services use service names: n8n
+  calls the API at `http://api:8000`, the API reaches `db:5432`. The n8n-workflows
+  stack also uses 5678, so only one of the two can run at a time.
+- In its container the API binds 0.0.0.0 (the image's `CMD` passes `--host 0.0.0.0`),
+  so other containers can reach it; host runs keep the 127.0.0.1 default. The bind
+  address is an argument, not a setting, so no `.env` line can widen a host run.
+- `api` gets the whole `.env` via `env_file`; compose's `environment` overrides
+  `POSTGRES_HOST=db` and `POSTGRES_PORT=5432` (the `.env` values are for host runs). n8n
+  gets no `env_file`, only `N8N_ENCRYPTION_KEY` (required) and `N8N_TIMEZONE`
+  (default Europe/Paris).
+- The API container mounts only `data/generated/manifest.json` (read-only) and
+  `data/generated/extractions/cache/` (read-write), with `create_host_path: false`: a
+  missing path stops `docker compose up`. On a fresh clone, run `generate` (and the
+  extraction) first. Everything else it reads (`src/`, `eval/`) is in the image.
+- The image runs as uid/gid 1000 (build args `UID`, `GID`), the host user, so cache files
+  it writes stay yours. Another host uid needs `docker compose build --build-arg UID=…`.
+- The project is installed editable at `/app` in the image. Keep it that way: `match`,
+  `db` and `generate` find `eval/` and `data/` via `Path(__file__).parents[2]`.
 - `db.connect` has a 5 s connect timeout (`db.CONNECT_TIMEOUT_S`), so `/health` and the
   container health check fail fast instead of hanging.
+
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–018 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 019.
+- `docs/decisions.md` is the decision log. Decisions 001–019 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 020.
 - API settings live in `config.ApiSettings` (a subclass, so batch scripts need no API key):
   `API_KEY` (required, SecretStr; startup fails without it), `API_ALLOW_PAID` (default
   false), `MAX_UPLOAD_MB` (default 5). The API reads `eval/operating_point.json` once at
@@ -115,7 +137,7 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 
 ## Scope
 
-In progress, in order: FastAPI + Docker → n8n workflow → README and case study.
+In progress, in order: n8n workflow → README and case study (FastAPI + Docker is done).
 
 Deliberately out of scope: LangGraph (declared in pyproject.toml for the dropped
 milestone 5; don't import it), brand aliasing (decision 008), cross-language

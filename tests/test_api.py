@@ -396,3 +396,12 @@ def test_health_reports_an_unreachable_database(tmp_path):
     r = client_for(tmp_path, store=FakeStore(down=True)).get("/health")
     assert r.status_code == 503
     assert r.json()["database"] == "unreachable"
+
+
+def test_bind_host_defaults_to_loopback():
+    """Host runs stay on 127.0.0.1; only the image's CMD asks for 0.0.0.0."""
+    from supplier_quote_matcher.api import parse_args
+
+    assert parse_args([]).host == "127.0.0.1"
+    assert parse_args([]).port == 8000
+    assert parse_args(["--host", "0.0.0.0"]).host == "0.0.0.0"

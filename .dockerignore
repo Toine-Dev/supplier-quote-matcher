@@ -1,0 +1,31 @@
+# Build context for the API image: only pyproject.toml, uv.lock, README.md,
+# src/ and eval/ are copied, but the context itself must not carry secrets or data.
+
+# Secrets
+.env*
+!.env.example
+
+# Data and personal notes (data is bind-mounted at runtime, see compose.yaml)
+data/
+notes/
+CLAUDE.local.md
+
+# Environments, VCS, caches
+.venv/
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+mlruns/
+*.log
+
+# Not needed by the API
+spikes/
+notebooks/
+scripts/
+tests/
+.claude/
+.vscode/

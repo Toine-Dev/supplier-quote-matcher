@@ -924,3 +924,55 @@ Limitations, accepted:
 - **Concurrent paid requests.** Two simultaneous paid requests for the same
   new PDF can both pay; the cache write is atomic, so nothing is corrupted,
   and paid calls are off by default.
+
+## 019 — Containers: the API image, n8n in this compose, two mounts
+**Date:** 2026-12-16 · **Status:** Accepted
+
+`docker compose up -d --build` starts `db`, `api` and `n8n`, each published on
+the host's 127.0.0.1 only (5432, 8000, 5678). Inside the network, services use
+service names: n8n calls `http://api:8000`, the API reaches `db:5432`. Proven:
+all 314 PDFs through the container, 1,400 lines, 0 differences in route,
+path, code, barcode code or reason against `decisions.jsonl`, $0.
+
+- **Image: two stages, editable install at `/app`.** A pinned Python 3.13.18
+  slim and uv 0.13.7, both pinned by digest; `uv sync --frozen --no-dev`,
+  dependencies before code; no uv in the final stage; non-root user.
+  Alternative: one stage, or a non-editable install. Reason: `match`, `db`
+  and `generate` find `eval/` and `data/` via `Path(__file__).parents[2]`,
+  which is `/app` only while the code stays in `/app/src`.
+- **n8n in this compose.** Alternative: keep it in the separate n8n-workflows
+  stack and join networks. Reason: one command starts the whole demo from a
+  fresh clone, and n8n reaches the API by service name. It has its own
+  volume (`n8n_data`) and no `env_file`, so it never sees the OpenAI key or
+  the database password. With a client, n8n is usually their existing
+  instance; the API would then be a separate service it calls, with the same
+  contract.
+- **Mounted: only what the API reads from git-ignored paths.**
+  `data/generated/manifest.json` read-only (`verify_holdout` reads
+  `held_out_codes` on every request) and `data/generated/extractions/cache/`
+  read-write (cached extractions; written only when paid calls are allowed).
+  Both use `create_host_path: false`, so a missing path stops `up` instead of
+  becoming an empty root-owned folder. Alternative: mount all of
+  `data/generated/`. Reason: the container can touch only what it needs.
+  `eval/` is tracked, so it is in the image.
+- **Container user uid/gid 1000** (build args), matching the host user, so
+  cache files written in the container stay the host user's. Alternative:
+  `user: ${UID}` at runtime. Reason: bash does not export `UID`.
+- **Bind host is an argument** (`--host`, default 127.0.0.1); the image's
+  `CMD` passes 0.0.0.0. Alternative: an `API_HOST` setting. Reason: a setting
+  can come from `.env`, which would widen host runs.
+- **`db.connect` gets a 5 s connect timeout**, so `/health` and the health
+  check (Python `urllib`, no curl) fail fast instead of hanging.
+- **`db` pinned by digest** to the `pg18` image already in use, not an
+  upgrade.
+
+Limitations, accepted:
+- **`api` gets the whole `.env`** via `env_file`, including variables it does
+  not need (`N8N_ENCRYPTION_KEY`, for one). Acceptable locally; in a client
+  deployment each service would get only its own variables.
+- **Still no outer upload-size limit** (decision 018): no proxy in front.
+- **Another host uid** needs a rebuild with `--build-arg UID=…`.
+- **Port 5678** is shared with the n8n-workflows stack: one at a time.
+- **Image size 837 MB**, because the image installs the full lock: pyarrow +
+  pandas + numpy (~316 MB) are probably unused by the API's request path. An
+  API-only dependency group waits until after the freeze.

@@ -18,11 +18,13 @@ with the barcode guard, at the stored operating point.
 
 Run:  API_KEY=... uv run uvicorn supplier_quote_matcher.api:create_app --factory \\
           --host 127.0.0.1 --port 8000
- or:  API_KEY=... uv run python -m supplier_quote_matcher.api
+ or:  API_KEY=... uv run python -m supplier_quote_matcher.api [--host H] [--port P]
+      (binds 127.0.0.1:8000 by default; the Docker image passes --host 0.0.0.0)
 """
 
 # No `from __future__ import annotations` here: FastAPI resolves string hints
 # against module globals, so Security(api_key_header) inside create_app() is lost.
+import argparse
 import hmac
 import io
 import json
@@ -461,12 +463,25 @@ def create_app(
     return app
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """The bind address is an argument, not a setting, so no .env line can
+    widen a host run. The Docker image passes --host 0.0.0.0 in its CMD."""
+    ap = argparse.ArgumentParser(prog="python -m supplier_quote_matcher.api")
+    ap.add_argument("--host", default=HOST, help=f"bind address (default {HOST})")
+    ap.add_argument("--port", type=int, default=PORT, help=f"default {PORT}")
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
     import uvicorn
 
+    args = parse_args(argv)
     app = create_app()
-    print(f"api: serving on http://{HOST}:{PORT} (key required except /health)")
-    uvicorn.run(app, host=HOST, port=PORT)
+    print(
+        f"api: serving on http://{args.host}:{args.port} "
+        "(key required except /health, /docs, /openapi.json)"
+    )
+    uvicorn.run(app, host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
