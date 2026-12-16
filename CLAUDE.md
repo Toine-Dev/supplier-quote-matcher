@@ -71,6 +71,9 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
   back to make a decision.
 - Exact similarity ties (twins have identical vectors) are broken by `code`, in the SQL
   before `LIMIT` (`retrieve.search_vector`). Don't re-sort candidates afterwards.
+- `match` builds its embedding client with `extract.openai_client()` (60 s timeout,
+  2 retries), the same limits as extraction. Not yet the batch scripts `embed`,
+  `evaluate` and `smoke`, which still use the library default (600 s, 2 retries).
 - Entry points (`db`, `db_smoke`, `embed`, `evaluate`, `extract`, `generate`, `match`,
   `render`, `smoke`, `threshold`) print what they did; a run that prints nothing counts as a failure. Library modules such
   as `retrieve`, `lc_retriever` and `config` have no `__main__`, so `python -m` on them

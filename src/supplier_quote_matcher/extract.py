@@ -37,6 +37,9 @@ from supplier_quote_matcher.generate import PROJECT_ROOT, Quote, QuoteLine, Rend
 from supplier_quote_matcher.render import ORDERS, layout, printable
 
 PROMPT_VERSION = "1"
+# Where main() keeps the cache for the default data directory; the API reads
+# and writes the same entries.
+CACHE_DIR = PROJECT_ROOT / "data" / "generated" / "extractions" / "cache"
 
 # gpt-4.1-mini list prices, USD per token. Used for estimates and run cost only.
 PRICE_IN = Decimal("0.40") / 1_000_000
@@ -633,10 +636,15 @@ class Job:
     text: str
 
 
+def layout_text(page: Any) -> str:
+    """The extraction input (decision 015). The only place layout mode is read."""
+    return page.extract_text(extraction_mode="layout")
+
+
 def read_texts(pdf: Path) -> dict[str, str]:
     page = PdfReader(pdf).pages[0]
     return {
-        "layout": page.extract_text(extraction_mode="layout"),
+        "layout": layout_text(page),
         "plain": page.extract_text(),
     }
 
@@ -649,11 +657,31 @@ def unique_missing(jobs: list[Job], cache: Cache, model: str) -> list[str]:
     return list(seen)
 
 
+def prompt_overhead_chars() -> int:
+    """Characters sent with every document: system prompt, schema, wrapper."""
+    return len(SYSTEM_PROMPT) + len(json.dumps(SCHEMA, ensure_ascii=False)) + 60
+
+
+def estimate_upper(text: str) -> dict[str, Any]:
+    """Cost bound for one document with no answer key to size the output.
+
+    Input uses the pessimistic chars/2.5 ratio of estimate(); output is the
+    hard cap MAX_OUTPUT_TOKENS, which the API cannot exceed.
+    """
+    tokens_in = (len(text) + prompt_overhead_chars()) * 2 // 5
+    return {
+        "calls": 1,
+        "input_tokens_upper_bound": tokens_in,
+        "output_tokens_upper_bound": MAX_OUTPUT_TOKENS,
+        "usd_upper_bound": tokens_in * PRICE_IN + MAX_OUTPUT_TOKENS * PRICE_OUT,
+    }
+
+
 def estimate(texts: list[str], quotes_by_text: dict[str, Quote]) -> dict[str, Any]:
     """Token and cost bounds for `texts`, from character counts (no tokenizer).
     chars/4 is the usual average; chars/2.5 is a pessimistic bound for text
     with many spaces and digits."""
-    overhead = len(SYSTEM_PROMPT) + len(json.dumps(SCHEMA, ensure_ascii=False)) + 60
+    overhead = prompt_overhead_chars()
     in_chars = sum(len(t) + overhead for t in texts)
     out_chars = 0
     for t in texts:
@@ -733,6 +761,50 @@ def spend(
             f"MAX_SPEND ${MAX_SPEND}"
         )
     return fetch(missing, cache, model, make_client())
+
+
+class PaidCallRefused(Exception):
+    """A document needs a paid call that is not allowed. Nothing was called."""
+
+    def __init__(self, reason: str, estimate: dict[str, Any]):
+        super().__init__(reason)
+        self.reason = reason
+        self.estimate = estimate
+
+
+class ExtractionFailed(Exception):
+    """The model answered, but the answer is not a usable extraction."""
+
+
+def extract_document(
+    text: str,
+    cache: Cache,
+    model: str,
+    allow_paid: bool,
+    make_client: Callable[[], Any],
+) -> tuple[ExtractedQuote, bool]:
+    """One document's layout text -> (extraction, came from the cache).
+
+    Same cache, prompt and client limits as the batch run. A cache miss is
+    called only when `allow_paid` and the bound is within MAX_SPEND; the
+    client is built only after both checks pass. The answer is cached
+    before validation, exactly as fetch() does.
+    """
+    entry = cache.get(model, text)
+    from_cache = entry is not None
+    if entry is None:
+        est = estimate_upper(text)
+        if not allow_paid:
+            raise PaidCallRefused("extraction not cached; paid calls are off", est)
+        if est["usd_upper_bound"] > MAX_SPEND:
+            raise PaidCallRefused(
+                f"upper cost bound exceeds MAX_SPEND ${MAX_SPEND}", est
+            )
+        entry = cache.put(model, text, call_model(make_client(), model, text))
+    wire, failure = validate(entry)
+    if failure:
+        raise ExtractionFailed(failure)
+    return to_extracted(wire), from_cache
 
 
 def chat_model_name() -> str:

@@ -546,39 +546,68 @@ def estimate(texts: list[str]) -> dict:
     }
 
 
+def catalogue_index(conn) -> tuple[CatalogueIndex, list[tuple]]:
+    """The reference index, and the (code, product_name, brands) rows it came from."""
+    cat_rows = conn.execute(
+        "SELECT code, product_name, brands FROM catalogue ORDER BY code"
+    ).fetchall()
+    index = CatalogueIndex(
+        [(code, name is not None and name.strip() != "") for code, name, _ in cat_rows]
+    )
+    return index, cat_rows
+
+
+def uncached_texts(conn, texts: list[str], model: str) -> list[str]:
+    """The texts, in the given order, that have no cached query embedding."""
+    cached = {
+        t
+        for (t,) in conn.execute(
+            "SELECT text FROM query_embedding WHERE model = %s AND text = ANY(%s)",
+            (model, texts),
+        ).fetchall()
+    }
+    return [t for t in texts if t not in cached]
+
+
+def candidates_by_text(
+    conn, texts: list[str], client, model: str
+) -> dict[str, list[Candidate]]:
+    """Top-K vector candidates per text. Embeds what is missing (needs a client)."""
+    from .retrieve import embed_queries, search_vector
+
+    vectors = embed_queries(conn, texts, client, model)
+    # Order exactly as the SQL returns it: ties are broken by code there,
+    # before LIMIT (retrieve.search_vector). No re-sort here.
+    return {t: search_vector(conn, vectors[t], VARIANT, model, k=TOP_K) for t in texts}
+
+
+def match_lines(
+    lines: list[tuple[str, str]],
+    threshold: float | None,
+    index: CatalogueIndex,
+    by_text: dict[str, list[Candidate]],
+) -> list[Decision]:
+    """One document's (ref, designation) lines -> one decision each."""
+    return [decide(ref, index.lookup(ref), by_text[d], threshold) for ref, d in lines]
+
+
 def gather(pay: bool, records: list[dict], extracted: dict, split: dict):
     from .config import Settings
     from .db import connect, verify_embeddings, verify_holdout
-    from .retrieve import embed_queries, search_vector
 
     settings = Settings()
     model = settings.embedding_model
     with connect(settings) as conn:
         verify_holdout(conn)
         verify_embeddings(conn)
-        cat_rows = conn.execute(
-            "SELECT code, product_name, brands FROM catalogue ORDER BY code"
-        ).fetchall()
-        index = CatalogueIndex(
-            [
-                (code, name is not None and name.strip() != "")
-                for code, name, _ in cat_rows
-            ]
-        )
+        index, cat_rows = catalogue_index(conn)
         print(
             f"catalogue: {len(cat_rows)} rows, {len(index.by_gtin)} valid GTINs, "
             "no GTIN-14 collisions"
         )
 
         texts = sorted({e["designation"] for e in extracted.values()})
-        cached = {
-            t
-            for (t,) in conn.execute(
-                "SELECT text FROM query_embedding WHERE model = %s AND text = ANY(%s)",
-                (model, texts),
-            ).fetchall()
-        }
-        missing = [t for t in texts if t not in cached]
+        missing = uncached_texts(conn, texts, model)
         print(f"query texts: {len(texts)} distinct, {len(missing)} not yet embedded")
         client = None
         if missing:
@@ -591,18 +620,14 @@ def gather(pay: bool, records: list[dict], extracted: dict, split: dict):
             if not pay:
                 print("no API calls made: run with --pay to embed them")
                 return None
-            from openai import OpenAI
+            # Same timeout and retries as extraction: every outside call has a
+            # time limit.
+            from .extract import openai_client
 
-            client = OpenAI(api_key=settings.openai_api_key.get_secret_value())
-        vectors = embed_queries(conn, texts, client, model)
+            client = openai_client()
+        by_text = candidates_by_text(conn, texts, client, model)
         if missing:
             print(f"embedded {len(missing)} query texts")
-
-        # Order exactly as the SQL returns it: ties are broken by code there,
-        # before LIMIT (retrieve.search_vector). No re-sort here.
-        by_text = {
-            t: search_vector(conn, vectors[t], VARIANT, model, k=TOP_K) for t in texts
-        }
 
     split_of = {tuple(k): "tuning" for k in split["tuning"]}
     split_of.update({tuple(k): "test" for k in split["test"]})
