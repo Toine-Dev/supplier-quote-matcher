@@ -1,0 +1,547 @@
+{
+  "name": "Quote review",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Quote review",
+        "formDescription": "Confirm or correct the lines the system could not approve on its own",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "hiddenField",
+              "fieldName": "message_id"
+            }
+          ]
+        },
+        "options": {
+          "buttonLabel": "Start review",
+          "path": "quote-review"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        96
+      ],
+      "id": "35cd9bc6-fc82-4d9a-ae82-5880cac4c76a",
+      "name": "Review form opened",
+      "webhookId": "13ab9dce-23af-4ce0-87fd-854fb220ac84"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit?gid=276266332#gid=276266332",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 276266332,
+          "mode": "list",
+          "cachedResultName": "lines",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit#gid=276266332"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "message_id",
+              "lookupValue": "={{ $json.message_id }}"
+            },
+            {
+              "lookupColumn": "outcome",
+              "lookupValue": "awaiting review"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        96
+      ],
+      "id": "5cfe55f3-63d6-40ed-b621-8c2ca399d2ba",
+      "name": "Get waiting lines",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dxpUY4zZKsPOaNfS",
+          "name": "Sheets — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// One drop-down per waiting line: the API's candidates, then \"None of these\".\nconst rows = $input.all().map(i => i.json)\n  .sort((a, b) => Number(a.line_no) - Number(b.line_no));\n\nconst formFields = rows.map(row => {\n  const candidates = JSON.parse(row.candidates || '[]');\n  const options = candidates.map((c, i) => ({\n    option: `${i + 1}. ${c.name ?? '(no name)'} [${c.code}]`,\n  }));\n  options.push({ option: 'None of these' });\n\n  return {\n    fieldLabel: `Line ${row.line_no}: ${row.description} (qty ${row.quantity}, ${row.unit_price} each)`,\n    fieldName: `line_${row.line_no}`,\n    fieldType: 'dropdown',\n    fieldOptions: { values: options },\n    requiredField: true,\n  };\n});\n\nreturn [{ json: { formFields } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "809ba869-641e-447c-b5eb-743030e6e3af",
+      "name": "Build review form"
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ $json.formFields }}",
+        "options": {
+          "formTitle": "=Review {{ $('Get waiting lines').first().json.quote_number }}",
+          "buttonLabel": "Submit decisions"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "124eca3b-f386-447a-afa5-8dd437ec2e61",
+      "name": "Review page",
+      "webhookId": "7b1a29d8-697f-4f0f-b5fe-a4e38ed0d083"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One sheet update per waiting line, from the reviewer's answers.\nconst answers = $input.first().json;                       // the Review page submission\nconst rows = $('Get waiting lines').all().map(i => i.json);\nconst decidedAt = answers.submittedAt;\n\nreturn rows.map(row => {\n  const answer = answers[`line_${row.line_no}`];\n  if (answer === undefined) {\n    throw new Error(`No answer for line ${row.line_no} (${row.line_key})`);\n  }\n\n  if (answer === 'None of these') {\n    return { json: { line_key: row.line_key, outcome: 'no match',\n      product_code: '', product_name: '', decided_by: 'review form', decided_at: decidedAt } };\n  }\n\n  // Options read \"2. Product name [code]\": the number is the candidate's rank.\n  const rank = parseInt(answer, 10);\n  const code = (answer.match(/\\[([^\\]]+)\\]\\s*$/) || [])[1];\n  const chosen = JSON.parse(row.candidates || '[]')[rank - 1];\n  if (!chosen || chosen.code !== code) {\n    throw new Error(`Answer \"${answer}\" does not match the stored candidates for line ${row.line_no}`);\n  }\n\n  return { json: { line_key: row.line_key,\n    outcome: rank === 1 ? 'approved by a person' : 'corrected',\n    product_code: chosen.code, product_name: chosen.name ?? '',\n    decided_by: 'review form', decided_at: decidedAt } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "176b0da1-0e42-4b15-9dd1-4c3661c7d2b9",
+      "name": "Turn answers into updates"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit?gid=276266332#gid=276266332",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 276266332,
+          "mode": "list",
+          "cachedResultName": "lines",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit#gid=276266332"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "line_key": "={{ $json.line_key }}",
+            "outcome": "={{ $json.outcome }}",
+            "product_code": "={{ $json.product_code }}",
+            "product_name": "={{ $json.product_name }}",
+            "decided_by": "={{ $json.decided_by }}",
+            "decided_at": "={{ $json.decided_at }}"
+          },
+          "matchingColumns": [
+            "line_key"
+          ],
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "quote_number",
+              "displayName": "quote_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "line_no",
+              "displayName": "line_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "unit_price",
+              "displayName": "unit_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "line_total",
+              "displayName": "line_total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_code",
+              "displayName": "product_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_name",
+              "displayName": "product_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "path",
+              "displayName": "path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "margin",
+              "displayName": "margin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "line_key",
+              "displayName": "line_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "candidates",
+              "displayName": "candidates",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "84a867e3-da69-4de4-a2eb-6381dc3393d0",
+      "name": "Record decisions",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dxpUY4zZKsPOaNfS",
+          "name": "Sheets — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Decisions recorded",
+        "completionMessage": "Thank you. You can close this tab.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        1568,
+        0
+      ],
+      "id": "648a7126-93d9-4cee-a447-6c671932cd26",
+      "name": "Done page",
+      "webhookId": "86f4c981-8b76-48e0-8697-0b6aaca16e5b",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "25962589-e1dc-4dff-9a8d-17122f061b22",
+              "leftValue": "={{ $json.line_key }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        96
+      ],
+      "id": "b17afb42-860a-49a6-91bf-0737cdfdac7b",
+      "name": "Anything to review?"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Nothing left to review",
+        "completionMessage": "This quote has already been reviewed. You can close this tab.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        672,
+        192
+      ],
+      "id": "23fe63a1-a143-49a4-b6e8-a8e6826066fd",
+      "name": "Already reviewed",
+      "webhookId": "c97e97bd-b53a-4797-b911-e5cb939f78f5"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Review form opened": {
+      "main": [
+        [
+          {
+            "node": "Get waiting lines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get waiting lines": {
+      "main": [
+        [
+          {
+            "node": "Anything to review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build review form": {
+      "main": [
+        [
+          {
+            "node": "Review page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review page": {
+      "main": [
+        [
+          {
+            "node": "Turn answers into updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Turn answers into updates": {
+      "main": [
+        [
+          {
+            "node": "Record decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record decisions": {
+      "main": [
+        [
+          {
+            "node": "Done page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to review?": {
+      "main": [
+        [
+          {
+            "node": "Build review form",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Already reviewed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already reviewed": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "azgTXaRzhCIDM9XO",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "b0150169-cab5-41ff-8874-18582215966d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "91a3119452f96c2642cd335e646b2ee77fd0f2ceffaf9a1f3407711029bd59f5"
+  },
+  "nodeGroups": [],
+  "id": "r2Pq7jQfC2QwCMh7",
+  "tags": []
+}

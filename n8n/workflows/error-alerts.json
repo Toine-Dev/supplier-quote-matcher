@@ -1,0 +1,68 @@
+{
+  "name": "Error alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "537bc379-8157-483d-8e68-b61f59283bc7",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "toinedev.demo@gmail.com",
+        "subject": "=n8n failure: {{ $json.workflow.name }}",
+        "message": "=<p><b>Workflow:</b> {{ $json.workflow.name }}<br>\n<b>Failed node:</b> {{ $json.execution.lastNodeExecuted }}<br>\n<b>Error:</b> {{ $json.execution.error.message }}<br>\n<b>Run:</b> <a href=\"{{ $json.execution.url }}\">open it in n8n</a></p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "bf8ef8d5-aff2-4007-847e-ca407759a07a",
+      "name": "Send alert",
+      "webhookId": "fcb18d89-7d06-434d-8253-23abd7f00155",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CePxvGIEflqfIRvt",
+          "name": "Gmail — toinedev.demo"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "34d681ca-653b-4124-8ee6-cd6d20c34979",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "91a3119452f96c2642cd335e646b2ee77fd0f2ceffaf9a1f3407711029bd59f5"
+  },
+  "nodeGroups": [],
+  "id": "azgTXaRzhCIDM9XO",
+  "tags": []
+}

@@ -976,3 +976,55 @@ Limitations, accepted:
 - **Image size 837 MB**, because the image installs the full lock: pyarrow +
   pandas + numpy (~316 MB) are probably unused by the API's request path. An
   API-only dependency group waits until after the freeze.
+
+## 020 — n8n workflows: intake, a separate review form, alerts
+**Date:** 2026-12-17 · **Status:** Accepted
+
+Two workflows plus alerts, exported to `n8n/workflows/` (setup in
+`n8n/README.md`). **Quote intake:** Gmail trigger → skip emails already seen →
+`POST /quotes` → one row per quote and one per line in the Google Sheet → one
+review email per quote that has lines for a person. **Quote review:** a Form
+Trigger with a hidden `message_id` → the quote's waiting lines from the sheet
+→ a form built from JSON, one drop-down per line → decisions written back by
+`line_key`. **Error alerts:** the error workflow of the other two; it emails
+the failed node and error.
+
+- **Review is a separate workflow, started from a link.** Alternative:
+  send-and-wait, or a Wait node in form mode, inside intake. Reason: in n8n
+  2.49.5 neither can build its fields from data; the Form node can (Define
+  Form: Using JSON), but only after a Form Trigger. The pending state lives in
+  the sheet (`outcome = awaiting review`), so nothing waits inside n8n and
+  reviews survive restarts.
+- **Five outcomes:** `approved automatically`, `awaiting review`, `approved by
+  a person` (candidate 1), `corrected` (candidate 2 or 3), `no match`.
+  Alternative: approved/rejected only. Reason: corrected records that the
+  search's first choice was wrong; the gate did its job by sending the line to
+  a person. Keeping it distinct lets us measure later where the ranking fails.
+- **Refused documents: an email with the API's reason.** Two tries, 5 s
+  apart. Alternative: retry only 5xx. Reason: n8n's retry can't tell the
+  status codes apart, and retrying a deterministic refusal (402, 413, 415, 422)
+  costs nothing while paid calls are off.
+- **Deduplication on the Gmail message ID, before the API.** Alternative:
+  after the sheet writes. Reason: a quote is processed at most once, never
+  twice; a failure after the dedupe step is not retried, and the alert
+  workflow reports it.
+- **Sheets cell format "Let n8n format"** (`RAW`). Alternative: "Let Google
+  Sheets format". Reason: Sheets would read `00123` as the number 123;
+  `RAW` keeps identifiers as text. Prices arrive as decimal strings, so they
+  are converted with `Number()` explicitly to land as numbers.
+
+Limitations, accepted:
+- **The review link points to `localhost:5678`.** It works only on the
+  machine running n8n. A client deployment needs a reachable URL and sign-in
+  on the form.
+- **`decided_by` is `review form`**, not a person: the form has no sign-in.
+- **Google tokens expire 7 days** after sign-in while the OAuth app is in
+  Testing mode.
+- **Unreadable lines are only counted** (`unconvertible` on the `quotes`
+  tab); they get no row and no review.
+- **Supplier text inserted into the HTML emails is not escaped.**
+- **Only the first attachment of an email is processed**; further PDFs are
+  ignored without notice.
+- **A failure after deduplication can leave a quote partly written.** The
+  alert names the run, and the quote is finished by hand.
+- **If two people submit the same review, the last submission wins.**

@@ -1,0 +1,980 @@
+{
+  "name": "Quote intake",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "has:attachment filename:pdf"
+        },
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        96
+      ],
+      "id": "af7fa032-32c6-42f0-a698-01946400dc18",
+      "name": "New quote email",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CePxvGIEflqfIRvt",
+          "name": "Gmail — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/quotes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "attachment_0"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        96
+      ],
+      "id": "7b62b8f1-fb99-4f19-b94d-d9bd2463a16a",
+      "name": "Gate the quote",
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "r1OKjUlKmOC17ANx",
+          "name": "Quote API key (local)"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "lines",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        96
+      ],
+      "id": "644a6380-fafc-4dc8-91c2-cb9ab74f3d90",
+      "name": "One item per line"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.lines.route }}",
+                    "rightValue": "auto",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "98df838c-e786-441e-9559-0083d8bc24aa"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "auto"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d1cd2300-1063-4300-9c86-090677d037da",
+                    "leftValue": "={{ $json.lines.route }}",
+                    "rightValue": "human",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "person"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        80
+      ],
+      "id": "9b5a135e-07d6-4dd1-95ef-27e949e89d40",
+      "name": "Auto or person?"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit?gid=276266332#gid=276266332",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "quotes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "received_at": "={{ $now.toISO() }}",
+            "message_id": "={{ $('New quote email').item.json.id }}",
+            "from": "={{ $('New quote email').item.json.from.text }}",
+            "quote_number": "={{ $json.header.quote_number }}",
+            "supplier": "={{ $json.header.supplier }}",
+            "quote_date": "={{ $json.header.date }}",
+            "lines": "={{ $json.summary.lines }}",
+            "auto": "={{ $json.summary.auto }}",
+            "human": "={{ $json.summary.human }}",
+            "unconvertible": "={{ $json.summary.unconvertible }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quote_number",
+              "displayName": "quote_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quote_date",
+              "displayName": "quote_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lines",
+              "displayName": "lines",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "auto",
+              "displayName": "auto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "human",
+              "displayName": "human",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "unconvertible",
+              "displayName": "unconvertible",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "e8015b5b-e5f6-4e14-9cff-5203fb090f85",
+      "name": "Log the quote",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dxpUY4zZKsPOaNfS",
+          "name": "Sheets — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit?gid=276266332#gid=276266332",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 276266332,
+          "mode": "list",
+          "cachedResultName": "lines",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit#gid=276266332"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message_id": "={{ $('New quote email').item.json.id }}",
+            "quote_number": "={{ $json.header.quote_number }}",
+            "supplier": "={{ $json.header.supplier }}",
+            "line_no": "={{ $json.lines.line_no }}",
+            "description": "={{ $json.lines.description }}",
+            "reference": "={{ $json.lines.reference }}",
+            "quantity": "={{ $json.lines.quantity }}",
+            "unit_price": "={{ Number($json.lines.unit_price) }}",
+            "line_total": "={{ Number($json.lines.line_total) }}",
+            "product_code": "={{ $json.lines.matched_code }}",
+            "product_name": "={{ $json.lines.matched_name }}",
+            "decided_at": "={{ $now.toISO() }}",
+            "decided_by": "gate",
+            "outcome": "approved automatically",
+            "path": "={{ $json.lines.path }}",
+            "margin": "={{ $json.lines.margin }}",
+            "line_key": "={{ $('New quote email').item.json.id + ':' + $json.lines.line_no }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "quote_number",
+              "displayName": "quote_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "line_no",
+              "displayName": "line_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "unit_price",
+              "displayName": "unit_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "line_total",
+              "displayName": "line_total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "product_code",
+              "displayName": "product_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "product_name",
+              "displayName": "product_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "path",
+              "displayName": "path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "margin",
+              "displayName": "margin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "line_key",
+              "displayName": "line_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "candidates",
+              "displayName": "candidates",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "0314052d-c37c-4eb8-9af4-6020adcbc494",
+      "name": "Write auto lines",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dxpUY4zZKsPOaNfS",
+          "name": "Sheets — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit?gid=276266332#gid=276266332",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 276266332,
+          "mode": "list",
+          "cachedResultName": "lines",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EblRYZcJSYfiDBx7vQW3HW4gprWyWU_3gEX6ovP4cWs/edit#gid=276266332"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "outcome": "awaiting review",
+            "line_key": "={{ $('New quote email').item.json.id + ':' + $json.lines.line_no }}",
+            "reason": "={{ $json.lines.reason }}",
+            "candidates": "={{ JSON.stringify($json.lines.candidates) }}",
+            "message_id": "={{ $('New quote email').item.json.id }}",
+            "quote_number": "={{ $json.header.quote_number }}",
+            "supplier": "={{ $json.header.supplier }}",
+            "line_no": "={{ $json.lines.line_no }}",
+            "description": "={{ $json.lines.description }}",
+            "reference": "={{ $json.lines.reference }}",
+            "quantity": "={{ $json.lines.quantity }}",
+            "unit_price": "={{ Number($json.lines.unit_price) }}",
+            "line_total": "={{ Number($json.lines.line_total) }}",
+            "path": "={{ $json.lines.path }}",
+            "margin": "={{ $json.lines.margin }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quote_number",
+              "displayName": "quote_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "supplier",
+              "displayName": "supplier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "line_no",
+              "displayName": "line_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "unit_price",
+              "displayName": "unit_price",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "line_total",
+              "displayName": "line_total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_code",
+              "displayName": "product_code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product_name",
+              "displayName": "product_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "path",
+              "displayName": "path",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "margin",
+              "displayName": "margin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_at",
+              "displayName": "decided_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "line_key",
+              "displayName": "line_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "candidates",
+              "displayName": "candidates",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        192
+      ],
+      "id": "a61b4f7e-2e4d-4226-b965-3cc2299be5e6",
+      "name": "Queue person lines",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dxpUY4zZKsPOaNfS",
+          "name": "Sheets — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "message_id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        192
+      ],
+      "id": "c2476969-85c7-48b6-a0de-4c32aa230009",
+      "name": "One per quote"
+    },
+    {
+      "parameters": {
+        "sendTo": "toinedev.demo@gmail.com",
+        "subject": "=Review needed: {{ $json.quote_number }} ({{ $json.supplier }})",
+        "message": "=<p>Quote <b>{{ $json.quote_number }}</b> from {{ $json.supplier }} has lines the system could not approve on its own.</p> <p><a href=\"http://localhost:5678/form/quote-review?message_id={{ $json.message_id }}\">Review this quote</a></p>",
+        "options": {
+          "appendAttribution": "={{ false }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1568,
+        192
+      ],
+      "id": "126810ba-aae2-4f01-bf66-fcaea42a6b8e",
+      "name": "Ask for review",
+      "webhookId": "ea302ca9-6fba-45fc-b3ca-b9cdbefc8788",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CePxvGIEflqfIRvt",
+          "name": "Gmail — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "toinedev.demo@gmail.com",
+        "subject": "=Quote not processed: {{ $('New quote email').item.json.subject }}",
+        "message": "=<p>A quote email could not be processed automatically.</p>\n<p><b>From:</b> {{ $('New quote email').item.json.from.value[0].name }} ({{ $('New quote email').item.json.from.value[0].address }})<br>\n<b>Reason given by the API:</b> {{ (() => { try { return JSON.parse(JSON.parse($json.error.message.split(' - ').slice(1).join(' - '))).detail } catch (e) { return $json.error.message } })() }}</p>\n<p>Please handle this document by hand.</p>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        672,
+        288
+      ],
+      "id": "0f0436cf-ad8c-49b2-a645-c73e89854386",
+      "name": "Report refused quote",
+      "webhookId": "caa788ec-02fe-4898-b567-13bbf626018f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "CePxvGIEflqfIRvt",
+          "name": "Gmail — toinedev.demo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        224,
+        96
+      ],
+      "id": "b4cc908a-dab5-4bf6-a68d-56d9365e8689",
+      "name": "Skip emails already seen"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "New quote email": {
+      "main": [
+        [
+          {
+            "node": "Skip emails already seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gate the quote": {
+      "main": [
+        [
+          {
+            "node": "One item per line",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log the quote",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report refused quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per line": {
+      "main": [
+        [
+          {
+            "node": "Auto or person?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto or person?": {
+      "main": [
+        [
+          {
+            "node": "Write auto lines",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue person lines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue person lines": {
+      "main": [
+        [
+          {
+            "node": "One per quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One per quote": {
+      "main": [
+        [
+          {
+            "node": "Ask for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip emails already seen": {
+      "main": [
+        [
+          {
+            "node": "Gate the quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "azgTXaRzhCIDM9XO",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "82cf1572-20a8-4455-8e9d-58bb43c86e00",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "91a3119452f96c2642cd335e646b2ee77fd0f2ceffaf9a1f3407711029bd59f5"
+  },
+  "nodeGroups": [],
+  "id": "jPz1UvJXZMxs4X1D",
+  "tags": []
+}

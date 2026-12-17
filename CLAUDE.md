@@ -10,8 +10,8 @@ results.
 
 Built so far: generation, loading, embedding, retrieval, evaluation, PDF rendering,
 extraction, matching with the confidence gate, the HTTP API (`api.py`) and its Docker
-image, run in compose next to Postgres and n8n (decision 019). The n8n workflow is not
-built yet.
+image, run in compose next to Postgres and n8n (decision 019), and the n8n workflows
+(decision 020): Quote intake, Quote review, Error alerts.
 
 ## Commands
 
@@ -60,11 +60,17 @@ built yet.
   `db` and `generate` find `eval/` and `data/` via `Path(__file__).parents[2]`.
 - `db.connect` has a 5 s connect timeout (`db.CONNECT_TIMEOUT_S`), so `/health` and the
   container health check fail fast instead of hanging.
+- The n8n workflows live in `n8n/workflows/` (one JSON file per workflow);
+  `n8n/README.md` covers import, credentials, the Google Sheet and publish order. The
+  files are exports from the n8n editor: change the workflow in n8n and export it over
+  the file, never hand-edit the JSON. An export may hold credential references (id and
+  name) but no credential values and no pinned data (`pinData` absent or `{}`); check
+  both before committing one.
 
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–019 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 020.
+- `docs/decisions.md` is the decision log. Decisions 001–020 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 021.
 - API settings live in `config.ApiSettings` (a subclass, so batch scripts need no API key):
   `API_KEY` (required, SecretStr; startup fails without it), `API_ALLOW_PAID` (default
   false), `MAX_UPLOAD_MB` (default 5). The API reads `eval/operating_point.json` once at
@@ -98,7 +104,7 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 - Randomness: one `random.Random` per line, seeded from a stable key. Never seed from `hash()`.
 - Variant B (name + brand) is the production text representation. Changing `variant_text()`
   for B invalidates the evidence for decisions 010, 011 and 012.
-- The extractor (not built yet) must output the same `Rendered` model defined in
+- The extractor must output the same `Rendered` model defined in
   `generate.py`, so round-trip tests stay possible.
 - Missing values: `float('nan')` is truthy, and pandas 3 uses NaN for missing strings. Check
   text previews with `repr()` before any paid run.
@@ -137,7 +143,7 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 
 ## Scope
 
-In progress, in order: n8n workflow → README and case study (FastAPI + Docker is done).
+In progress: README and case study (FastAPI + Docker and the n8n workflows are done).
 
 Deliberately out of scope: LangGraph (declared in pyproject.toml for the dropped
 milestone 5; don't import it), brand aliasing (decision 008), cross-language
