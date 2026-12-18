@@ -12,7 +12,7 @@
         },
         "simple": false,
         "filters": {
-          "q": "has:attachment filename:pdf"
+          "q": "has:attachment filename:pdf -label:triage -from:me"
         },
         "options": {
           "downloadAttachments": true
@@ -969,7 +969,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "82cf1572-20a8-4455-8e9d-58bb43c86e00",
+  "versionId": "a1dc0379-7196-4e96-a34e-a8cc804eec3e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "91a3119452f96c2642cd335e646b2ee77fd0f2ceffaf9a1f3407711029bd59f5"

@@ -4,7 +4,7 @@ Three workflows, exported from n8n 2.49.5 (decision 020):
 
 | File | Workflow | What it does |
 |---|---|---|
-| `workflows/quote-intake.json` | Quote intake | Polls Gmail every minute for emails with a PDF attachment, skips emails it has already seen, sends the first PDF to the API (`POST http://api:8000/quotes`), writes one row per quote and one row per line to the Google Sheet, and sends one review email per quote that has lines a person must check. A document the API refuses produces an email with the API's reason. |
+| `workflows/quote-intake.json` | Quote intake | Polls Gmail every minute for emails with a PDF attachment, except mail labelled `triage` and mail the demo account sends itself (decision 021), skips emails it has already seen, sends the first PDF to the API (`POST http://api:8000/quotes`), writes one row per quote and one row per line to the Google Sheet, and sends one review email per quote that has lines a person must check. A document the API refuses produces an email with the API's reason. |
 | `workflows/quote-review.json` | Quote review | The page the review email links to. It reads the quote's waiting lines from the sheet, shows one drop-down per line (the API's candidates, then "None of these"), and writes the decisions back to the sheet. |
 | `workflows/error-alerts.json` | Error alerts | Sends an email when either of the other two workflows fails. |
 
@@ -84,7 +84,30 @@ Error alerts**, then save. Do this even if a value already shows: the exported
 setting names a workflow id from another instance, and if it points nowhere,
 failures go unreported.
 
-## 5. Publish
+## 5. Shared demo inbox
+
+The demo inbox is shared with a second workflow, an inbox-triage demo. Mail for it goes
+to `toinedev.demo+triage@gmail.com`, and a Gmail filter labels it `triage`. Quote intake
+searches `has:attachment filename:pdf -label:triage -from:me`, so it never reads triage
+mail or mail the demo account sends (decision 021). In Gmail, signed in as the demo
+account:
+
+1. **Label.** **Settings → Labels → Create new label:** `triage`.
+2. **Filter.** **Settings → Filters and Blocked Addresses → Create a new filter.**
+   **To:** `toinedev.demo+triage@gmail.com` → **Create filter**, then tick **Apply the
+   label: `triage`** and **Never send it to Spam** → **Create filter**.
+
+Things to know:
+
+- **Send test quotes from another address.** The search drops mail the demo account
+  sends itself (`-from:me`), so a quote sent from the demo account is never processed.
+- **Cc counts as To.** A quote sent to the plain address with the +triage address in
+  Cc gets the `triage` label too. It is not lost: the triage workflow gets it instead
+  of Quote intake.
+- **Labelling an older email by hand does nothing.** The trigger only asks Gmail for
+  mail newer than its last check.
+
+## 6. Publish
 
 Publish in this order: **Quote review** and **Error alerts** first, then **Quote
 intake** last. Intake sends emails that link to the review form, so the form must

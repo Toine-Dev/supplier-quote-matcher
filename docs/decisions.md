@@ -1028,3 +1028,53 @@ Limitations, accepted:
 - **A failure after deduplication can leave a quote partly written.** The
   alert names the run, and the quote is finished by hand.
 - **If two people submit the same review, the last submission wins.**
+
+## 021 — Quote intake shares the demo inbox: it ignores mail labelled `triage` and mail the account sends itself
+**Date:** 2026-12-18 · **Status:** Accepted
+
+The demo inbox is shared with a second workflow, an inbox-triage demo. Two Gmail
+triggers polling one inbox can both match the same email (a customer email sent to
+the triage address with a PDF attached, for one). A trigger can also read mail the
+system sent: n8n 2.49.5's Gmail trigger skips mail that is sent but not in the
+inbox, but mail the account sends to its own address (review requests, refusals,
+alerts) is in both. Triage mail is defined once, by a Gmail filter that labels mail
+to `toinedev.demo+triage@gmail.com` (setup in `n8n/README.md`). Quote intake
+searches `has:attachment filename:pdf -label:triage -from:me`; the triage workflow
+searches `label:triage -from:me`. Checked on 2026-12-18: before the change, an
+email to the +triage address with a 12-page PDF produced a refusal email from
+Quote intake (the overlap was real). After it, the same kind of email produced no
+Quote intake execution, and a single-page quote sent to the plain address was
+processed as before and did not get the `triage` label.
+
+- **The label defines the route, in one place.** Both workflows refer to the
+  label, so changing the route means changing the filter only. Alternative: an
+  exclusion-only search in the triage workflow. Reason: the definition of a quote
+  would live in two searches and drift, and triage would read every other email,
+  Google security alerts included.
+- **Exclusive by construction.** Quote intake requires the label absent, triage
+  requires it present, so no email can match both.
+- **`-from:me` in both searches.** Reason: it prevents a loop. No system email
+  carries a PDF today, but if one did (the original quote attached to the review
+  email, for one), Quote intake would process it and send another review email
+  indefinitely: each email has a new message ID, which the dedupe step does not
+  catch.
+- **One Google account.** Alternative: a second account for triage, which would
+  isolate the two workflows completely. Reason: it adds two credentials and a
+  second set of 7-day tokens to reconnect, for no gain in what the demo shows.
+- **Two workflows, not one intake with a Switch.** Alternative: one intake
+  workflow routing each email to quote or triage handling, the right shape when
+  routing needs judgement. Reason: here the address decides the route, so no
+  judgement is needed, and it would rebuild the tested Quote intake during the
+  scope freeze (parking lot).
+
+Limitations, accepted:
+- **Test quotes must come from an address other than the demo account**
+  (`-from:me`).
+- **The Gmail filter lives outside the repo.** It is set up by hand
+  (`n8n/README.md`).
+- **Adding the label by hand to an older email triggers nothing.** The trigger
+  only asks Gmail for mail newer than its last check.
+- **A quote with the +triage address in Cc goes to triage.** Checked on
+  2026-12-18: an email to the plain address with the +triage address in Cc got
+  the `triage` label, and Quote intake did not process it. Such a quote is not
+  lost: it goes to the triage workflow instead of Quote intake.

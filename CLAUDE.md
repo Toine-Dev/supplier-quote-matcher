@@ -69,8 +69,8 @@ image, run in compose next to Postgres and n8n (decision 019), and the n8n workf
 
 - `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
   `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–020 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 021.
+- `docs/decisions.md` is the decision log. Decisions 001–021 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 022.
 - API settings live in `config.ApiSettings` (a subclass, so batch scripts need no API key):
   `API_KEY` (required, SecretStr; startup fails without it), `API_ALLOW_PAID` (default
   false), `MAX_UPLOAD_MB` (default 5). The API reads `eval/operating_point.json` once at
