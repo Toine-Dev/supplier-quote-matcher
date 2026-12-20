@@ -190,15 +190,16 @@ def pivot_modes(summary: pd.DataFrame, k: int = 5) -> pd.DataFrame:
 
 
 def main(k: int = 5, use_reference: bool = False) -> None:
-    from openai import OpenAI
-
     from .config import Settings
     from .db import connect, verify_embeddings
+
+    # Local import: extract imports evaluate at module level, so a top-level one would loop.
+    from .extract import openai_client
     from .retrieve import embed_queries
 
     settings = Settings()
     model = settings.embedding_model
-    client = OpenAI(api_key=settings.openai_api_key.get_secret_value())
+    client = openai_client()  # 60 s timeout, 2 retries, as in the API
 
     lines = load_lines()
     print(f"{len(lines)} evaluation lines")

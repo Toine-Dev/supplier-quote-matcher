@@ -129,9 +129,10 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 - `api.py` must not use `from __future__ import annotations`: FastAPI resolves string
   hints against module globals, so `Security(...)` on a key header created inside
   `create_app()` is lost and the key becomes a required query parameter.
-- The API and `match` build their OpenAI client with `extract.openai_client()` (60 s
-  timeout, 2 retries), for extraction and embedding alike. Not yet the batch scripts
-  `embed`, `evaluate` and `smoke`, which still use the library default (600 s, 2 retries).
+- The API, `match`, `embed` and `evaluate` build their OpenAI client with
+  `extract.openai_client()` (60 s timeout, 2 retries), for extraction and embedding alike.
+  `smoke` goes through LangChain and passes the same `extract.REQUEST_TIMEOUT` and
+  `MAX_RETRIES`; without them LangChain sets no timeout at all.
 - Entry points (`api`, `db`, `db_smoke`, `embed`, `evaluate`, `extract`, `generate`, `match`,
   `render`, `smoke`, `threshold`) print what they did; a run that prints nothing counts as a failure. Library modules such
   as `retrieve`, `lc_retriever` and `config` have no `__main__`, so `python -m` on them

@@ -14,6 +14,7 @@ from openai import OpenAI
 
 from .config import Settings
 from .db import connect, verify_embeddings
+from .extract import openai_client
 
 # Price per million tokens, text-embedding-3-small, verified 2026-12-05.
 # Kept here rather than inlined so a rate change is one edit with a date on it.
@@ -130,7 +131,7 @@ def embed_variant(
 def main(variants: tuple[str, ...] = ("A", "B", "C")) -> None:
     settings = Settings()
     model = settings.embedding_model
-    client = OpenAI(api_key=settings.openai_api_key.get_secret_value())
+    client = openai_client()  # 60 s timeout, 2 retries, as in the API
 
     total = Usage()
     with connect(settings) as conn:
