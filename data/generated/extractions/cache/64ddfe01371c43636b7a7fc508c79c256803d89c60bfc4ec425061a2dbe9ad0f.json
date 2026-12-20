@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0061\n Date : 2026-10-29\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nDel Monte Gold Ananasschijven Op\nSap Extra Sweet (360 G) - Del\nmonte\n48\nunite\n21.00\n1008.00\n2\nedulcorant 40 Sachet (70g)\n(Truvia)\n48\ncolis\n18.30\n878.40\n3\nFruit, nut and seed muesli (Marks\n& Spencer)\n24\nunite\n22.87\n548.88\n4\nJambonneau à l’os (Salaisons de\nPradelles)\n12\ncolis\n5.97\n71.64\nTotal HT (EUR)\n2506.92\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0061\",\"date\":\"2026-10-29\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Del Monte Gold Ananasschijven Op Sap Extra Sweet (360 G) - Del monte\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"21.00\",\"line_total\":\"1008.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"edulcorant 40 Sachet (70g) (Truvia)\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"18.30\",\"line_total\":\"878.40\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Fruit, nut and seed muesli (Marks & Spencer)\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"22.87\",\"line_total\":\"548.88\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Jambonneau à l’os (Salaisons de Pradelles)\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"5.97\",\"line_total\":\"71.64\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 835,
+  "completion_tokens": 232
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0017\n                                                                                                         Date : 2026-09-15\n\nSélection Gourmande SAS                                                 Client :\n1 rue de l'Exemple, 00000 Villefictive                                  Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                   Qté      Unité        PU HT        Montant HT\n    1     0028400017114           Doritos Flavored Tortilla Chips                48      carton         1.15             55.20\n                                  Nacho Cheese (Doritos, Frito Lay)\n    2                             Jus d'orange                                   36      boite          7.88            283.68\n    3                             Marks & Spencer Golden Syrup                   48      carton        19.61            941.28\n                                  flavored porridge\n    4                             Nappage Saveur Chocolat Et                     48      boite          8.81            422.88\n                                  Saveur Beurre De Cacahuetes -\n                                  Hershey's\n\n                                                                                             Total HT (EUR)           1703.04",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0017\",\"date\":\"2026-09-15\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0028400017114\",\"designation\":\"Doritos Flavored Tortilla Chips Nacho Cheese (Doritos, Frito Lay)\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"1.15\",\"line_total\":\"55.20\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Jus d'orange\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"7.88\",\"line_total\":\"283.68\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Marks & Spencer Golden Syrup flavored porridge\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"19.61\",\"line_total\":\"941.28\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Nappage Saveur Chocolat Et Saveur Beurre De Cacahuetes - Hershey's\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"8.81\",\"line_total\":\"422.88\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 856,
+  "completion_tokens": 224
+ }
+}

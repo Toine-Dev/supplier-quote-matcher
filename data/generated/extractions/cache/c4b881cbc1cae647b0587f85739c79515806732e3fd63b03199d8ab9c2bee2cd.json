@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0033\n Date : 2026-10-05\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nAnanas coupe dessert\n48\nsachet\n10.81\n518.88\n2\n00072083\nSandwich Poulet Rôti & Avocat -\nMarks & Spencer\n12\nsachet\n21.66\n259.92\n3\nSQWORMS NUCLEAR - Nuclear\nSqworms\n48\nunite\n6.45\n309.60\n4\nNESTLE RAISINETS MILK\nCHOCOLATE - Nestlé\n48\nsachet\n2.80\n134.40\n5\n0016000275799\nGeneral mills Céréales Lucky\nCharms Au Chocolat\n6\ncolis\n8.29\n49.74\n6\nPanettone - Pasticceria Dei Fiori\n6\ncarton\n5.24\n31.44\nTotal HT (EUR)\n1303.98\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0033\",\"date\":\"2026-10-05\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Ananas coupe dessert\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"10.81\",\"line_total\":\"518.88\"},{\"line_no\":\"2\",\"ref\":\"00072083\",\"designation\":\"Sandwich Poulet Rôti & Avocat - Marks & Spencer\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"21.66\",\"line_total\":\"259.92\"},{\"line_no\":\"3\",\"ref\":\"SQWORMS NUCLEAR - Nuclear\",\"designation\":\"Sqworms\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"6.45\",\"line_total\":\"309.60\"},{\"line_no\":\"4\",\"ref\":\"NESTLE RAISINETS MILK\",\"designation\":\"CHOCOLATE - Nestlé\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"2.80\",\"line_total\":\"134.40\"},{\"line_no\":\"5\",\"ref\":\"0016000275799\",\"designation\":\"General mills Céréales Lucky Charms Au Chocolat\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"8.29\",\"line_total\":\"49.74\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Panettone - Pasticceria Dei Fiori\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"5.24\",\"line_total\":\"31.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 877,
+  "completion_tokens": 309
+ }
+}

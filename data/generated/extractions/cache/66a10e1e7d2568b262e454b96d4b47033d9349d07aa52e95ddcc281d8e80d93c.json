@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0022\n Date : 2026-11-06\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nPorridge oats\n36\ncolis\n4.48\n161.28\n2\nMarks & Spencer Cracked Black\nPepper & Salt\n48\nunite\n23.46\n1126.08\n3\nWhite chocolate\n36\nsachet\n10.06\n362.16\n4\nNestle Toll House Nestle Toll House\nDark Chocolate Morsels 53% Cacao\n12\nsachet\n23.32\n279.84\n5\nNATURE VALLEY ROASTED NUT\nCRUNCH BATS ALMOND CRUNCH -\n6 CT (General Mills)\n48\nboite\n21.96\n1054.08\nTotal HT (EUR)\n2983.44\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0022\",\"date\":\"2026-11-06\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Porridge oats\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"4.48\",\"line_total\":\"161.28\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Marks & Spencer Cracked Black Pepper & Salt\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"23.46\",\"line_total\":\"1126.08\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"White chocolate\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"10.06\",\"line_total\":\"362.16\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Nestle Toll House Nestle Toll House Dark Chocolate Morsels 53% Cacao\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"23.32\",\"line_total\":\"279.84\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"NATURE VALLEY ROASTED NUT CRUNCH BATS ALMOND CRUNCH - 6 CT (General Mills)\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"21.96\",\"line_total\":\"1054.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 846,
+  "completion_tokens": 260
+ }
+}

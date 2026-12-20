@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0072\n                                                                                                        Date : 2026-10-28\n\nDelmare Trading SARL                                                   Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n    1                             Farine de Ble Blanche                          6      boite        14.98              89.88\n    2                             Ice Cream Inspired Toffees (Marks             96      unite        13.16           1263.36\n                                  & Spencer)\n    3                             Tabasco Green Pepper Sauce                    12      sachet       23.09            277.08\n\n                                                                                           Total HT (EUR)            1630.32",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0072\",\"date\":\"2026-10-28\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Farine de Ble Blanche\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"14.98\",\"line_total\":\"89.88\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Ice Cream Inspired Toffees (Marks & Spencer)\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"13.16\",\"line_total\":\"1263.36\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Tabasco Green Pepper Sauce\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"23.09\",\"line_total\":\"277.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 794,
+  "completion_tokens": 154
+ }
+}

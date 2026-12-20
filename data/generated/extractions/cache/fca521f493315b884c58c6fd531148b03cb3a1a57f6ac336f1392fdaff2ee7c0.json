@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0003\n Date : 2026-11-27\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nMarks & Spencer Chick-a-Boo\n24\ncolis\n18.57\n445.68\n2\nYogurt greek style 0% with honey\n12\nsachet\n20.11\n241.32\n3\nALL BUTTER SULTANA COOKIES -\nMarks & Spencer\n96\nboite\n12.50\n1200.00\nTotal HT (EUR)\n1887.00\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0003\",\"date\":\"2026-11-27\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Marks & Spencer Chick-a-Boo\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"18.57\",\"line_total\":\"445.68\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Yogurt greek style 0% with honey\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"20.11\",\"line_total\":\"241.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"ALL BUTTER SULTANA COOKIES - Marks & Spencer\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"12.50\",\"line_total\":\"1200.00\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 781,
+  "completion_tokens": 163
+ }
+}

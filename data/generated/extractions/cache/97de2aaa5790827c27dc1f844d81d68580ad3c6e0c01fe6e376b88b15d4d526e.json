@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0099\n Date : 2026-09-18\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n00088817\nDésignation\nKatsuo fumi furikake rice\nseasoning (Ajishima Foods Co.\nLtd.)\nFrito Lay Doritos Tortilla Chips\nFlavored, Nacho Cheese\nGreen Pepper Sauce - Mc. Ilhenny\nCo., Tabasco\nM&S Milk chocolate balls\nCookies 'n' Creme Drops - Hershey\nQté\n 48\n24\n48\n36\n48\nUnité\ncolis\nsachet\nsachet\nunite\nboite\nPU HT\n10.56\n13.93\n11.95\n24.53\n 3.56\nMontant HT\n 506.88\n334.32\n573.60\n883.08\n170.88\nTotal HT (EUR)\n2468.76\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0099\",\"date\":\"2026-09-18\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00088817\",\"designation\":\"Katsuo fumi furikake rice seasoning (Ajishima Foods Co. Ltd.)\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"10.56\",\"line_total\":\"506.88\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Frito Lay Doritos Tortilla Chips Flavored, Nacho Cheese\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"13.93\",\"line_total\":\"334.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Green Pepper Sauce - Mc. Ilhenny Co., Tabasco\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"11.95\",\"line_total\":\"573.60\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"M&S Milk chocolate balls\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"24.53\",\"line_total\":\"883.08\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Cookies 'n' Creme Drops - Hershey\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"3.56\",\"line_total\":\"170.88\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 853,
+  "completion_tokens": 262
+ }
+}

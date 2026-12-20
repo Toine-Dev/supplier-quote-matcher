@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0018\n Date : 2026-11-08\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n0012000112270\nDésignation\nUrid whole - Matpe beans\nIced Tea Peach (Lipton, Unilever)\nKraft Macaroni & cheese\nAloe Vera Grape & Apple Juice\nTamari Soy Sauce - Kikkoman\nApple Juice\nQté\n 24\n48\n96\n 6\n36\n48\nUnité\nunite\nboite\nboite\ncarton\ncarton\nsachet\nPU HT\n 3.35\n9.80\n8.91\n4.30\n8.74\n9.42\nMontant HT\n 80.40\n470.40\n855.36\n 25.80\n314.64\n452.16\nTotal HT (EUR)\n2198.76\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0018\",\"date\":\"2026-11-08\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0012000112270\",\"designation\":\"Urid whole - Matpe beans\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"3.35\",\"line_total\":\"80.40\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Iced Tea Peach (Lipton, Unilever)\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"9.80\",\"line_total\":\"470.40\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Kraft Macaroni & cheese\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"8.91\",\"line_total\":\"855.36\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Aloe Vera Grape & Apple Juice\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"4.30\",\"line_total\":\"25.80\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Tamari Soy Sauce - Kikkoman\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"8.74\",\"line_total\":\"314.64\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Apple Juice\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"9.42\",\"line_total\":\"452.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 852,
+  "completion_tokens": 280
+ }
+}

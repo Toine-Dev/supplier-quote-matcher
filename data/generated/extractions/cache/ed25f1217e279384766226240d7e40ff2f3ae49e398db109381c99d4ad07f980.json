@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0010\n Date : 2026-09-27\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nMarks & Spencer Spiketail the\ndinosaur\n24\nboite\n23.11\n554.64\n2\nMinute Maid Lemonade - Minute\nMaid\n24\nunite\n19.58\n469.92\n3\nSainsbury's, Marks & Spencer,\nTaste the difference Taste the\nDifference 2 British Beef Peppered\nSteak Burgers\n6\nsachet\n6.85\n41.10\nTotal HT (EUR)\n1065.66\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0010\",\"date\":\"2026-09-27\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Marks & Spencer Spiketail the dinosaur\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"23.11\",\"line_total\":\"554.64\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Minute Maid Lemonade - Minute Maid\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"19.58\",\"line_total\":\"469.92\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Sainsbury's, Marks & Spencer, Taste the difference Taste the Difference 2 British Beef Peppered Steak Burgers\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"6.85\",\"line_total\":\"41.10\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 796,
+  "completion_tokens": 171
+ }
+}

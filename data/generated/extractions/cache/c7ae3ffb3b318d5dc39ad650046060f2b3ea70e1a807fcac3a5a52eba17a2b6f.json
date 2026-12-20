@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0111\n Date : 2026-11-17\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n00235624\nTuna & Sweetcorn Sandwhich -\nSainsbury's\n24\ncarton\n7.29\n174.96\n2\nDole DOLE PINEAPPLE IN JUICE\n6\nboite\n5.55\n33.30\n3\nFunghi grigliati Migros\n6\nsachet\n23.86\n143.16\nTotal HT (EUR)\n351.42\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0111\",\"date\":\"2026-11-17\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00235624\",\"designation\":\"Tuna & Sweetcorn Sandwhich - Sainsbury's\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"7.29\",\"line_total\":\"174.96\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Dole DOLE PINEAPPLE IN JUICE\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"5.55\",\"line_total\":\"33.30\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Funghi grigliati Migros\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"23.86\",\"line_total\":\"143.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 783,
+  "completion_tokens": 166
+ }
+}

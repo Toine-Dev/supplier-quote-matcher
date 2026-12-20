@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0084\n Date : 2026-11-15\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nTofurky Oven Roasted Turkey Style\nDeli Slices\n6\nunite\n13.85\n83.10\n2\nVELVEETA ORIGINAL PASTEURIZED\nRECIPE CHEESE PRODUCT -\nVelveeta\n36\ncarton\n21.61\n777.96\n3\nWINTERGREEN\n6\ncarton\n15.70\n94.20\nTotal HT (EUR)\n955.26\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0084\",\"date\":\"2026-11-15\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Tofurky Oven Roasted Turkey Style Deli Slices\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"13.85\",\"line_total\":\"83.10\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"VELVEETA ORIGINAL PASTEURIZED RECIPE CHEESE PRODUCT - Velveeta\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"21.61\",\"line_total\":\"777.96\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"WINTERGREEN\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"15.70\",\"line_total\":\"94.20\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 784,
+  "completion_tokens": 165
+ }
+}

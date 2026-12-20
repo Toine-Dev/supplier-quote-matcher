@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0049\n Date : 2026-10-24\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\nDésignation\nUltimate English Muffins\nSweet & Salty Nut (Nature Valley)\nPeanut Butter Cups Mini Bag -\nReese's\nFruit variety hard candy,\nwatermelon, pineapple, mango\nmelon, wild cherry, fruit punch,\ngreen apple, grape, tangerine,\nstrawberry, raspberry - Lifesavers\nBlueberry Almond Dark Chocolate\nMuffin double chocolat\nQté\n 96\n 6\n48\n96\n12\n12\nUnité\nunite\ncolis\nboite\nunite\ncarton\ncolis\nPU HT\n19.99\n15.30\n 2.41\n4.38\n25.35\n22.52\nMontant HT\n 1919.04\n 91.80\n115.68\n420.48\n304.20\n270.24\nTotal HT (EUR)\n3121.44\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0049\",\"date\":\"2026-10-24\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Ultimate English Muffins\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"19.99\",\"line_total\":\"1919.04\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Sweet & Salty Nut (Nature Valley)\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"15.30\",\"line_total\":\"91.80\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Peanut Butter Cups Mini Bag - Reese's\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"2.41\",\"line_total\":\"115.68\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Fruit variety hard candy, watermelon, pineapple, mango melon, wild cherry, fruit punch, green apple, grape, tangerine, strawberry, raspberry - Lifesavers\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"4.38\",\"line_total\":\"420.48\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Blueberry Almond Dark Chocolate\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"25.35\",\"line_total\":\"304.20\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Muffin double chocolat\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"22.52\",\"line_total\":\"270.24\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 875,
+  "completion_tokens": 298
+ }
+}

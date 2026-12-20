@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0092\n                                                                                                        Date : 2026-09-20\n\nÉtablissements Vaquier                                                 Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n    1                             Sandwich fromage red leicester et             12      unite          4.62             55.44\n                                  tomates - Marks & Spencer\n    2                             Lawrys Chili Seasoning Mix - 5.7               6      sachet       23.92            143.52\n                                  Oz. Package\n    3                             Cinnamon Toast Crunch                         48      colis          4.36           209.28\n    4                             Golden seafood GOLDEN FLUFF                   96      boite          1.17           112.32\n                                  100 CAL MICROWAVE POPCORN\n\n                                                                                           Total HT (EUR)             520.56",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0092\",\"date\":\"2026-09-20\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Sandwich fromage red leicester et tomates - Marks & Spencer\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"4.62\",\"line_total\":\"55.44\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Lawrys Chili Seasoning Mix - 5.7 Oz. Package\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"23.92\",\"line_total\":\"143.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Cinnamon Toast Crunch\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"4.36\",\"line_total\":\"209.28\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Golden seafood GOLDEN FLUFF 100 CAL MICROWAVE POPCORN\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"1.17\",\"line_total\":\"112.32\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 839,
+  "completion_tokens": 210
+ }
+}

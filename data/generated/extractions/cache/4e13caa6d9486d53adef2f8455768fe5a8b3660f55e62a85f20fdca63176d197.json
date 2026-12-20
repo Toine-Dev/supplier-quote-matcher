@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0005\n Date : 2026-11-05\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n0016000435322\nDésignation\nBuitoni Tortellini, Spinach Cheese\nBAGUETTE CONSTANCE CEREALES\nDel Monte Ananas coupé au sirop\nCinnamon Toast Crunch (General\nMills)\nQté\n 24\n24\n 6\n24\nUnité\nunite\ncolis\nunite\ncarton\nPU HT\n20.58\n12.30\n11.80\n20.09\nMontant HT\n 493.92\n295.20\n 70.80\n482.16\nTotal HT (EUR)\n1342.08\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0005\",\"date\":\"2026-11-05\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0016000435322\",\"designation\":\"Buitoni Tortellini, Spinach Cheese\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"20.58\",\"line_total\":\"493.92\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"BAGUETTE CONSTANCE CEREALES\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"12.30\",\"line_total\":\"295.20\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Del Monte Ananas coupé au sirop\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"11.80\",\"line_total\":\"70.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Cinnamon Toast Crunch (General Mills)\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"20.09\",\"line_total\":\"482.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 815,
+  "completion_tokens": 208
+ }
+}

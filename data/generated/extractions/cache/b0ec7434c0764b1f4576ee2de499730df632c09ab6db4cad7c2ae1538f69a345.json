@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0075\n Date : 2026-11-05\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nJOLLY RANCHER HARD CANDY\n6\nsachet\n12.33\n73.98\n2\nAmandes grillées salées\n48\nsachet\n2.85\n136.80\n3\n0029981009765\nDolce Pasticceria M-valentino Cake\nPandoro 25.70 Oz\n36\nboite\n8.59\n309.24\n4\nS'mores Pop Tarts (Kellogg's)\n48\ncolis\n19.97\n958.56\n5\nCocoa\n36\ncarton\n11.36\n408.96\n6\n0016229921446\nMango Nectar - Foco\n12\nsachet\n20.34\n244.08\nTotal HT (EUR)\n2131.62\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0075\",\"date\":\"2026-11-05\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"JOLLY RANCHER HARD CANDY\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"12.33\",\"line_total\":\"73.98\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Amandes grillées salées\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"2.85\",\"line_total\":\"136.80\"},{\"line_no\":\"3\",\"ref\":\"0029981009765\",\"designation\":\"Dolce Pasticceria M-valentino Cake Pandoro 25.70 Oz\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"8.59\",\"line_total\":\"309.24\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"S'mores Pop Tarts (Kellogg's)\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"19.97\",\"line_total\":\"958.56\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Cocoa\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"11.36\",\"line_total\":\"408.96\"},{\"line_no\":\"6\",\"ref\":\"0016229921446\",\"designation\":\"Mango Nectar - Foco\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"20.34\",\"line_total\":\"244.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 864,
+  "completion_tokens": 297
+ }
+}

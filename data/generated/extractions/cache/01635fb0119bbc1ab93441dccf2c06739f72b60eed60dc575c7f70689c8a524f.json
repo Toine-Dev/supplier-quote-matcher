@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0103\n Date : 2026-11-05\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nBoisson a base de jus de Lychee\n48\ncolis\n9.06\n434.88\n2\nTuna & sweetcorn - M&S\n24\ncolis\n1.21\n29.04\n3\nJCS Soda Kola Champagne, Reggae\nStyle (Reggae Style)\n48\nboite\n22.49\n1079.52\n4\nCornish cove grated cheddar\nmature (M&S)\n96\nboite\n6.83\n655.68\n5\nPizza pollo pesto pomodoro 424 g\n12\ncolis\n1.92\n23.04\n6\nGreen Pepper Sauce\n36\nunite\n7.97\n286.92\nTotal HT (EUR)\n2509.08\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0103\",\"date\":\"2026-11-05\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Boisson a base de jus de Lychee\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"9.06\",\"line_total\":\"434.88\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Tuna & sweetcorn - M&S\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"1.21\",\"line_total\":\"29.04\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"JCS Soda Kola Champagne, Reggae Style (Reggae Style)\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"22.49\",\"line_total\":\"1079.52\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Cornish cove grated cheddar mature (M&S)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"6.83\",\"line_total\":\"655.68\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Pizza pollo pesto pomodoro 424 g\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"1.92\",\"line_total\":\"23.04\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Green Pepper Sauce\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"7.97\",\"line_total\":\"286.92\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 854,
+  "completion_tokens": 286
+ }
+}

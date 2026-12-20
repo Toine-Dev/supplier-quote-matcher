@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0129\n Date : 2026-10-27\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nHeinz Ceaser salad dressing single\nserve packets\n96\ncarton\n14.96\n1436.16\n2\nSlow cooked venison with red wine\nsauce - Marks & Spencer\n96\nsachet\n6.17\n592.32\n3\nSalade à la Mexicaine au Maïs\ndoux, Poivrons, Riz et Avocat -\nMarks & Spencer\n36\nunite\n6.80\n244.80\n4\nTwizzlers strawberry Twists - goût\nfraise (Twizzlers)\n6\ncarton\n19.62\n117.72\nTotal HT (EUR)\n2391.00\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0129\",\"date\":\"2026-10-27\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Heinz Ceaser salad dressing single serve packets\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"14.96\",\"line_total\":\"1436.16\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Slow cooked venison with red wine sauce - Marks & Spencer\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"6.17\",\"line_total\":\"592.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Salade à la Mexicaine au Maïs doux, Poivrons, Riz et Avocat - Marks & Spencer\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"6.80\",\"line_total\":\"244.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Twizzlers strawberry Twists - goût fraise (Twizzlers)\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"19.62\",\"line_total\":\"117.72\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 833,
+  "completion_tokens": 227
+ }
+}

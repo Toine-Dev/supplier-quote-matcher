@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0008\n Date : 2026-11-15\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n00078726\nDésignation\nCheez-It Cheez It Baked Snack\nCrackers\nThin & Crispy Triple Chocolate Chip\nCookies (Pepperidge Farm)\nOriginal Barbecue Sauce 1.75\nPound (Kraft)\nGranforno Grissini, Gressins Pesto\n125g\n100% PURE MAPLE SYRUP\n(Aldi-Benner Company)\nRoasted veg with avocado (Marks\n& Spencer)\nQté\n 36\n96\n24\n24\n6\n96\nUnité\nsachet\nboite\ncarton\ncarton\nsachet\nboite\nPU HT\n 9.99\n21.54\n2.89\n16.36\n15.33\n4.48\nMontant HT\n 359.64\n2067.84\n69.36\n392.64\n91.98\n430.08\nTotal HT (EUR)\n3411.54\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0008\",\"date\":\"2026-11-15\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00078726\",\"designation\":\"Cheez-It Cheez It Baked Snack Crackers Thin & Crispy Triple Chocolate Chip Cookies (Pepperidge Farm)\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"9.99\",\"line_total\":\"359.64\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Original Barbecue Sauce 1.75 Pound (Kraft)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"21.54\",\"line_total\":\"2067.84\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Granforno Grissini, Gressins Pesto 125g\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"2.89\",\"line_total\":\"69.36\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"100% PURE MAPLE SYRUP (Aldi-Benner Company)\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"16.36\",\"line_total\":\"392.64\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Roasted veg with avocado (Marks & Spencer)\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"15.33\",\"line_total\":\"91.98\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"4.48\",\"line_total\":\"430.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 887,
+  "completion_tokens": 314
+ }
+}

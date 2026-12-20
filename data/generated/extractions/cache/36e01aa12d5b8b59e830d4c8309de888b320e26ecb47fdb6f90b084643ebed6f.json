@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0013\n Date : 2026-09-13\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nFrosted Flakes\n6\nunite\n1.19\n7.14\n2\nPoppy\n6\nsachet\n15.83\n94.98\n3\nTofurky\n36\nsachet\n24.55\n883.80\n4\nIliada Organic Greek Kalamata\nExtra Virgin Olive Oil, 17.1 FL Oz\n96\nboite\n24.44\n2346.24\n5\nSuper sweet corn & yellow pepper\nsoup - M&S\n24\ncarton\n11.17\n268.08\n6\nPeanut Butter Spread Roasted\nHoney Nut Creamy\n96\nunite\n17.01\n1632.96\nTotal HT (EUR)\n5233.20\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0013\",\"date\":\"2026-09-13\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Frosted Flakes\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"1.19\",\"line_total\":\"7.14\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Poppy\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"15.83\",\"line_total\":\"94.98\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Tofurky\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"24.55\",\"line_total\":\"883.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Iliada Organic Greek Kalamata Extra Virgin Olive Oil, 17.1 FL Oz\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"24.44\",\"line_total\":\"2346.24\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Super sweet corn & yellow pepper soup - M&S\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"11.17\",\"line_total\":\"268.08\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Peanut Butter Spread Roasted Honey Nut Creamy\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"17.01\",\"line_total\":\"1632.96\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 852,
+  "completion_tokens": 281
+ }
+}

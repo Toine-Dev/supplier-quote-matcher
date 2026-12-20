@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0078\n Date : 2026-11-17\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n0027878419154\nBalisto - Balisto\n36\nunite\n2.89\n104.04\n2\nBEEF JERKY - JACK LINK'S\n24\ncolis\n25.43\n610.32\n3\nM&ms peanut butter\n12\nboite\n7.97\n95.64\n4\nGoLean Crunch Miel, Amandes et\nGraines de Lin\n6\ncolis\n24.43\n146.58\nTotal HT (EUR)\n956.58\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0078\",\"date\":\"2026-11-17\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0027878419154\",\"designation\":\"Balisto - Balisto\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"2.89\",\"line_total\":\"104.04\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"BEEF JERKY - JACK LINK'S\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"25.43\",\"line_total\":\"610.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"M&ms peanut butter\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"7.97\",\"line_total\":\"95.64\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"GoLean Crunch Miel, Amandes et Graines de Lin\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"24.43\",\"line_total\":\"146.58\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 806,
+  "completion_tokens": 205
+ }
+}

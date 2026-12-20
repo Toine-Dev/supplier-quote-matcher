@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0020\n Date : 2026-10-15\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n00382076\nDésignation\nD'Arbo Inc, Darbo Tartinade de\nfraises\nApricots - Sainsbury's\nCOCONUT JAM\nCheesy garlic slice\nMarks & Spencer Red leicester\nQté\n 48\n36\n36\n 6\n96\nUnité\nboite\nsachet\nsachet\ncarton\nboite\nPU HT\n 6.27\n18.25\n12.32\n16.77\n25.10\nMontant HT\n 300.96\n657.00\n443.52\n100.62\n2409.60\nTotal HT (EUR)\n3911.70\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0020\",\"date\":\"2026-10-15\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00382076\",\"designation\":\"D'Arbo Inc, Darbo Tartinade de fraises Apricots - Sainsbury's\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"6.27\",\"line_total\":\"300.96\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"COCONUT JAM\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"18.25\",\"line_total\":\"657.00\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Cheesy garlic slice\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"12.32\",\"line_total\":\"443.52\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Marks & Spencer Red leicester\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"16.77\",\"line_total\":\"100.62\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"25.10\",\"line_total\":\"2409.60\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 828,
+  "completion_tokens": 237
+ }
+}

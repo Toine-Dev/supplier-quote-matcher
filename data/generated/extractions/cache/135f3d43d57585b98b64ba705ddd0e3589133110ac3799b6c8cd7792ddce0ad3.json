@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0108\n Date : 2026-09-19\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nThin & Crispy Milk Chocolate Chip\nCookies\n12\nboite\n22.25\n267.00\n2\nVariété NOUR Clementines (caisse\nDe 5 lbs)\n48\nunite\n9.86\n473.28\n3\nSmoked pork belly\n24\nunite\n5.79\n138.96\n4\nExtra Gum Berry Burst\n96\ncolis\n0.57\n54.72\n5\nTAMARIN NECTAR\n24\ncarton\n20.77\n498.48\nTotal HT (EUR)\n1432.44\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0108\",\"date\":\"2026-09-19\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Thin & Crispy Milk Chocolate Chip Cookies\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"22.25\",\"line_total\":\"267.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Variété NOUR Clementines (caisse De 5 lbs)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"9.86\",\"line_total\":\"473.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Smoked pork belly\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"5.79\",\"line_total\":\"138.96\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Extra Gum Berry Burst\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"0.57\",\"line_total\":\"54.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"TAMARIN NECTAR\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"20.77\",\"line_total\":\"498.48\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 820,
+  "completion_tokens": 235
+ }
+}

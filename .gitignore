@@ -26,7 +26,10 @@ wheels/
 
 # Local data and run artefacts
 *.db
-data/raw/
+# data/raw/: only the frozen catalogue and its README are committed (decision 022)
+data/raw/*
+!data/raw/catalogue.parquet
+!data/raw/README.md
 mlruns/
 *.log
 
@@ -40,8 +43,15 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
-# Generated data
-data/generated/
+# Generated data: only the extraction cache, the gate outputs and the README are
+# committed (decision 022). Everything else rebuilds at $0: generate → render → extract,
+# except pdfs/Screenshots/, which was added by hand, is local only and is not rebuilt.
+data/generated/*
+!data/generated/README.md
+!data/generated/extractions/
+data/generated/extractions/*
+!data/generated/extractions/cache/
+!data/generated/gate/
 
 spikes/out/
 

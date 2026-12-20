@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0155\n Date : 2026-11-18\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nM&S dark chocolate\n6\nunite\n4.68\n28.08\n2\nBonbons aromatisés à la menthe\n48\ncarton\n2.08\n99.84\n3\nOriginal Syrup\n6\ncolis\n11.38\n68.28\n4\nwonderful ALMONDS\n48\ncolis\n14.55\n698.40\n5\nButter rich syrup\n12\ncarton\n15.72\n188.64\nTotal HT (EUR)\n1083.24\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0155\",\"date\":\"2026-11-18\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"M&S dark chocolate\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"4.68\",\"line_total\":\"28.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Bonbons aromatisés à la menthe\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"2.08\",\"line_total\":\"99.84\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Original Syrup\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"11.38\",\"line_total\":\"68.28\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"wonderful ALMONDS\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"14.55\",\"line_total\":\"698.40\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Butter rich syrup\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"15.72\",\"line_total\":\"188.64\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 806,
+  "completion_tokens": 222
+ }
+}

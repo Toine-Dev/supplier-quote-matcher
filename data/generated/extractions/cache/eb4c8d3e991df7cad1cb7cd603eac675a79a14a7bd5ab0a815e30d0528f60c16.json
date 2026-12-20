@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0106\n Date : 2026-10-25\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nSicilian-Style Salmon - M&S, Marks\n& Spencer\n96\ncarton\n15.47\n1485.12\n2\nGeneral Mills CINNAMON TOAST\nCRUNCH\n48\ncolis\n11.42\n548.16\n3\nSriracha Hot Chili Sauce\n36\nsachet\n7.72\n277.92\n4\n0029700112011\nCreamy Mash\n24\nsachet\n17.06\n409.44\n5\n0021000658862\nMacaroni & Cheese Deluxe\nCheddar - Kraft\n6\ncolis\n17.40\n104.40\nTotal HT (EUR)\n2825.04\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0106\",\"date\":\"2026-10-25\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Sicilian-Style Salmon - M&S, Marks & Spencer\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"15.47\",\"line_total\":\"1485.12\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"General Mills CINNAMON TOAST CRUNCH\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"11.42\",\"line_total\":\"548.16\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Sriracha Hot Chili Sauce\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"7.72\",\"line_total\":\"277.92\"},{\"line_no\":\"4\",\"ref\":\"0029700112011\",\"designation\":\"Creamy Mash\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"17.06\",\"line_total\":\"409.44\"},{\"line_no\":\"5\",\"ref\":\"0021000658862\",\"designation\":\"Macaroni & Cheese Deluxe Cheddar - Kraft\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"17.40\",\"line_total\":\"104.40\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 839,
+  "completion_tokens": 252
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0051\n Date : 2026-11-13\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\nDésignation\nREESE'S PEANUT BUTTER CUPS\nMINIATURES SUGAR FREE\n(Reese's)\nWalkers Shortbread Post Box Tin\nmac & cheese\nBoisson à base de jus de lychee\nM&S Fruity Ras el hanout, Bulgur\nwheat, cracked freekeh & chickpea\ngrain mix\nMacaroni & cheese\nQté\n 24\n36\n96\n48\n48\n6\nUnité\ncolis\ncarton\nboite\ncolis\ncolis\ncarton\nPU HT\n14.23\n5.11\n20.44\n21.67\n18.82\n1.01\nMontant HT\n 341.52\n183.96\n1962.24\n1040.16\n 903.36\n6.06\nTotal HT (EUR)\n4437.30\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0051\",\"date\":\"2026-11-13\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"REESE'S PEANUT BUTTER CUPS MINIATURES SUGAR FREE (Reese's)\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"14.23\",\"line_total\":\"341.52\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Walkers Shortbread Post Box Tin\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"5.11\",\"line_total\":\"183.96\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"mac & cheese\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"20.44\",\"line_total\":\"1962.24\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Boisson à base de jus de lychee\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"21.67\",\"line_total\":\"1040.16\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"M&S Fruity Ras el hanout, Bulgur wheat, cracked freekeh & chickpea grain mix\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"18.82\",\"line_total\":\"903.36\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Macaroni & cheese\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"1.01\",\"line_total\":\"6.06\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 876,
+  "completion_tokens": 301
+ }
+}

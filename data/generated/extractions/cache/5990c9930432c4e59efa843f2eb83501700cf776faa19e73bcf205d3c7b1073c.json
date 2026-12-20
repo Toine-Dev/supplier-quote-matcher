@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0113\n                                                                                                        Date : 2026-10-06\n\nSélection Gourmande SAS                                                Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté       Unité        PU HT       Montant HT\n    1                             Marpom's - Clement Faugier                    48       carton         7.25           348.00\n    2                             Sundown Naturals Omega 3-6-9                  12       colis        18.12            217.44\n                                  Softgels - 200 CT (Rexall Sundown)\n    3                             ALTOIDS MINTS SPEARMINT (1.76                 96       colis        13.23           1270.08\n                                  OZ) (Altoids)\n    4                             Vitamine B12 - 90 Comprimés - Kal             12       colis          6.41             76.92\n    5                             Smoothie Vanilla Bean Maple                   48       unite          9.88           474.24\n                                  Syrup & Yogurt (M&S)\n\n                                                                                            Total HT (EUR)            2386.68",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0113\",\"date\":\"2026-10-06\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Marpom's - Clement Faugier\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"7.25\",\"line_total\":\"348.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Sundown Naturals Omega 3-6-9 Softgels - 200 CT (Rexall Sundown)\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"18.12\",\"line_total\":\"217.44\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"ALTOIDS MINTS SPEARMINT (1.76 OZ) (Altoids)\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"13.23\",\"line_total\":\"1270.08\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Vitamine B12 - 90 Comprimés - Kal\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"6.41\",\"line_total\":\"76.92\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Smoothie Vanilla Bean Maple Syrup & Yogurt (M&S)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"9.88\",\"line_total\":\"474.24\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 893,
+  "completion_tokens": 279
+ }
+}

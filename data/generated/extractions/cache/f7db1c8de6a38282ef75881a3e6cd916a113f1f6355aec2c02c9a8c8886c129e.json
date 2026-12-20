@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0076\n                                                                                                         Date : 2026-11-26\n\nSélection Gourmande SAS                                                Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté       Unité        PU HT       Montant HT\n    1                             Sphere plaisir (Alteña's Nopales,             24       unite        19.28            462.72\n                                  Laugar)\n    2                             Sour sticks apple                               6      boite          3.88             23.28\n    3                             Tostitos                                      36       carton         0.95             34.20\n    4     00086561                Marks & Spencer, Marks And                    96       unite          6.36           610.56\n                                  Spencer Super Broccoli Spinach\n                                  Pea Soup\n\n                                                                                            Total HT (EUR)            1130.76",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0076\",\"date\":\"2026-11-26\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Sphere plaisir (Alteña's Nopales, Laugar)\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"19.28\",\"line_total\":\"462.72\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Sour sticks apple\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"3.88\",\"line_total\":\"23.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Tostitos\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"0.95\",\"line_total\":\"34.20\"},{\"line_no\":\"4\",\"ref\":\"00086561\",\"designation\":\"Marks & Spencer, Marks And Spencer Super Broccoli Spinach Pea Soup\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"6.36\",\"line_total\":\"610.56\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 835,
+  "completion_tokens": 205
+ }
+}

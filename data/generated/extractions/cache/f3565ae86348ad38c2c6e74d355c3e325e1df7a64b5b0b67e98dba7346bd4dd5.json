@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0120\n                                                                                                        Date : 2026-10-16\n\nSélection Gourmande SAS                                                Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT        Montant HT\n    1                             Hershey's cookies'n'creme candy               12      boite          7.12             85.44\n    2                             Sukiyaki Sauce 720ML Aroy-d                   96      boite          5.37            515.52\n                                  (Aroy-D)\n    3     00109420                Marks & Spencer Salade au                     36      unite         24.81            893.16\n                                  Quinoa, Avocat et Noix du Brésil\n\n                                                                                            Total HT (EUR)           1494.12",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0120\",\"date\":\"2026-10-16\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Hershey's cookies'n'creme candy\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"7.12\",\"line_total\":\"85.44\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Sukiyaki Sauce 720ML Aroy-d (Aroy-D)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"5.37\",\"line_total\":\"515.52\"},{\"line_no\":\"3\",\"ref\":\"00109420\",\"designation\":\"Marks & Spencer Salade au Quinoa, Avocat et Noix du Brésil\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"24.81\",\"line_total\":\"893.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 819,
+  "completion_tokens": 179
+ }
+}

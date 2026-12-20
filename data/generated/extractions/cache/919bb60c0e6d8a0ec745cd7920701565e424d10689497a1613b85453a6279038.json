@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0081\n                                                                                                       Date : 2026-09-13\n\nSélection Gourmande SAS                                               Client :\n1 rue de l'Exemple, 00000 Villefictive                                Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                 Qté      Unité        PU HT        Montant HT\n   1                              Bonbons aromatises a la menthe -             24      sachet        24.10            578.40\n                                  M&S\n   2                              JERKY DAU BOEUF JALAPEÑO (Jack               12      boite          3.71             44.52\n                                  Link's)\n   3                              Marpom's                                     36      carton         6.93            249.48\n   4                              Peanut Butter Cups Miniatures                36      boite          7.52            270.72\n\n                                                                                           Total HT (EUR)           1143.12",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0081\",\"date\":\"2026-09-13\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Bonbons aromatises a la menthe - M&S\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"24.10\",\"line_total\":\"578.40\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"JERKY DAU BOEUF JALAPEÑO (Jack Link's)\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"3.71\",\"line_total\":\"44.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Marpom's\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"6.93\",\"line_total\":\"249.48\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Peanut Butter Cups Miniatures\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"7.52\",\"line_total\":\"270.72\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 831,
+  "completion_tokens": 203
+ }
+}

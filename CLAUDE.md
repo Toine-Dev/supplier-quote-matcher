@@ -52,8 +52,8 @@ image, run in compose next to Postgres and n8n (decision 019), and the n8n workf
   (default Europe/Paris).
 - The API container mounts only `data/generated/manifest.json` (read-only) and
   `data/generated/extractions/cache/` (read-write), with `create_host_path: false`: a
-  missing path stops `docker compose up`. On a fresh clone, run `generate` (and the
-  extraction) first. Everything else it reads (`src/`, `eval/`) is in the image.
+  missing path stops `docker compose up`. On a fresh clone, run `generate` first (the
+  extraction cache is committed). Everything else it reads (`src/`, `eval/`) is in the image.
 - The image runs as uid/gid 1000 (build args `UID`, `GID`), the host user, so cache files
   it writes stay yours. Another host uid needs `docker compose build --build-arg UID=…`.
 - The project is installed editable at `/app` in the image. Keep it that way: `match`,
@@ -67,10 +67,16 @@ image, run in compose next to Postgres and n8n (decision 019), and the n8n workf
   name) but no credential values and no pinned data (`pinData` absent or `{}`); check
   both before committing one.
 
-- `data/raw/` and `data/generated/` are git-ignored. `data/generated/manifest.json` holds
-  `held_out_codes`.
-- `docs/decisions.md` is the decision log. Decisions 001–021 exist; 008 is a reserved stub;
-  009 (PDF toolchain) is decided: ReportLab. The next new number is 022.
+- Under `data/`, only these are committed (decision 022): `data/raw/catalogue.parquet`
+  (the frozen Open Food Facts extract; it cannot be re-selected identically),
+  `data/generated/extractions/cache/` (recorded LLM answers: `extract` runs at $0),
+  `data/generated/gate/` (the outputs behind the gate figures), and a README in
+  `data/raw/` and `data/generated/`. The rest is git-ignored and rebuilds byte-identical
+  at $0 (generate → render → extract), except `data/generated/pdfs/Screenshots/`, which
+  was added by hand, is local only and is not rebuilt. The data is ODbL, not MIT.
+  `data/generated/manifest.json` holds `held_out_codes`.
+- `docs/decisions.md` is the decision log. Decisions 001–022 exist; 008 is a reserved stub;
+  009 (PDF toolchain) is decided: ReportLab. The next new number is 023.
 - API settings live in `config.ApiSettings` (a subclass, so batch scripts need no API key):
   `API_KEY` (required, SecretStr; startup fails without it), `API_ALLOW_PAID` (default
   false), `MAX_UPLOAD_MB` (default 5). The API reads `eval/operating_point.json` once at
@@ -139,7 +145,8 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 - Never read, print or commit `.env`. Before showing command output, check it for `sk-`.
 - The OpenAI project is capped at $8. Before any batch embedding or LLM run, state the
   expected number of requests, tokens and cost, and wait for approval.
-- Never commit anything under `data/`, `.venv/` or `notes/`.
+- Never commit anything under `.venv/` or `notes/`, nor anything under `data/` beyond the
+  paths listed above. Add data files by explicit path; never `git add data/`.
 
 ## Scope
 

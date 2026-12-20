@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0131\n                                                                                                       Date : 2026-09-18\n\nNorthgate Provisions Ltd                                              Client :\n1 rue de l'Exemple, 00000 Villefictive                                Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                 Qté      Unité        PU HT        Montant HT\n   1                              Marks & Spencer Roasted Red                  96      carton         0.80             76.80\n                                  Pepper Hummus\n   2                              Original Barbecue Sauce 1.75                   6     boite         22.46            134.76\n                                  Pound (Kraft)\n   3      0022392871310           Coconut Jam                                  24      unite         15.30            367.20\n\n                                                                                           Total HT (EUR)             578.76",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0131\",\"date\":\"2026-09-18\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Marks & Spencer Roasted Red Pepper Hummus\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"0.80\",\"line_total\":\"76.80\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Original Barbecue Sauce 1.75 Pound (Kraft)\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"22.46\",\"line_total\":\"134.76\"},{\"line_no\":\"3\",\"ref\":\"0022392871310\",\"designation\":\"Coconut Jam\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"15.30\",\"line_total\":\"367.20\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 804,
+  "completion_tokens": 164
+ }
+}

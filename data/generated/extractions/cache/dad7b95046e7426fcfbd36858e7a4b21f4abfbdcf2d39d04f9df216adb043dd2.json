@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0096\n Date : 2026-10-05\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\n00235020\nDésignation\nClotted cream fudge (Marks And\nSpencer)\n4 soft white submarine rolls\nWhole Chestnuts\nQté\n 96\n36\n 6\nUnité\nboite\nunite\ncarton\nPU HT\n 2.76\n23.98\n 8.55\nMontant HT\n 264.96\n863.28\n 51.30\nTotal HT (EUR)\n1179.54\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0096\",\"date\":\"2026-10-05\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00235020\",\"designation\":\"Clotted cream fudge (Marks And Spencer)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"2.76\",\"line_total\":\"264.96\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"4 soft white submarine rolls\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"23.98\",\"line_total\":\"863.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Whole Chestnuts\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"8.55\",\"line_total\":\"51.30\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 779,
+  "completion_tokens": 153
+ }
+}

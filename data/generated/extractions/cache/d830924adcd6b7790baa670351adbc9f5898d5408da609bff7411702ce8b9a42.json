@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0002\n Date : 2026-10-27\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\n00286503\n00080095\nDésignation\nChocolate Fudge Cake - Marks &\nSpencer\nPorridge Oats - Marks & Spencer\nDark Chocolate Corn Thins 4 x\n(130g) (Sainsbury's)\nQté\n 6\n6\n24\nUnité\nunite\nsachet\nsachet\nPU HT\n15.49\n11.47\n 7.02\nMontant HT\n 92.94\n68.82\n168.48\nTotal HT (EUR)\n330.24\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0002\",\"date\":\"2026-10-27\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00286503\",\"designation\":\"Chocolate Fudge Cake - Marks & Spencer\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"15.49\",\"line_total\":\"92.94\"},{\"line_no\":\"2\",\"ref\":\"00080095\",\"designation\":\"Porridge Oats - Marks & Spencer\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"11.47\",\"line_total\":\"68.82\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Dark Chocolate Corn Thins 4 x (130g) (Sainsbury's)\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"7.02\",\"line_total\":\"168.48\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 797,
+  "completion_tokens": 175
+ }
+}

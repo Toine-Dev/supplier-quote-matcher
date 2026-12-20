@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                          N° de devis : Q-2026-0067\n                                                                                                         Date : 2026-09-12\n\nComptoir Ferrand                                                        Client :\n1 rue de l'Exemple, 00000 Villefictive                                  Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                   Qté      Unité        PU HT        Montant HT\n    1                             Cranberry Classic                              36      carton        21.29            766.44\n    2                             Original Witch Hazel - 100%                    24      boite          8.20            196.80\n                                  natural - Pore perfecting Toner\n    3                             Mini panés de blé gourmands                    96      sachet        10.39            997.44\n                                  (Monoprix)\n\n                                                                                             Total HT (EUR)            1960.68",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0067\",\"date\":\"2026-09-12\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Cranberry Classic\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"21.29\",\"line_total\":\"766.44\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Original Witch Hazel - 100% natural - Pore perfecting Toner\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"8.20\",\"line_total\":\"196.80\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Mini panés de blé gourmands (Monoprix)\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"10.39\",\"line_total\":\"997.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 806,
+  "completion_tokens": 164
+ }
+}

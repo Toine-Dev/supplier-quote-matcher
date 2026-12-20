@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0093\n Date : 2026-09-15\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n0016229900540\nFrozen lotus seed bun\n36\ncolis\n22.12\n796.32\n2\nMERRY PERCYMAS! (M&S)\n36\nunite\n9.81\n353.16\n3\nTorla Rioja (Sainsbury's, house by\nSainsbury's)\n48\nboite\n0.60\n28.80\nTotal HT (EUR)\n1178.28\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0093\",\"date\":\"2026-09-15\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0016229900540\",\"designation\":\"Frozen lotus seed bun\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"22.12\",\"line_total\":\"796.32\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"MERRY PERCYMAS! (M&S)\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"9.81\",\"line_total\":\"353.16\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Torla Rioja (Sainsbury's, house by Sainsbury's)\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"0.60\",\"line_total\":\"28.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 786,
+  "completion_tokens": 169
+ }
+}

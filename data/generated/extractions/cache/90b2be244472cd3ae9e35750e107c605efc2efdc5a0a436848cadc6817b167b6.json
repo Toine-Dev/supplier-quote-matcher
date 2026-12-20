@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0021\n Date : 2026-09-10\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nSOFT EATING PRUNES - Marks &\nSpencer\n48\ncolis\n13.23\n635.04\n2\nPulpe d'ananas\n36\nsachet\n22.59\n813.24\n3\nPISTACHES XXL GRILLÉES SALÉES -\nWonderful\n24\nunite\n22.23\n533.52\n4\nGoodnessknows\n24\ncolis\n15.12\n362.88\n5\nGeneral Mills Cheerios Protein Oats\nand Honey Cereal\n36\ncarton\n13.94\n501.84\n6\nPlanters Peanut Butter Creamy\n(Planters)\n48\nunite\n9.42\n452.16\nTotal HT (EUR)\n3298.68\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0021\",\"date\":\"2026-09-10\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"SOFT EATING PRUNES - Marks & Spencer\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"13.23\",\"line_total\":\"635.04\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Pulpe d'ananas\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"22.59\",\"line_total\":\"813.24\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"PISTACHES XXL GRILLÉES SALÉES - Wonderful\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"22.23\",\"line_total\":\"533.52\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Goodnessknows\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"15.12\",\"line_total\":\"362.88\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"General Mills Cheerios Protein Oats and Honey Cereal\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"13.94\",\"line_total\":\"501.84\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Planters Peanut Butter Creamy (Planters)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"9.42\",\"line_total\":\"452.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 855,
+  "completion_tokens": 286
+ }
+}

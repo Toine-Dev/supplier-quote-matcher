@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0125\n Date : 2026-09-18\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n0015700055786\nClassics marshmallow lovers hot\ncocoa mix - Swiss Miss\n96\nboite\n21.16\n2031.36\n2\nWhole Chestnuts\n24\nboite\n5.12\n122.88\n3\nCreamy Peanut Butter\n12\ncolis\n18.20\n218.40\n4\nLait de coco\n24\nboite\n24.11\n578.64\nTotal HT (EUR)\n2951.28\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0125\",\"date\":\"2026-09-18\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0015700055786\",\"designation\":\"Classics marshmallow lovers hot cocoa mix - Swiss Miss\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"21.16\",\"line_total\":\"2031.36\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Whole Chestnuts\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"5.12\",\"line_total\":\"122.88\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Creamy Peanut Butter\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"18.20\",\"line_total\":\"218.40\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Lait de coco\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"24.11\",\"line_total\":\"578.64\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 797,
+  "completion_tokens": 194
+ }
+}

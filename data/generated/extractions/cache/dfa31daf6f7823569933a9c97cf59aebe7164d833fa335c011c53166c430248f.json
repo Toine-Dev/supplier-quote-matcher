@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0064\n                                                                                                        Date : 2026-11-14\n\nDelmare Trading SARL                                                   Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté       Unité        PU HT       Montant HT\n    1                             British Outdoor Bred Smoky Bacon              12       unite         7.13              85.56\n                                  Strips\n    2     0032284015692           Hershey's Milk Chocolate -                    48       colis        12.97            622.56\n                                  Hershey's\n    3                             Veritable ile flottante et sa vanille         48       unite        15.82            759.36\n                                  de Madagascar\n    4                             SNICKERS PEANUT BUTTER                        96       unite        14.32           1374.72\n                                  SQUARE - Snickers\n    5                             Marks & Spencer WRAP POULET À                 96       colis         2.41            231.36\n                                  LA JAMAÏCAINE\n\n                                                                                            Total HT (EUR)            3073.56",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0064\",\"date\":\"2026-11-14\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"British Outdoor Bred Smoky Bacon Strips\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"7.13\",\"line_total\":\"85.56\"},{\"line_no\":\"2\",\"ref\":\"0032284015692\",\"designation\":\"Hershey's Milk Chocolate - Hershey's\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"12.97\",\"line_total\":\"622.56\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Veritable ile flottante et sa vanille de Madagascar\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"15.82\",\"line_total\":\"759.36\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"SNICKERS PEANUT BUTTER SQUARE - Snickers\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"14.32\",\"line_total\":\"1374.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Marks & Spencer WRAP POULET À LA JAMAÏCAINE\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"2.41\",\"line_total\":\"231.36\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 885,
+  "completion_tokens": 263
+ }
+}

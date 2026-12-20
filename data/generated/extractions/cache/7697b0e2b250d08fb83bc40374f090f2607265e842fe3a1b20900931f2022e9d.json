@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0114\n Date : 2026-10-12\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nBarre De Chocolat (caramel Sale) -\nLindt\n12\ncarton\n5.28\n63.36\n2\nREESE'S FAST BREAK - Reese's\n48\nboite\n25.17\n1208.16\n3\nM&S Roast Chicken Slices\n96\nunite\n16.45\n1579.20\n4\nPeanut Butter Cups\n6\nunite\n11.08\n66.48\n5\nSmall Batch Original Handcrafted\nBeef Jerky (Jack link s)\n48\nunite\n18.40\n883.20\n6\nVache qui rit\n24\ncarton\n20.17\n484.08\nTotal HT (EUR)\n4284.48\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0114\",\"date\":\"2026-10-12\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Barre De Chocolat (caramel Sale) - Lindt\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"5.28\",\"line_total\":\"63.36\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"REESE'S FAST BREAK - Reese's\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"25.17\",\"line_total\":\"1208.16\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"M&S Roast Chicken Slices\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"16.45\",\"line_total\":\"1579.20\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Peanut Butter Cups\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"11.08\",\"line_total\":\"66.48\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Small Batch Original Handcrafted Beef Jerky (Jack link s)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"18.40\",\"line_total\":\"883.20\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Vache qui rit\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"20.17\",\"line_total\":\"484.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 849,
+  "completion_tokens": 281
+ }
+}

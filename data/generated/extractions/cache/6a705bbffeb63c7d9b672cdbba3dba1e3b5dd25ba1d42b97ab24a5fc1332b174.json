@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0042\n Date : 2026-09-09\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n0021000012534\nDésignation\nLindt Barre De Chocolat (extra\nCremeux)\nAmande (Ann's House of Nuts)\nKraft mac & cheese\nPaskesz Sour Sticks Pink Lemon-\n50 G\nQté\n 36\n36\n 6\n6\nUnité\ncolis\ncarton\ncarton\ncolis\nPU HT\n21.50\n21.97\n23.39\n22.17\nMontant HT\n 774.00\n790.92\n140.34\n133.02\nTotal HT (EUR)\n1838.28\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0042\",\"date\":\"2026-09-09\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0021000012534\",\"designation\":\"Lindt Barre De Chocolat (extra Cremeux)\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"21.50\",\"line_total\":\"774.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Amande (Ann's House of Nuts)\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"21.97\",\"line_total\":\"790.92\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Kraft mac & cheese\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"23.39\",\"line_total\":\"140.34\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Paskesz Sour Sticks Pink Lemon- 50 G\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"22.17\",\"line_total\":\"133.02\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 812,
+  "completion_tokens": 208
+ }
+}

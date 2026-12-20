@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0031\n Date : 2026-09-24\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n0% FAT Greek style blueberry &\nRaspberry yogurt\n12\ncarton\n10.11\n121.32\n2\nREESE MINI CUPS KING SIZE\n(Reese's)\n24\ncarton\n23.31\n559.44\n3\nCreme de Marrons de l'Ardeche -\nClément Faugier, Faugier\n36\nunite\n9.49\n341.64\n4\nREESE'S SPREADS PEANUT BUTTER\nCHOCOLATE (Reese s)\n36\nboite\n7.07\n254.52\nTotal HT (EUR)\n1276.92\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0031\",\"date\":\"2026-09-24\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0% FAT\",\"designation\":\"Greek style blueberry & Raspberry yogurt\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"10.11\",\"line_total\":\"121.32\"},{\"line_no\":\"2\",\"ref\":\"REESE MINI CUPS KING SIZE\",\"designation\":\"(Reese's)\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"23.31\",\"line_total\":\"559.44\"},{\"line_no\":\"3\",\"ref\":\"Creme de Marrons de l'Ardeche -\",\"designation\":\"Clément Faugier, Faugier\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"9.49\",\"line_total\":\"341.64\"},{\"line_no\":\"4\",\"ref\":\"REESE'S SPREADS PEANUT BUTTER CHOCOLATE\",\"designation\":\"(Reese s)\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"7.07\",\"line_total\":\"254.52\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 827,
+  "completion_tokens": 230
+ }
+}

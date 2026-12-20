@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0085\n Date : 2026-09-13\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\nDésignation\nPEANUT BUTTER CUPS (Reese's,\nReese's - Hershey's)\nCreamy Chicken Pie (Marks &\nSpencer)\nChunky vegetable & beef soup -\nMarks & Spencer\nCLASSIC CINNAMON BREATH\nMINTS (Altoids, Mars Wrigley)\nQté\n 12\n48\n12\n12\nUnité\ncolis\nunite\nboite\nunite\nPU HT\n 3.77\n6.77\n17.50\n20.24\nMontant HT\n 45.24\n324.96\n210.00\n242.88\nTotal HT (EUR)\n823.08\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0085\",\"date\":\"2026-09-13\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"PEANUT BUTTER CUPS (Reese's, Reese's - Hershey's)\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"3.77\",\"line_total\":\"45.24\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Creamy Chicken Pie (Marks & Spencer)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"6.77\",\"line_total\":\"324.96\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Chunky vegetable & beef soup - Marks & Spencer\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"17.50\",\"line_total\":\"210.00\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"CLASSIC CINNAMON BREATH MINTS (Altoids, Mars Wrigley)\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"20.24\",\"line_total\":\"242.88\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 827,
+  "completion_tokens": 223
+ }
+}

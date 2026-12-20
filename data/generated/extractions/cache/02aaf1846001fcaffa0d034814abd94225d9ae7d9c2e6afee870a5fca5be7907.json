@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0126\n Date : 2026-11-12\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\nDésignation\nAnanas au jus\nlindt assorted 150g\nSainsbury's Bacon & Free Range\nEggs on malted bread\nAroy-D Green curry paste\nQté\n 24\n36\n48\n96\nUnité\nsachet\nboite\nsachet\nunite\nPU HT\n24.17\n15.13\n14.35\n13.21\nMontant HT\n 580.08\n544.68\n688.80\n1268.16\nTotal HT (EUR)\n3081.72\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0126\",\"date\":\"2026-11-12\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Ananas au jus\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"24.17\",\"line_total\":\"580.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"lindt assorted 150g\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"15.13\",\"line_total\":\"544.68\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Sainsbury's Bacon & Free Range Eggs on malted bread\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"14.35\",\"line_total\":\"688.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Aroy-D Green curry paste\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"13.21\",\"line_total\":\"1268.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 801,
+  "completion_tokens": 195
+ }
+}

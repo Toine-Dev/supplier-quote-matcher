@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0107\n Date : 2026-10-03\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nWalkerswood, traditional jamaican\njerk seasoning, mild (Associated\nManufacturers Ltd.)\n36\ncarton\n16.57\n596.52\n2\nPoires demi-fruits au sirop leger -\nDel Monte\n36\ncolis\n18.30\n658.80\n3\nSPIRULINE 750MG - 100 TABLETS -\nSOLGAR - Solgar\n48\nsachet\n25.85\n1240.80\n4\nPate vegetal oignon curry - Les\nares verts\n6\ncolis\n11.16\n66.96\n5\n5 Chewy Caramel Wafers - Weight\nWatchers\n36\ncolis\n16.04\n577.44\n6\n0034000002399\nCookies n creme candy bar\n(Hershey's)\n12\nunite\n8.65\n103.80\nTotal HT (EUR)\n3244.32\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0107\",\"date\":\"2026-10-03\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Walkerswood, traditional jamaican jerk seasoning, mild (Associated Manufacturers Ltd.)\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"16.57\",\"line_total\":\"596.52\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Poires demi-fruits au sirop leger - Del Monte\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"18.30\",\"line_total\":\"658.80\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"SPIRULINE 750MG - 100 TABLETS - SOLGAR - Solgar\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"25.85\",\"line_total\":\"1240.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Pate vegetal oignon curry - Les ares verts\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"11.16\",\"line_total\":\"66.96\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"5 Chewy Caramel Wafers - Weight Watchers\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"16.04\",\"line_total\":\"577.44\"},{\"line_no\":\"6\",\"ref\":\"0034000002399\",\"designation\":\"Cookies n creme candy bar (Hershey's)\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"8.65\",\"line_total\":\"103.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 888,
+  "completion_tokens": 318
+ }
+}

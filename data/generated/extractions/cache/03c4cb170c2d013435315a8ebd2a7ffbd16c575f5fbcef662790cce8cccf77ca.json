@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0132\n Date : 2026-10-13\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nCoconut Jam\n6\ncolis\n20.61\n123.66\n2\nWrap poulet piri-piri\n48\nsachet\n5.86\n281.28\n3\nBrioches Au Haricots Rouge\nCongelees\n96\nboite\n7.51\n720.96\n4\nCheese & Multiseed Crackers -\nM&S\n24\ncolis\n17.03\n408.72\n5\nShortbread cookies (Lorna Doone,\nLornaDoone Shortbread Cookies)\n24\nsachet\n12.95\n310.80\nTotal HT (EUR)\n1845.42\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0132\",\"date\":\"2026-10-13\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Coconut Jam\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"20.61\",\"line_total\":\"123.66\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Wrap poulet piri-piri\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"5.86\",\"line_total\":\"281.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Brioches Au Haricots Rouge Congelees\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"7.51\",\"line_total\":\"720.96\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Cheese & Multiseed Crackers - M&S\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"17.03\",\"line_total\":\"408.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Shortbread cookies (Lorna Doone, LornaDoone Shortbread Cookies)\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"12.95\",\"line_total\":\"310.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 831,
+  "completion_tokens": 247
+ }
+}

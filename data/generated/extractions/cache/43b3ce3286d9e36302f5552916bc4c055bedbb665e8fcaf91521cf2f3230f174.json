@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0054\n Date : 2026-11-29\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n0016229005115\n0024000146087\nDésignation\nCoconut juice\nchef-way (Riceland)\nAroy-D Aroy-D coconut Milk\nArvid nordquist Ananas en\ntranches au jus\nQté\n 12\n48\n24\n48\nUnité\nsachet\nboite\nunite\nsachet\nPU HT\n10.15\n 0.79\n25.83\n 4.64\nMontant HT\n 121.80\n 37.92\n619.92\n222.72\nTotal HT (EUR)\n1002.36\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0054\",\"date\":\"2026-11-29\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0016229005115\",\"designation\":\"Coconut juice chef-way (Riceland)\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"10.15\",\"line_total\":\"121.80\"},{\"line_no\":\"2\",\"ref\":\"0024000146087\",\"designation\":\"Aroy-D Aroy-D coconut Milk\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"0.79\",\"line_total\":\"37.92\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Arvid nordquist Ananas en tranches au jus\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"25.83\",\"line_total\":\"619.92\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"4.64\",\"line_total\":\"222.72\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 812,
+  "completion_tokens": 204
+ }
+}

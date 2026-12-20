@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0080\n Date : 2026-09-16\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nMarrons Glacés Gros Cassés\n48\ncolis\n7.07\n339.36\n2\nM&S granola mango coco (M&S)\n48\nunite\n12.75\n612.00\n3\nPanettone\n48\nsachet\n12.62\n605.76\n4\nGREEN PEPPER SAUCE (Mc. Ilhenny\nCo., Tabasco)\n96\nboite\n18.54\n1779.84\nTotal HT (EUR)\n3336.96\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0080\",\"date\":\"2026-09-16\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Marrons Glacés Gros Cassés\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"7.07\",\"line_total\":\"339.36\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"M&S granola mango coco (M&S)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"12.75\",\"line_total\":\"612.00\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Panettone\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"12.62\",\"line_total\":\"605.76\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"GREEN PEPPER SAUCE (Mc. Ilhenny Co., Tabasco)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"18.54\",\"line_total\":\"1779.84\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 805,
+  "completion_tokens": 205
+ }
+}

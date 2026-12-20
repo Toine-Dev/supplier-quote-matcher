@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0087\n Date : 2026-10-21\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n0038000490668\nDésignation\nSpecial k pastry crisps strawberry\n(Kellogg's)\nPaskesz Noshkes Onion Large\nKellogg's Rice Krispies m&m's\nTWIZZLERS PULL 'N' PEEL CHERRY\n(Twizzlers)\nOriginal Tomato Sauce\nOriginal Sausage - Beer Brat\n(Tofurky)\nQté\n 6\n48\n12\n12\n6\n36\nUnité\nsachet\nunite\ncarton\nsachet\nboite\nsachet\nPU HT\n25.00\n23.28\n20.56\n 0.95\n2.81\n2.35\nMontant HT\n 150.00\n1117.44\n 246.72\n 11.40\n16.86\n84.60\nTotal HT (EUR)\n1627.02\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0087\",\"date\":\"2026-10-21\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0038000490668\",\"designation\":\"Special k pastry crisps strawberry (Kellogg's)\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"25.00\",\"line_total\":\"150.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Paskesz Noshkes Onion Large\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"23.28\",\"line_total\":\"1117.44\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Kellogg's Rice Krispies m&m's\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"20.56\",\"line_total\":\"246.72\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"TWIZZLERS PULL 'N' PEEL CHERRY (Twizzlers)\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"0.95\",\"line_total\":\"11.40\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Original Tomato Sauce\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"2.81\",\"line_total\":\"16.86\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Original Sausage - Beer Brat (Tofurky)\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"2.35\",\"line_total\":\"84.60\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 873,
+  "completion_tokens": 302
+ }
+}

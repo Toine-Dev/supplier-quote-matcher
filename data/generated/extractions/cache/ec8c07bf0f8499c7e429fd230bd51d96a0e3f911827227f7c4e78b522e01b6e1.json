@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0065\n Date : 2026-11-04\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\n0040000512929\nDésignation\nSilhouette Mini Eclair Creme Lined\nWafer Rolls (Paskesz)\nPeanut dark chocolate candy\nsharing size ounce\nNATURAL SUPER CHUNK PEANUT\nBUTTER SPREAD - Skippy\nQté\n 48\n48\n24\nUnité\ncolis\ncarton\nunite\nPU HT\n10.76\n9.67\n25.75\nMontant HT\n 516.48\n464.16\n618.00\nTotal HT (EUR)\n1598.64\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0065\",\"date\":\"2026-11-04\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0040000512929\",\"designation\":\"Silhouette Mini Eclair Creme Lined Wafer Rolls (Paskesz) Peanut dark chocolate candy sharing size ounce\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"10.76\",\"line_total\":\"516.48\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"NATURAL SUPER CHUNK PEANUT BUTTER SPREAD - Skippy\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"9.67\",\"line_total\":\"464.16\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"25.75\",\"line_total\":\"618.00\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 801,
+  "completion_tokens": 176
+ }
+}

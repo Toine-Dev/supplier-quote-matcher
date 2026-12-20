@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0041\n Date : 2026-10-31\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nMars Chocolate, Snickers Snickers\nAlmond\n12\nboite\n2.81\n33.72\n2\nWHOLEGRAIN FRUIT & FIBRE\n(Sainsbury's)\n36\nboite\n20.93\n753.48\n3\nMarks & Spencer Rye & Wheat\nCrackers\n24\nunite\n14.24\n341.76\n4\nCrème de Marrons de l'Ardèche\n6\ncarton\n16.94\n101.64\n5\nCraisins dried cranberries\n96\nunite\n5.82\n558.72\n6\nVitamine B12 - 90 Comprimes - Kal\n6\nsachet\n16.53\n99.18\nTotal HT (EUR)\n1888.50\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0041\",\"date\":\"2026-10-31\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Mars Chocolate, Snickers Snickers Almond\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"2.81\",\"line_total\":\"33.72\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"WHOLEGRAIN FRUIT & FIBRE (Sainsbury's)\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"20.93\",\"line_total\":\"753.48\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Marks & Spencer Rye & Wheat Crackers\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"14.24\",\"line_total\":\"341.76\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Crème de Marrons de l'Ardèche\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"16.94\",\"line_total\":\"101.64\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Craisins dried cranberries\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"5.82\",\"line_total\":\"558.72\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Vitamine B12 - 90 Comprimes - Kal\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"16.53\",\"line_total\":\"99.18\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 859,
+  "completion_tokens": 290
+ }
+}

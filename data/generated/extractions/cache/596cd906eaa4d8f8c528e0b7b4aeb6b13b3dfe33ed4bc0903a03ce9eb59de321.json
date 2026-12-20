@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0062\n Date : 2026-09-25\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nWONKA LAFFY TAFFY MYSTERY\nSWIRL\n12\ncarton\n14.43\n173.16\n2\nKellogg's, Special K Spécial K\nOriginal\n12\nsachet\n10.73\n128.76\n3\nAroy d, Aroy-D LAIT DE COCO\n12\ncarton\n11.86\n142.32\n4\nAll Butter Belgian White Chocolate\nChunk Cookies - Marks & Spencer\n24\nsachet\n14.26\n342.24\n5\nReese's Peanut Butter Bells (Reese\ns)\n12\ncolis\n19.01\n228.12\n6\nWrap jambon et mozzarella fumée\n- Marks & Spencer\n96\ncolis\n7.80\n748.80\nTotal HT (EUR)\n1763.40\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0062\",\"date\":\"2026-09-25\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"WONKA LAFFY TAFFY MYSTERY SWIRL\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"14.43\",\"line_total\":\"173.16\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Kellogg's, Special K Spécial K Original\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"10.73\",\"line_total\":\"128.76\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Aroy d, Aroy-D LAIT DE COCO\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"11.86\",\"line_total\":\"142.32\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"All Butter Belgian White Chocolate Chunk Cookies - Marks & Spencer\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"14.26\",\"line_total\":\"342.24\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Reese's Peanut Butter Bells (Reese s)\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"19.01\",\"line_total\":\"228.12\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Wrap jambon et mozzarella fumée - Marks & Spencer\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"7.80\",\"line_total\":\"748.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 874,
+  "completion_tokens": 303
+ }
+}

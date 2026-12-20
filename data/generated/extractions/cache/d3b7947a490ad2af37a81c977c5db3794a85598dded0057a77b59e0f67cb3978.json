@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0077\n                                                                                                        Date : 2026-09-05\n\nOrchard & Vine Imports                                                 Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité         PU HT       Montant HT\n    1                             Cashew Nuts                                   24      boite         23.99            575.76\n    2                             Choco suprême - Milka                         12      sachet        15.23            182.76\n    3                             Mac and cheese (Kraft)                          6     carton        13.08             78.48\n    4                             Wonderful Amandes grillees salees             36      unite          3.50            126.00\n    5                             Belgian Milk Chocolate Rice Cakes               6     sachet        11.21             67.26\n\n                                                                                            Total HT (EUR)            1030.26",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0077\",\"date\":\"2026-09-05\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Cashew Nuts\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"23.99\",\"line_total\":\"575.76\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Choco suprême - Milka\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"15.23\",\"line_total\":\"182.76\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Mac and cheese (Kraft)\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"13.08\",\"line_total\":\"78.48\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Wonderful Amandes grillees salees\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"3.50\",\"line_total\":\"126.00\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Belgian Milk Chocolate Rice Cakes\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"11.21\",\"line_total\":\"67.26\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 843,
+  "completion_tokens": 230
+ }
+}

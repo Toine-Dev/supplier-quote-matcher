@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0094\n Date : 2026-10-07\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\nDésignation\nSwiss Miss Swiss Miss (60)\nWholemeal sandwich thins -\nSainsbury's\nMars M & M's\nQté\n 48\n36\n6\nUnité\nunite\nsachet\nboite\nPU HT\n 0.62\n20.32\n23.63\nMontant HT\n 29.76\n731.52\n141.78\nTotal HT (EUR)\n903.06\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0094\",\"date\":\"2026-10-07\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"Swiss Miss Swiss Miss (60)\",\"designation\":\"Wholemeal sandwich thins - Sainsbury's\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"0.62\",\"line_total\":\"29.76\"},{\"line_no\":\"2\",\"ref\":\"Mars M & M's\",\"designation\":\"\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"20.32\",\"line_total\":\"731.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"23.63\",\"line_total\":\"141.78\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 774,
+  "completion_tokens": 154
+ }
+}

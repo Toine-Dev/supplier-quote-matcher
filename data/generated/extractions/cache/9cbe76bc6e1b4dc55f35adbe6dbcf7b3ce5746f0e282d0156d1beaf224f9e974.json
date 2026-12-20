@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0042\n                                                                                                        Date : 2026-09-09\n\nNorthgate Provisions Ltd                                               Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité         PU HT       Montant HT\n    1                             Lindt Barre De Chocolat (extra                36      colis         21.50            774.00\n                                  Cremeux)\n    2                             Amande (Ann's House of Nuts)                  36      carton        21.97            790.92\n    3     0021000012534           Kraft mac & cheese                              6     carton        23.39            140.34\n    4                             Paskesz Sour Sticks Pink Lemon-                 6     colis         22.17            133.02\n                                  50 G\n\n                                                                                            Total HT (EUR)            1838.28",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0042\",\"date\":\"2026-09-09\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Lindt Barre De Chocolat (extra Cremeux)\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"21.50\",\"line_total\":\"774.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Amande (Ann's House of Nuts)\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"21.97\",\"line_total\":\"790.92\"},{\"line_no\":\"3\",\"ref\":\"0021000012534\",\"designation\":\"Kraft mac & cheese\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"23.39\",\"line_total\":\"140.34\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Paskesz Sour Sticks Pink Lemon- 50 G\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"22.17\",\"line_total\":\"133.02\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 836,
+  "completion_tokens": 208
+ }
+}

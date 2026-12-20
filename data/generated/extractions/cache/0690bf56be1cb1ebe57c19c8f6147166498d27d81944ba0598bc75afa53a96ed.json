@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0047\n Date : 2026-10-30\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nDoritos Tortilla Chips Flavored,\nNacho Cheese\n12\ncolis\n16.82\n201.84\n2\nCajun King Cajun Herbed Spice Mix\n36\nunite\n9.05\n325.80\n3\nMozzarella di bufala campana -\nMarks & Spencer\n96\nsachet\n1.64\n157.44\n4\nPetites bouchées de pain à\nl'anglaise grillées\n12\nboite\n8.65\n103.80\n5\nChampiñones rebanados\n6\nunite\n21.26\n127.56\n6\nM&M's Grab & Go Peanut Butter\n96\ncarton\n10.62\n1019.52\nTotal HT (EUR)\n1935.96\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0047\",\"date\":\"2026-10-30\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Doritos Tortilla Chips Flavored, Nacho Cheese\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"16.82\",\"line_total\":\"201.84\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Cajun King Cajun Herbed Spice Mix\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"9.05\",\"line_total\":\"325.80\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Mozzarella di bufala campana - Marks & Spencer\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"1.64\",\"line_total\":\"157.44\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Petites bouchées de pain à l'anglaise grillées\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"8.65\",\"line_total\":\"103.80\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Champiñones rebanados\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"21.26\",\"line_total\":\"127.56\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"M&M's Grab & Go Peanut Butter\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"10.62\",\"line_total\":\"1019.52\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 861,
+  "completion_tokens": 293
+ }
+}

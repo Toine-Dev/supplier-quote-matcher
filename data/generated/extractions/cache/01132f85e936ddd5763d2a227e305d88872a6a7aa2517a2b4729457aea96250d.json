@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0058\n Date : 2026-09-24\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\nDésignation\nFruity Ras el hanout, Bulgur wheat,\ncracked freekeh & chickpea grain\nmix\nMediterranean Style Pittas\nMarks and Spencer Sweet & smoky\nmini fillets\nQté\n 6\n36\n48\nUnité\nsachet\ncarton\nboite\nPU HT\n18.06\n6.99\n18.44\nMontant HT\n 108.36\n251.64\n885.12\nTotal HT (EUR)\n1245.12\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0058\",\"date\":\"2026-09-24\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Fruity Ras el hanout, Bulgur wheat, cracked freekeh & chickpea grain mix\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"18.06\",\"line_total\":\"108.36\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Mediterranean Style Pittas\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"6.99\",\"line_total\":\"251.64\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Marks and Spencer Sweet & smoky mini fillets\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"18.44\",\"line_total\":\"885.12\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 792,
+  "completion_tokens": 168
+ }
+}

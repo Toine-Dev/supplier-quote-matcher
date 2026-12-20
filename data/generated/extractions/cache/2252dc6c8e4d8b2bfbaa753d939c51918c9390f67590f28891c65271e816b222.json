@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0094\n                                                                                                        Date : 2026-10-07\n\nDelmare Trading SARL                                                   Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT        Montant HT\n    1                             Swiss Miss Swiss Miss (60)                    48      unite          0.62             29.76\n    2                             Wholemeal sandwich thins -                    36      sachet        20.32            731.52\n                                  Sainsbury's\n    3                             Mars M & M's                                   6      boite         23.63            141.78\n\n                                                                                            Total HT (EUR)             903.06",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0094\",\"date\":\"2026-10-07\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Swiss Miss Swiss Miss (60)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"0.62\",\"line_total\":\"29.76\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Wholemeal sandwich thins - Sainsbury's\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"20.32\",\"line_total\":\"731.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Mars M & M's\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"23.63\",\"line_total\":\"141.78\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 794,
+  "completion_tokens": 154
+ }
+}

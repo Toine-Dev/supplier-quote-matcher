@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0150\n Date : 2026-11-05\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\nDésignation\nFruit Pudding (Walkers)\nGolden Fluff Golden fluff, potato\nflutes, original\nChicken & Mushroom Risotto\nAMANDE - Ann's House of Nuts\nCraisins\nPréparation à base de lait de coco\n- Thai Agri Foods Co. Ltd., Thai agri\nfoods co ltd\nQté\n 12\n96\n48\n36\n 6\n24\nUnité\ncarton\ncolis\nsachet\nunite\nboite\nboite\nPU HT\n 5.78\n11.95\n17.57\n13.86\n16.65\n24.84\nMontant HT\n 69.36\n1147.20\n843.36\n498.96\n 99.90\n596.16\nTotal HT (EUR)\n3254.94\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0150\",\"date\":\"2026-11-05\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Fruit Pudding (Walkers)\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"5.78\",\"line_total\":\"69.36\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Golden Fluff Golden fluff, potato flutes, original\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"11.95\",\"line_total\":\"1147.20\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Chicken & Mushroom Risotto\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"17.57\",\"line_total\":\"843.36\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"AMANDE - Ann's House of Nuts\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"13.86\",\"line_total\":\"498.96\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Craisins\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"16.65\",\"line_total\":\"99.90\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Préparation à base de lait de coco - Thai Agri Foods Co. Ltd., Thai agri foods co ltd\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"24.84\",\"line_total\":\"596.16\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 864,
+  "completion_tokens": 289
+ }
+}

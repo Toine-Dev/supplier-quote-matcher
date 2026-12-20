@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0147\n Date : 2026-11-07\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n0016000141568\n0041331021050\nDésignation\nReese's Spreads Peanut Butter\nChocolate\nOrganic Blue Agave Glycemic\nSweetner - 36 Oz 36 Oz\nLucky Charms Cup (Lucky Charms)\nNeurphatel Cheese (Philadelphia)\n100% pure juice (Florida's Natural)\nMango jam mermelada de mango\n(Goya)\nQté\n 36\n36\n48\n24\n48\n12\nUnité\nunite\ncarton\nunite\ncolis\nsachet\nsachet\nPU HT\n 2.86\n3.32\n19.96\n 9.27\n6.90\n16.12\nMontant HT\n 102.96\n119.52\n958.08\n222.48\n331.20\n193.44\nTotal HT (EUR)\n1927.68\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0147\",\"date\":\"2026-11-07\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0016000141568\",\"designation\":\"Reese's Spreads Peanut Butter Chocolate\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"2.86\",\"line_total\":\"102.96\"},{\"line_no\":\"2\",\"ref\":\"0041331021050\",\"designation\":\"Organic Blue Agave Glycemic Sweetner - 36 Oz 36 Oz\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"3.32\",\"line_total\":\"119.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Lucky Charms Cup (Lucky Charms)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"19.96\",\"line_total\":\"958.08\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Neurphatel Cheese (Philadelphia)\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"9.27\",\"line_total\":\"222.48\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"100% pure juice (Florida's Natural)\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"6.90\",\"line_total\":\"331.20\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Mango jam mermelada de mango (Goya)\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"16.12\",\"line_total\":\"193.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 875,
+  "completion_tokens": 305
+ }
+}

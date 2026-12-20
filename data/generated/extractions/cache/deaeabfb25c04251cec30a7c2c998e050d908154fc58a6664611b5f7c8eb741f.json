@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0141\n                                                                                                        Date : 2026-11-07\n\nDelmare Trading SARL                                                   Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n    1                             Godiva Tab Dark Chocolate Sea                 48      boite        17.84            856.32\n                                  Salt 50% Cacao\n    2                             BANANA FLAVOURED MILK (M&S)                   24      colis          9.33           223.92\n    3                             Goldfish                                      96      boite        21.80           2092.80\n    4                             Bacon, Laitue et Tomates sur du                6      boite          6.42             38.52\n                                  pain spécial (M&S)\n    5                             Huile De Foie De Morue                        36      sachet       20.45            736.20\n\n                                                                                           Total HT (EUR)            3947.76",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0141\",\"date\":\"2026-11-07\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Godiva Tab Dark Chocolate Sea Salt 50% Cacao\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"17.84\",\"line_total\":\"856.32\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"BANANA FLAVOURED MILK (M&S)\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"9.33\",\"line_total\":\"223.92\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Goldfish\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"21.80\",\"line_total\":\"2092.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Bacon, Laitue et Tomates sur du pain spécial (M&S)\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"6.42\",\"line_total\":\"38.52\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Huile De Foie De Morue\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"20.45\",\"line_total\":\"736.20\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 865,
+  "completion_tokens": 250
+ }
+}

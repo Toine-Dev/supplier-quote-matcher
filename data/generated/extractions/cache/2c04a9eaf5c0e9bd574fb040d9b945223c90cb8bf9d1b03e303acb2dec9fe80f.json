@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0092\n Date : 2026-09-20\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nSandwich fromage red leicester et\ntomates - Marks & Spencer\n12\nunite\n4.62\n55.44\n2\nLawrys Chili Seasoning Mix - 5.7\nOz. Package\n6\nsachet\n23.92\n143.52\n3\nCinnamon Toast Crunch\n48\ncolis\n4.36\n209.28\n4\nGolden seafood GOLDEN FLUFF\n100 CAL MICROWAVE POPCORN\n96\nboite\n1.17\n112.32\nTotal HT (EUR)\n520.56\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0092\",\"date\":\"2026-09-20\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Sandwich fromage red leicester et tomates - Marks & Spencer\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"4.62\",\"line_total\":\"55.44\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Lawrys Chili Seasoning Mix - 5.7 Oz. Package\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"23.92\",\"line_total\":\"143.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Cinnamon Toast Crunch\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"4.36\",\"line_total\":\"209.28\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Golden seafood GOLDEN FLUFF 100 CAL MICROWAVE POPCORN\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"1.17\",\"line_total\":\"112.32\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 813,
+  "completion_tokens": 210
+ }
+}

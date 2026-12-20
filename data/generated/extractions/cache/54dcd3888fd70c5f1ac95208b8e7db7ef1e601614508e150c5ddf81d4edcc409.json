@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0082\n Date : 2026-10-19\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nMyrtilles (Marks&spencer)\n12\nsachet\n1.31\n15.72\n2\nChips de patate douce, panais et\nbetterave (M&S)\n36\nsachet\n5.35\n192.60\n3\nChocolate Chunk Flapjack Mini\nBites - Marks & Spencer\n48\nboite\n21.72\n1042.56\n4\nFoco, Thai Agri Foods Co. Ltd.\nCoconut Water\n96\ncolis\n2.18\n209.28\n5\nClément Faugier Farine de\nChataignes\n6\nsachet\n4.41\n26.46\n6\nOatmeal Squares (QUAKER)\n24\nboite\n8.08\n193.92\nTotal HT (EUR)\n1680.54\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0082\",\"date\":\"2026-10-19\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Myrtilles (Marks&spencer)\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"1.31\",\"line_total\":\"15.72\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Chips de patate douce, panais et betterave (M&S)\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"5.35\",\"line_total\":\"192.60\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Chocolate Chunk Flapjack Mini Bites - Marks & Spencer\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"21.72\",\"line_total\":\"1042.56\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Foco, Thai Agri Foods Co. Ltd. Coconut Water\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"2.18\",\"line_total\":\"209.28\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Clément Faugier Farine de Chataignes\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"4.41\",\"line_total\":\"26.46\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Oatmeal Squares (QUAKER)\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"8.08\",\"line_total\":\"193.92\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 870,
+  "completion_tokens": 302
+ }
+}

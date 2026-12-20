@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0064\n Date : 2026-11-14\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nBritish Outdoor Bred Smoky Bacon\nStrips\n12\nunite\n7.13\n85.56\n2\n0032284015692\nHershey's Milk Chocolate -\nHershey's\n48\ncolis\n12.97\n622.56\n3\nVeritable ile flottante et sa vanille\nde Madagascar\n48\nunite\n15.82\n759.36\n4\nSNICKERS PEANUT BUTTER\nSQUARE - Snickers\n96\nunite\n14.32\n1374.72\n5\nMarks & Spencer WRAP POULET À\nLA JAMAÏCAINE\n96\ncolis\n2.41\n231.36\nTotal HT (EUR)\n3073.56\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0064\",\"date\":\"2026-11-14\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"British Outdoor Bred Smoky Bacon Strips\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"7.13\",\"line_total\":\"85.56\"},{\"line_no\":\"2\",\"ref\":\"0032284015692\",\"designation\":\"Hershey's Milk Chocolate - Hershey's\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"12.97\",\"line_total\":\"622.56\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Veritable ile flottante et sa vanille de Madagascar\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"15.82\",\"line_total\":\"759.36\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"SNICKERS PEANUT BUTTER SQUARE - Snickers\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"14.32\",\"line_total\":\"1374.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Marks & Spencer WRAP POULET À LA JAMAÏCAINE\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"2.41\",\"line_total\":\"231.36\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 852,
+  "completion_tokens": 263
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0109\n Date : 2026-09-24\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nQuaker, Real Medleys Quaker Real\nMedleys Apple Walnut Oatmeal\n48\ncarton\n3.73\n179.04\n2\n0014113911658\nWonderful Pistaches grillees sans\nsel\n12\ncolis\n21.88\n262.56\n3\n0037466019314\nMilk chocolate pieces - Lindt, Lindt\n& Sprungli (Schweiz) Ag\n48\nsachet\n22.10\n1060.80\n4\n00208703\nMarks & Spencer Fruity & Fragrant\n96\nunite\n1.92\n184.32\nTotal HT (EUR)\n1686.72\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0109\",\"date\":\"2026-09-24\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Quaker, Real Medleys Quaker Real Medleys Apple Walnut Oatmeal\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"3.73\",\"line_total\":\"179.04\"},{\"line_no\":\"2\",\"ref\":\"0014113911658\",\"designation\":\"Wonderful Pistaches grillees sans sel\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"21.88\",\"line_total\":\"262.56\"},{\"line_no\":\"3\",\"ref\":\"0037466019314\",\"designation\":\"Milk chocolate pieces - Lindt, Lindt & Sprungli (Schweiz) Ag\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"22.10\",\"line_total\":\"1060.80\"},{\"line_no\":\"4\",\"ref\":\"00208703\",\"designation\":\"Marks & Spencer Fruity & Fragrant\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"1.92\",\"line_total\":\"184.32\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 837,
+  "completion_tokens": 233
+ }
+}

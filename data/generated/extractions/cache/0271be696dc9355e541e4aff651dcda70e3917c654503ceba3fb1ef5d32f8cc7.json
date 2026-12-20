@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0104\n Date : 2026-10-22\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n0014100170952\nGoldfish Craquelins Goldfish\n(cheddar)\n12\nsachet\n19.65\n235.80\n2\nPepsi Pepsi\n96\ncarton\n6.21\n596.16\n3\nCOFFEE NUT CHOCOLATES -\nSNACKING SIZE\n24\ncolis\n25.99\n623.76\n4\nCups Miniatures Saveur Chocolat\nAu Lait Et Beurre De Cacahuètes -\nHershey's\n24\ncolis\n14.73\n353.52\n5\nMars CHOCOLATE CANDIES\n24\ncarton\n22.59\n542.16\n6\nFennel Seed (item# 12700 and\n10420)\n96\ncarton\n19.94\n1914.24\nTotal HT (EUR)\n4265.64\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0104\",\"date\":\"2026-10-22\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0014100170952\",\"designation\":\"Goldfish Craquelins Goldfish (cheddar)\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"19.65\",\"line_total\":\"235.80\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Pepsi Pepsi\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"6.21\",\"line_total\":\"596.16\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"COFFEE NUT CHOCOLATES - SNACKING SIZE\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"25.99\",\"line_total\":\"623.76\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Cups Miniatures Saveur Chocolat Au Lait Et Beurre De Cacahuètes - Hershey's\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"14.73\",\"line_total\":\"353.52\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Mars CHOCOLATE CANDIES\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"22.59\",\"line_total\":\"542.16\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Fennel Seed (item# 12700 and 10420)\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"19.94\",\"line_total\":\"1914.24\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 880,
+  "completion_tokens": 312
+ }
+}

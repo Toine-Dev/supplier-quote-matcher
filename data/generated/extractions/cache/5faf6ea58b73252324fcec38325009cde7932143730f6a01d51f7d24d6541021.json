@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0139\n Date : 2026-09-07\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nTarte au Citron Yogurt (Marks &\nSpencer)\n36\ncolis\n16.16\n581.76\n2\n0040000527060\nTwix Dark\n96\nboite\n25.62\n2459.52\n3\nMarks & Spencer STICKY TOFFEE\nPUDDING CAKE\n12\nunite\n17.69\n212.28\n4\nMovie Theater Butter\n6\nunite\n20.91\n125.46\n5\nTOMATO, BASIL & PARMESAN\nCHICKEN\n36\ncarton\n22.85\n822.60\n6\nBofrost Demi epis de mais\n48\nsachet\n11.69\n561.12\nTotal HT (EUR)\n4762.74\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0139\",\"date\":\"2026-09-07\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Tarte au Citron Yogurt (Marks & Spencer)\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"16.16\",\"line_total\":\"581.76\"},{\"line_no\":\"2\",\"ref\":\"0040000527060\",\"designation\":\"Twix Dark\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"25.62\",\"line_total\":\"2459.52\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Marks & Spencer STICKY TOFFEE PUDDING CAKE\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"17.69\",\"line_total\":\"212.28\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Movie Theater Butter\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"20.91\",\"line_total\":\"125.46\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"TOMATO, BASIL & PARMESAN CHICKEN\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"22.85\",\"line_total\":\"822.60\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Bofrost Demi epis de mais\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"11.69\",\"line_total\":\"561.12\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 860,
+  "completion_tokens": 291
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0045\n Date : 2026-11-03\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nCreme de marrons - Clément\nFaugier\n36\nunite\n9.28\n334.08\n2\nPARMESAN & SPRING ONION\nBAKES (Marks & Spencer)\n24\nboite\n16.91\n405.84\n3\nOrganic spaghetti bolognese with\ncheese (Sainsbury's)\n24\nsachet\n15.53\n372.72\n4\n0038000845031\nPringles Honey Mustard - Pringles\n24\nboite\n4.67\n112.08\nTotal HT (EUR)\n1224.72\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0045\",\"date\":\"2026-11-03\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Creme de marrons - Clément Faugier\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"9.28\",\"line_total\":\"334.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"PARMESAN & SPRING ONION BAKES (Marks & Spencer)\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"16.91\",\"line_total\":\"405.84\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Organic spaghetti bolognese with cheese (Sainsbury's)\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"15.53\",\"line_total\":\"372.72\"},{\"line_no\":\"4\",\"ref\":\"0038000845031\",\"designation\":\"Pringles Honey Mustard - Pringles\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"4.67\",\"line_total\":\"112.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 822,
+  "completion_tokens": 220
+ }
+}

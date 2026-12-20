@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                          N° de devis : Q-2026-0148\n                                                                                                         Date : 2026-10-23\n\nNorthgate Provisions Ltd                                                Client :\n1 rue de l'Exemple, 00000 Villefictive                                  Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                   Qté      Unité        PU HT        Montant HT\n    1                             Tomates Datterini au jus de                    96      unite         19.96           1916.16\n                                  tomates (Del Monte)\n    2                             4 White Seed Topped Deli Rolls -               48      colis         23.12           1109.76\n                                  Marks & Spencers, M&S Food\n    3                             Banana Chips (Powers Fine Foods                12      carton        15.19            182.28\n                                  Premium Ingrediants)\n\n                                                                                             Total HT (EUR)            3208.20",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0148\",\"date\":\"2026-10-23\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Tomates Datterini au jus de tomates (Del Monte)\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"19.96\",\"line_total\":\"1916.16\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"4 White Seed Topped Deli Rolls - Marks & Spencers, M&S Food\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"23.12\",\"line_total\":\"1109.76\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Banana Chips (Powers Fine Foods Premium Ingrediants)\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"15.19\",\"line_total\":\"182.28\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 820,
+  "completion_tokens": 177
+ }
+}

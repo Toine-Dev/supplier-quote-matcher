@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0001\n                                                                                                        Date : 2026-10-29\n\nComptoir Ferrand                                                       Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté       Unité        PU HT       Montant HT\n    1     0014800001808           Compote                                         6      colis         0.47               2.82\n    2                             Bonbons cassis et cola (Marks And             36       unite         5.48            197.28\n                                  Spencer)\n    3                             Thin & Crispy Dark Chocolate Chip             36       sachet        9.94            357.84\n                                  Cookies - Pepperidge Farm\n    4                             Ananas au jus                                   6      boite        14.57              87.42\n    5                             Tea Tree Night Mask                             6      boite         8.80              52.80\n\n                                                                                            Total HT (EUR)             698.16",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0001\",\"date\":\"2026-10-29\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0014800001808\",\"designation\":\"Compote\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"0.47\",\"line_total\":\"2.82\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Bonbons cassis et cola (Marks And Spencer)\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"5.48\",\"line_total\":\"197.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Thin & Crispy Dark Chocolate Chip Cookies - Pepperidge Farm\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"9.94\",\"line_total\":\"357.84\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Ananas au jus\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"14.57\",\"line_total\":\"87.42\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Tea Tree Night Mask\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"8.80\",\"line_total\":\"52.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 853,
+  "completion_tokens": 237
+ }
+}

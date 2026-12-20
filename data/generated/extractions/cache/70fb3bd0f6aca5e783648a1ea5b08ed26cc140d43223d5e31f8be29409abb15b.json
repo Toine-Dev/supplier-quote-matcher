@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0154\n Date : 2026-10-26\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\n0016229902933\nFoco, Thai Agri Foods Co. Ltd. Jus\nDe Coco Grillee\n96\ncarton\n1.85\n177.60\n2\nLittle Chef Brioches à l'oeuf 6\nPièces\n12\ncarton\n24.86\n298.32\n3\nOrange carrot mango juice\n(Sainsbury's)\n96\ncolis\n6.55\n628.80\n4\nWest country luxury yogurt honey\n& ginger - Marks & Spencer\n48\nunite\n7.03\n337.44\n5\nred habanero pepper sauce\n36\nboite\n16.71\n601.56\n6\nEdamame\n12\nunite\n12.76\n153.12\nTotal HT (EUR)\n2196.84\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0154\",\"date\":\"2026-10-26\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0016229902933\",\"designation\":\"Foco, Thai Agri Foods Co. Ltd. Jus De Coco Grillee\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"1.85\",\"line_total\":\"177.60\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Little Chef Brioches à l'oeuf 6 Pièces\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"24.86\",\"line_total\":\"298.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Orange carrot mango juice (Sainsbury's)\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"6.55\",\"line_total\":\"628.80\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"West country luxury yogurt honey & ginger - Marks & Spencer\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"7.03\",\"line_total\":\"337.44\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"red habanero pepper sauce\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"16.71\",\"line_total\":\"601.56\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Edamame\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"12.76\",\"line_total\":\"153.12\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 866,
+  "completion_tokens": 297
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0100\n                                                                                                        Date : 2026-11-24\n\nNorthgate Provisions Ltd                                               Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT        Montant HT\n    1                             SEA SALT & BLACK PEPPER CRISPS                  6     boite         24.54            147.24\n                                  - Marks & Spencer\n    2     00138932                Rye & Wheat Crackers (Marks &                 96      unite         21.47           2061.12\n                                  Spencer)\n    3                             All butter viennese swirls                    48      carton        24.91           1195.68\n    4                             sauce Aïoli                                   24      unite          1.78             42.72\n\n                                                                                            Total HT (EUR)            3446.76",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0100\",\"date\":\"2026-11-24\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"SEA SALT & BLACK PEPPER CRISPS - Marks & Spencer\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"24.54\",\"line_total\":\"147.24\"},{\"line_no\":\"2\",\"ref\":\"00138932\",\"designation\":\"Rye & Wheat Crackers (Marks & Spencer)\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"21.47\",\"line_total\":\"2061.12\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"All butter viennese swirls\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"24.91\",\"line_total\":\"1195.68\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"sauce Aïoli\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"1.78\",\"line_total\":\"42.72\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 835,
+  "completion_tokens": 208
+ }
+}

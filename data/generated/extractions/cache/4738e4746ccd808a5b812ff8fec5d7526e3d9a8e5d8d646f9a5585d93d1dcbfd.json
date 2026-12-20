@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0034\n Date : 2026-09-22\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\nDésignation\nOlive oil composed of refined olive\noils & virgin olive oils (Sainsbury's)\nBOB'S RED MILL ORGANIC WHOLE\nGRAIN NATURAL GRANOLA (Bob's\nRed Mill Natural Food)\nMagnésium Vitamine B6 - 100\nTablettes - Solgar\nQté\n 48\n24\n36\nUnité\nsachet\nboite\ncolis\nPU HT\n19.72\n19.60\n10.21\nMontant HT\n 946.56\n470.40\n367.56\nTotal HT (EUR)\n1784.52\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0034\",\"date\":\"2026-09-22\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Olive oil composed of refined olive oils & virgin olive oils (Sainsbury's)\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"19.72\",\"line_total\":\"946.56\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"BOB'S RED MILL ORGANIC WHOLE GRAIN NATURAL GRANOLA (Bob's Red Mill Natural Food)\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"19.60\",\"line_total\":\"470.40\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Magnésium Vitamine B6 - 100 Tablettes - Solgar\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"10.21\",\"line_total\":\"367.56\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 812,
+  "completion_tokens": 188
+ }
+}

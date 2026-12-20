@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0053\n Date : 2026-11-18\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nOcean Spray Gelée De Cranberry\n36\nsachet\n4.53\n163.08\n2\n00195102\nMarks & Spencer Mozzarella di\nbufala campana\n48\ncolis\n16.34\n784.32\n3\nM&S Sea salt fudge bites\n12\nunite\n22.24\n266.88\nTotal HT (EUR)\n1214.28\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0053\",\"date\":\"2026-11-18\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Ocean Spray Gelée De Cranberry\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"4.53\",\"line_total\":\"163.08\"},{\"line_no\":\"2\",\"ref\":\"00195102\",\"designation\":\"Marks & Spencer Mozzarella di bufala campana\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"16.34\",\"line_total\":\"784.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"M&S Sea salt fudge bites\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"22.24\",\"line_total\":\"266.88\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 780,
+  "completion_tokens": 161
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0006\n Date : 2026-11-22\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nChili Sauce\n96\ncolis\n1.24\n119.04\n2\n00365208\nCream cheese - Marks And\nSpencer\n24\ncarton\n19.00\n456.00\n3\nChocolate Candies\n24\nsachet\n12.81\n307.44\n4\nSainsbury's Refreshing cucuber\npepermint spiuline\n96\ncarton\n23.53\n2258.88\n5\nNature Valley Protein peanut\nbutter dark chocolate chewy bars\n48\ncarton\n16.18\n776.64\n6\nSuper seeds & goji berry\n6\ncarton\n11.44\n68.64\nTotal HT (EUR)\n3986.64\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0006\",\"date\":\"2026-11-22\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Chili Sauce\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"1.24\",\"line_total\":\"119.04\"},{\"line_no\":\"2\",\"ref\":\"00365208\",\"designation\":\"Cream cheese - Marks And Spencer\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"19.00\",\"line_total\":\"456.00\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Chocolate Candies\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"12.81\",\"line_total\":\"307.44\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Sainsbury's Refreshing cucuber pepermint spiuline\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"23.53\",\"line_total\":\"2258.88\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Nature Valley Protein peanut butter dark chocolate chewy bars\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"16.18\",\"line_total\":\"776.64\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Super seeds & goji berry\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"11.44\",\"line_total\":\"68.64\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 848,
+  "completion_tokens": 276
+ }
+}

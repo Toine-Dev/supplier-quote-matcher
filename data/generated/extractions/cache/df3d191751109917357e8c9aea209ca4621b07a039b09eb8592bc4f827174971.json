@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0110\n Date : 2026-09-21\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n0017663003941\nDésignation\nM&S Sriracha sauce\nFestive jewel medley\nKellogg's Frosted Flakes -\nKELLOG'S\nCitror\nQté\n 24\n 6\n36\n48\nUnité\ncarton\nboite\ncarton\ncarton\nPU HT\n 0.68\n13.57\n 3.81\n11.03\nMontant HT\n 16.32\n81.42\n137.16\n529.44\nTotal HT (EUR)\n764.34\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0110\",\"date\":\"2026-09-21\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0017663003941\",\"designation\":\"M&S Sriracha sauce Festive jewel medley Kellogg's Frosted Flakes - KELLOG'S Citror\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"0.68\",\"line_total\":\"16.32\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"13.57\",\"line_total\":\"81.42\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"3.81\",\"line_total\":\"137.16\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"11.03\",\"line_total\":\"529.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 805,
+  "completion_tokens": 194
+ }
+}

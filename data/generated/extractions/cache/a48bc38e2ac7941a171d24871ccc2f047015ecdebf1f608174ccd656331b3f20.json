@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0016\n Date : 2026-09-22\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n0040000483632\nDésignation\nMarks & Spencer VERY BERRY\nLily Of The Desert Gelee D'Aloe\nVera - 946 ML - Lily of the Desert\nSAUMON FUMÉ MARINADE PIMENT\n(Marks & Spencer)\nPORRIDGE OATS (Marks &\nSpencer)\nM &M'S Peanut Butter XXL (M&ms)\nQté\n 36\n36\n12\n96\n48\nUnité\ncolis\nboite\nsachet\nboite\nboite\nPU HT\n16.74\n10.52\n25.13\n19.84\n4.80\nMontant HT\n 602.64\n378.72\n301.56\n1904.64\n230.40\nTotal HT (EUR)\n3417.96\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0016\",\"date\":\"2026-09-22\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0040000483632\",\"designation\":\"Marks & Spencer VERY BERRY Lily Of The Desert Gelee D'Aloe Vera - 946 ML - Lily of the Desert\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"16.74\",\"line_total\":\"602.64\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"SAUMON FUMÉ MARINADE PIMENT (Marks & Spencer)\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"10.52\",\"line_total\":\"378.72\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"PORRIDGE OATS (Marks & Spencer)\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"25.13\",\"line_total\":\"301.56\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"M &M'S Peanut Butter XXL (M&ms)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"19.84\",\"line_total\":\"1904.64\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"4.80\",\"line_total\":\"230.40\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 857,
+  "completion_tokens": 267
+ }
+}

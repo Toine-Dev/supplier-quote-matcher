@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0127\n Date : 2026-09-02\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n0021000026968\nDésignation\nHoumous Whith Extra Virgin Olive\nOil\nKraft Kraft Mayo Real Mayonnaise\nBeef Jerky - Teriyaki\nChicken Arrabbiata\nQté\n 12\n12\n36\n 6\nUnité\nunite\ncolis\nunite\ncolis\nPU HT\n 7.00\n2.05\n4.77\n3.66\nMontant HT\n 84.00\n24.60\n171.72\n 21.96\nTotal HT (EUR)\n302.28\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0127\",\"date\":\"2026-09-02\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0021000026968\",\"designation\":\"Houmous Whith Extra Virgin Olive Oil\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"7.00\",\"line_total\":\"84.00\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Kraft Kraft Mayo Real Mayonnaise\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"2.05\",\"line_total\":\"24.60\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Beef Jerky - Teriyaki\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"4.77\",\"line_total\":\"171.72\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Chicken Arrabbiata\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"3.66\",\"line_total\":\"21.96\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 807,
+  "completion_tokens": 200
+ }
+}

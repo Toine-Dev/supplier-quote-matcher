@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0148\n Date : 2026-10-23\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\nDésignation\nTomates Datterini au jus de\ntomates (Del Monte)\n4 White Seed Topped Deli Rolls -\nMarks & Spencers, M&S Food\nBanana Chips (Powers Fine Foods\nPremium Ingrediants)\nQté\n 96\n48\n12\nUnité\nunite\ncolis\ncarton\nPU HT\n19.96\n23.12\n15.19\nMontant HT\n 1916.16\n1109.76\n182.28\nTotal HT (EUR)\n3208.20\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0148\",\"date\":\"2026-10-23\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Tomates Datterini au jus de tomates (Del Monte)\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"19.96\",\"line_total\":\"1916.16\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"White Seed Topped Deli Rolls - Marks & Spencers, M&S Food\",\"quantity\":\"48\",\"unit\":\"colis\",\"unit_price\":\"23.12\",\"line_total\":\"1109.76\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Banana Chips (Powers Fine Foods Premium Ingrediants)\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"15.19\",\"line_total\":\"182.28\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 799,
+  "completion_tokens": 176
+ }
+}

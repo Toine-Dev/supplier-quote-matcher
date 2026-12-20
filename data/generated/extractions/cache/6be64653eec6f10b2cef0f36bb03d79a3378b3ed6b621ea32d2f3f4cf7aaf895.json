@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0028\n Date : 2026-11-07\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n00234474\nDésignation\nCap'N Crunch Berries - Cap'N\nCrunch, Quaker\nLove&quiches Caramel brownie\nBoisson à base de Jus de Mangue\nDate & Cinnamon - Bircher Muesli\n(Marks & Spencer)\nHoumous Whith Extra Virgin Olive\nOil (Marks & Spencer)\nPringles Cheese Burger - Pringles\nQté\n 12\n24\n24\n36\n48\n36\nUnité\nunite\ncarton\nsachet\ncarton\nsachet\ncolis\nPU HT\n 3.33\n4.97\n22.53\n16.09\n4.75\n3.45\nMontant HT\n 39.96\n119.28\n540.72\n579.24\n228.00\n124.20\nTotal HT (EUR)\n1631.40\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0028\",\"date\":\"2026-11-07\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00234474\",\"designation\":\"Cap'N Crunch Berries - Cap'N Crunch, Quaker\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"3.33\",\"line_total\":\"39.96\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Love&quiches Caramel brownie\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"4.97\",\"line_total\":\"119.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Boisson à base de Jus de Mangue\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"22.53\",\"line_total\":\"540.72\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Date & Cinnamon - Bircher Muesli (Marks & Spencer)\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"16.09\",\"line_total\":\"579.24\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Houmous Whith Extra Virgin Olive Oil (Marks & Spencer)\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"4.75\",\"line_total\":\"228.00\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Pringles Cheese Burger - Pringles\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"3.45\",\"line_total\":\"124.20\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 870,
+  "completion_tokens": 298
+ }
+}

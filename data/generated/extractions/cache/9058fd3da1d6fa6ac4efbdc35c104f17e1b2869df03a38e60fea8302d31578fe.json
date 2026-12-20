@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0157\n Date : 2026-09-18\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nBob's Red Mill CLASSIC ORGANIC\nOATMEAL\n6\ncolis\n7.22\n43.32\n2\nGoLean Crunch Miel, Amandes et\nGraines de Lin (Kashi Solana Beach\nCalifornia)\n48\nboite\n18.29\n877.92\n3\n0041244001521\nS. Martinelli & Co. 100% pure juice\n24\ncolis\n22.34\n536.16\n4\nPhilippine Lemon Fruit Drink\n(Calamansi)\n96\nsachet\n22.37\n2147.52\n5\n0028744800908\nDark Chocolate Bridge Mix\n48\ncarton\n7.85\n376.80\nTotal HT (EUR)\n3981.72\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0157\",\"date\":\"2026-09-18\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Bob's Red Mill CLASSIC ORGANIC OATMEAL\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"7.22\",\"line_total\":\"43.32\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"GoLean Crunch Miel, Amandes et Graines de Lin (Kashi Solana Beach California)\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"18.29\",\"line_total\":\"877.92\"},{\"line_no\":\"3\",\"ref\":\"0041244001521\",\"designation\":\"S. Martinelli & Co. 100% pure juice\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"22.34\",\"line_total\":\"536.16\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Philippine Lemon Fruit Drink (Calamansi)\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"22.37\",\"line_total\":\"2147.52\"},{\"line_no\":\"5\",\"ref\":\"0028744800908\",\"designation\":\"Dark Chocolate Bridge Mix\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"7.85\",\"line_total\":\"376.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 857,
+  "completion_tokens": 272
+ }
+}

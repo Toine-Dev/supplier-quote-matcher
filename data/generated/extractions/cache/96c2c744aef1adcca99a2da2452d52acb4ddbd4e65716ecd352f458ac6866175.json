@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0137\n Date : 2026-11-20\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n00141666\nDésignation\npatisseries colibri financier\namande\nSmokehouse tomato ms\nChocolat noir roasted hazelnut -\nExcellence, Lindt\nALLONS BISCUITS\nMango & Passion Fruit & Greek\nStyle Yogurt Snack Pot - Marks &\nSpencer\nBlack mission figs\nQté\n 6\n12\n96\n36\n24\n36\nUnité\nunite\ncolis\ncolis\ncolis\nunite\ncolis\nPU HT\n10.18\n15.66\n13.54\n20.77\n12.39\n22.54\nMontant HT\n 61.08\n187.92\n1299.84\n747.72\n297.36\n811.44\nTotal HT (EUR)\n3405.36\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0137\",\"date\":\"2026-11-20\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00141666\",\"designation\":\"patisseries colibri financier amande\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"10.18\",\"line_total\":\"61.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Smokehouse tomato ms\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"15.66\",\"line_total\":\"187.92\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Chocolat noir roasted hazelnut - Excellence, Lindt\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"13.54\",\"line_total\":\"1299.84\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"ALLONS BISCUITS Mango & Passion Fruit & Greek Style Yogurt Snack Pot - Marks & Spencer\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"20.77\",\"line_total\":\"747.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Black mission figs\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"12.39\",\"line_total\":\"297.36\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"22.54\",\"line_total\":\"811.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 859,
+  "completion_tokens": 283
+ }
+}

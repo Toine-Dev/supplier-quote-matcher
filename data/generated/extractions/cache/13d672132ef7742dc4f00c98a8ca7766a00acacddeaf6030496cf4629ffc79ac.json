@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0066\n                                                                                                        Date : 2026-09-12\n\nComptoir Ferrand                                                       Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n    1                             Hershey's Cookies 'N' Creme XL                24      colis          5.98           143.52\n                                  Bar (Hershey's)\n    2                             PASKESZ SOUR BELTS 4X4 4 OZ -                  6      sachet       25.53            153.18\n                                  Paskesz\n    3                             Pop tarts                                     36      unite        14.84            534.24\n    4                             Spectrum Organic Ground Chia                  36      sachet       15.93            573.48\n                                  Seed\n\n                                                                                           Total HT (EUR)            1404.42",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0066\",\"date\":\"2026-09-12\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Hershey's Cookies 'N' Creme XL Bar (Hershey's)\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"5.98\",\"line_total\":\"143.52\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"PASKESZ SOUR BELTS 4X4 4 OZ - Paskesz\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"25.53\",\"line_total\":\"153.18\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Pop tarts\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"14.84\",\"line_total\":\"534.24\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Spectrum Organic Ground Chia Seed\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"15.93\",\"line_total\":\"573.48\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 840,
+  "completion_tokens": 209
+ }
+}

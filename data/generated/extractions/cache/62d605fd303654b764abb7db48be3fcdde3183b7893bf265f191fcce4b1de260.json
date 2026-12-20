@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0144\n                                                                                                        Date : 2026-11-26\n\nÉtablissements Vaquier                                                 Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n   1                              Green pepper sauce                            24      sachet       13.68            328.32\n   2                              BONBON AU GINGEMBRE - Sina                    96      colis        21.97           2109.12\n                                  Ginger Candy, THE ORIGINAL TING\n                                  TING JAHE\n   3                              FRUTTI VIOLA (Del Monte)                      48      carton       13.87            665.76\n   4                              Beef Yerky Sweet and hot - Jack               96      colis        14.42           1384.32\n                                  Link's\n\n                                                                                           Total HT (EUR)            4487.52",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0144\",\"date\":\"2026-11-26\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Green pepper sauce\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"13.68\",\"line_total\":\"328.32\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"BONBON AU GINGEMBRE - Sina Ginger Candy, THE ORIGINAL TING TING JAHE\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"21.97\",\"line_total\":\"2109.12\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"FRUTTI VIOLA (Del Monte)\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"13.87\",\"line_total\":\"665.76\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Beef Yerky Sweet and hot - Jack Link's\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"14.42\",\"line_total\":\"1384.32\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 841,
+  "completion_tokens": 210
+ }
+}

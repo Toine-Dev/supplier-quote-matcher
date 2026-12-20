@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0015\n                                                                                                        Date : 2026-10-08\n\nOrchard & Vine Imports                                                 Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n    1                             M & S SPIRIT OF SUMMER ICED TEA               48      boite        24.23           1163.04\n                                  - SPANISH PEACH\n    2                             Marks & Spencer Biscuits salés                36      colis          1.09             39.24\n                                  recouverts d'un mélange de\n                                  graines\n    3                             Coffee Creamer                                24      sachet       25.91            621.84\n\n                                                                                           Total HT (EUR)            1824.12",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0015\",\"date\":\"2026-10-08\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"M & S SPIRIT OF SUMMER ICED TEA - SPANISH PEACH\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"24.23\",\"line_total\":\"1163.04\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Marks & Spencer Biscuits salés recouverts d'un mélange de graines\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"1.09\",\"line_total\":\"39.24\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Coffee Creamer\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"25.91\",\"line_total\":\"621.84\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 815,
+  "completion_tokens": 170
+ }
+}

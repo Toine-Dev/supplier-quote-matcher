@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0001\n Date : 2026-10-29\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n0014800001808\nDésignation\nCompote\nBonbons cassis et cola (Marks And\nSpencer)\nThin & Crispy Dark Chocolate Chip\nCookies - Pepperidge Farm\nAnanas au jus\nTea Tree Night Mask\nQté\n 6\n36\n36\n6\n6\nUnité\ncolis\nunite\nsachet\nboite\nboite\nPU HT\n 0.47\n5.48\n9.94\n14.57\n 8.80\nMontant HT\n 2.82\n197.28\n357.84\n87.42\n52.80\nTotal HT (EUR)\n698.16\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0001\",\"date\":\"2026-10-29\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0014800001808\",\"designation\":\"Compote Bonbons cassis et cola (Marks And Spencer)\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"0.47\",\"line_total\":\"2.82\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Thin & Crispy Dark Chocolate Chip Cookies - Pepperidge Farm\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"5.48\",\"line_total\":\"197.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Ananas au jus\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"9.94\",\"line_total\":\"357.84\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Tea Tree Night Mask\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"14.57\",\"line_total\":\"87.42\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"8.80\",\"line_total\":\"52.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 827,
+  "completion_tokens": 236
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0101\n Date : 2026-10-13\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\nDésignation\nKimura Ramune - Carbonated soft\ndrink - Melon Flavor - Kimura\nJack Link's Jerky dau boeuf\njalapeno\nAGUA FRESCA - Marks & Spencer\nM&S FREE RANGE EGG\nMAYONNAISE\nTwizzlers\nQté\n 12\n24\n12\n24\n24\nUnité\nsachet\nunite\nunite\nboite\ncolis\nPU HT\n22.91\n12.53\n7.39\n24.03\n8.79\nMontant HT\n 274.92\n300.72\n88.68\n576.72\n210.96\nTotal HT (EUR)\n1452.00\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0101\",\"date\":\"2026-10-13\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Kimura Ramune - Carbonated soft drink - Melon Flavor - Kimura\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"22.91\",\"line_total\":\"274.92\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Jack Link's Jerky dau boeuf jalapeno\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"12.53\",\"line_total\":\"300.72\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"AGUA FRESCA - Marks & Spencer\",\"quantity\":\"12\",\"unit\":\"unite\",\"unit_price\":\"7.39\",\"line_total\":\"88.68\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"M&S FREE RANGE EGG MAYONNAISE\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"24.03\",\"line_total\":\"576.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Twizzlers\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"8.79\",\"line_total\":\"210.96\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 839,
+  "completion_tokens": 248
+ }
+}

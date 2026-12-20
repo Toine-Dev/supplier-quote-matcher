@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0030\n Date : 2026-09-26\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n00091534\n00328463\nDésignation\nStill water Lemon & Lime - M&S\nCamembert mild & creamy (M&S,\nMarks & Spencer)\nSpicy Cajun Mayo (Marks &\nSpencer)\nSainsbury's Honey Cured Ham\nSlices\nCanadian Dressed Lobster\nQté\n 12\n12\n24\n6\n6\nUnité\nsachet\ncolis\nunite\ncolis\ncarton\nPU HT\n25.70\n21.15\n3.42\n11.92\n4.82\nMontant HT\n 308.40\n253.80\n82.08\n71.52\n28.92\nTotal HT (EUR)\n744.72\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0030\",\"date\":\"2026-09-26\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00091534\",\"designation\":\"Still water Lemon & Lime - M&S\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"25.70\",\"line_total\":\"308.40\"},{\"line_no\":\"2\",\"ref\":\"00328463\",\"designation\":\"Camembert mild & creamy (M&S, Marks & Spencer)\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"21.15\",\"line_total\":\"253.80\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Spicy Cajun Mayo (Marks & Spencer)\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"3.42\",\"line_total\":\"82.08\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Sainsbury's Honey Cured Ham Slices\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"11.92\",\"line_total\":\"71.52\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Canadian Dressed Lobster\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"4.82\",\"line_total\":\"28.92\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 838,
+  "completion_tokens": 253
+ }
+}

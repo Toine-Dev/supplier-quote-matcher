@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0076\n Date : 2026-11-26\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n00086561\nDésignation\nSphere plaisir (Alteña's Nopales,\nLaugar)\nSour sticks apple\nTostitos\nMarks & Spencer, Marks And\nSpencer Super Broccoli Spinach\nPea Soup\nQté\n 24\n6\n36\n96\nUnité\nunite\nboite\ncarton\nunite\nPU HT\n19.28\n3.88\n0.95\n6.36\nMontant HT\n 462.72\n23.28\n34.20\n610.56\nTotal HT (EUR)\n1130.76\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0076\",\"date\":\"2026-11-26\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00086561\",\"designation\":\"Sphere plaisir (Alteña's Nopales, Laugar)\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"19.28\",\"line_total\":\"462.72\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Sour sticks apple\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"3.88\",\"line_total\":\"23.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Tostitos\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"0.95\",\"line_total\":\"34.20\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Marks & Spencer, Marks And Spencer Super Broccoli Spinach Pea Soup\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"6.36\",\"line_total\":\"610.56\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 812,
+  "completion_tokens": 205
+ }
+}

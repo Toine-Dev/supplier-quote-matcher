@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0063\n Date : 2026-11-22\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n0035100008724\nDésignation\nM &M'S Peanut Butter XXL (M&ms)\nBLUEBERRY ALMOND DARK\nCHOCOLATE\nHershey Giant Milk Chocolate\n(hershey's)\nBrownie par 8\nQté\n 96\n 6\n6\n48\nUnité\ncarton\nboite\nsachet\nunite\nPU HT\n 3.55\n5.12\n24.71\n5.04\nMontant HT\n 340.80\n 30.72\n148.26\n241.92\nTotal HT (EUR)\n761.70\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0063\",\"date\":\"2026-11-22\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0035100008724\",\"designation\":\"M &M'S Peanut Butter XXL (M&ms) BLUEBERRY ALMOND DARK CHOCOLATE\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"3.55\",\"line_total\":\"340.80\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Hershey Giant Milk Chocolate (hershey's)\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"5.12\",\"line_total\":\"30.72\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Brownie par 8\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"24.71\",\"line_total\":\"148.26\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"5.04\",\"line_total\":\"241.92\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 816,
+  "completion_tokens": 209
+ }
+}

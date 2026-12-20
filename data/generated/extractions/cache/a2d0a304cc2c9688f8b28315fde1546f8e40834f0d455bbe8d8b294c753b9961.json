@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0133\n Date : 2026-09-21\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\nRéf.\n00299589\nDésignation\nKellogg's Frosted Mini Wheats\nOriginal Cereal (Kellogg's)\nPois d’angole - Jaja\nDark chocolate Jaffa cakes - Marks\n& Spencers\nPure Butter Shortbread Sheep -\nWalkers\nQté\n 12\n12\n12\n48\nUnité\nboite\ncolis\ncolis\nsachet\nPU HT\n18.92\n17.95\n13.79\n6.50\nMontant HT\n 227.04\n215.40\n165.48\n312.00\nTotal HT (EUR)\n919.92\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0133\",\"date\":\"2026-09-21\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"00299589\",\"designation\":\"Kellogg's Frosted Mini Wheats Original Cereal (Kellogg's)\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"18.92\",\"line_total\":\"227.04\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Pois d’angole - Jaja\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"17.95\",\"line_total\":\"215.40\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Dark chocolate Jaffa cakes - Marks & Spencers\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"13.79\",\"line_total\":\"165.48\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Pure Butter Shortbread Sheep - Walkers\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"6.50\",\"line_total\":\"312.00\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 817,
+  "completion_tokens": 213
+ }
+}

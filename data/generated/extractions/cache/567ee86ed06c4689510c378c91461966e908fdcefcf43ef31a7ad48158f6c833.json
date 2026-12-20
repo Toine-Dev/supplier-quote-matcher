@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0134\n                                                                                                       Date : 2026-11-11\n\nComptoir Ferrand                                                       Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                 Qté       Unité        PU HT       Montant HT\n   1                              Beef Lasagne                                  24      colis        24.16            579.84\n   2                              Lychee Drink                                  48      sachet        1.48             71.04\n   3                              Crème de Marrons de l'Ardèche                 96      unite         8.28            794.88\n\n                                                                                           Total HT (EUR)            1445.76",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0134\",\"date\":\"2026-11-11\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Beef Lasagne\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"24.16\",\"line_total\":\"579.84\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Lychee Drink\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"1.48\",\"line_total\":\"71.04\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Crème de Marrons de l'Ardèche\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"8.28\",\"line_total\":\"794.88\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 787,
+  "completion_tokens": 149
+ }
+}

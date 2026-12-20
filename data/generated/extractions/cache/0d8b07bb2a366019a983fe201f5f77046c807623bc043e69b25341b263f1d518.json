@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0115\n Date : 2026-09-14\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nReese's Spreads Peanut Butter\nChocolate\n24\nboite\n11.72\n281.28\n2\n0029000016132\nPlanters Deluxe Whole Cashews\n(Planters)\n6\nboite\n3.96\n23.76\n3\nPistachios\n36\nunite\n17.83\n641.88\n4\n0028400002561\nCheetos Cheese Flavored Snacks\nPuffs - Cheetos\n36\ncarton\n16.41\n590.76\n5\nWEIGHT WATCHERS COOKIES À LA\nFRAMBOISE ET AU CHOCOLAT\nBLANC - Weight Watchers\n6\nsachet\n7.43\n44.58\n6\nM&M'S ALMOND - M&Ms\n48\nunite\n19.70\n945.60\nTotal HT (EUR)\n2527.86\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0115\",\"date\":\"2026-09-14\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Reese's Spreads Peanut Butter Chocolate\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"11.72\",\"line_total\":\"281.28\"},{\"line_no\":\"2\",\"ref\":\"0029000016132\",\"designation\":\"Planters Deluxe Whole Cashews (Planters)\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"3.96\",\"line_total\":\"23.76\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Pistachios\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"17.83\",\"line_total\":\"641.88\"},{\"line_no\":\"4\",\"ref\":\"0028400002561\",\"designation\":\"Cheetos Cheese Flavored Snacks Puffs - Cheetos\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"16.41\",\"line_total\":\"590.76\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"WEIGHT WATCHERS COOKIES À LA FRAMBOISE ET AU CHOCOLAT BLANC - Weight Watchers\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"7.43\",\"line_total\":\"44.58\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"M&M'S ALMOND - M&Ms\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"19.70\",\"line_total\":\"945.60\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 885,
+  "completion_tokens": 314
+ }
+}

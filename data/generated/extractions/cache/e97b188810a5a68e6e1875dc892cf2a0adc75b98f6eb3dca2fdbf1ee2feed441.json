@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0022\n                                                                                                        Date : 2026-11-06\n\nOrchard & Vine Imports                                                 Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté      Unité        PU HT       Montant HT\n    1                             Porridge oats                                 36      colis          4.48           161.28\n    2                             Marks & Spencer Cracked Black                 48      unite        23.46           1126.08\n                                  Pepper & Salt\n    3                             White chocolate                               36      sachet       10.06            362.16\n    4                             Nestle Toll House Nestle Toll House           12      sachet       23.32            279.84\n                                  Dark Chocolate Morsels 53% Cacao\n    5                             NATURE VALLEY ROASTED NUT                     48      boite        21.96           1054.08\n                                  CRUNCH BATS ALMOND CRUNCH -\n                                  6 CT (General Mills)\n\n                                                                                           Total HT (EUR)            2983.44",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0022\",\"date\":\"2026-11-06\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Porridge oats\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"4.48\",\"line_total\":\"161.28\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Marks & Spencer Cracked Black Pepper & Salt\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"23.46\",\"line_total\":\"1126.08\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"White chocolate\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"10.06\",\"line_total\":\"362.16\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Nestle Toll House Nestle Toll House Dark Chocolate Morsels 53% Cacao\",\"quantity\":\"12\",\"unit\":\"sachet\",\"unit_price\":\"23.32\",\"line_total\":\"279.84\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"NATURE VALLEY ROASTED NUT CRUNCH BATS ALMOND CRUNCH - 6 CT (General Mills)\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"21.96\",\"line_total\":\"1054.08\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 880,
+  "completion_tokens": 260
+ }
+}

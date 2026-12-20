@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0066\n Date : 2026-09-12\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nHershey's Cookies 'N' Creme XL\nBar (Hershey's)\n24\ncolis\n5.98\n143.52\n2\nPASKESZ SOUR BELTS 4X4 4 OZ -\nPaskesz\n6\nsachet\n25.53\n153.18\n3\nPop tarts\n36\nunite\n14.84\n534.24\n4\nSpectrum Organic Ground Chia\nSeed\n36\nsachet\n15.93\n573.48\nTotal HT (EUR)\n1404.42\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0066\",\"date\":\"2026-09-12\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Hershey's Cookies 'N' Creme XL Bar (Hershey's)\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"5.98\",\"line_total\":\"143.52\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"PASKESZ SOUR BELTS 4X4 4 OZ - Paskesz\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"25.53\",\"line_total\":\"153.18\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Pop tarts\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"14.84\",\"line_total\":\"534.24\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Spectrum Organic Ground Chia Seed\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"15.93\",\"line_total\":\"573.48\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 811,
+  "completion_tokens": 209
+ }
+}

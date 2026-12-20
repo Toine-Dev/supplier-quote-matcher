@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0073\n Date : 2026-11-11\nOrchard & Vine Imports\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nFlorida pink grapefruit (Marks And\nSpencer)\n96\nboite\n3.15\n302.40\n2\nFufu flour\n36\ncarton\n8.30\n298.80\n3\ncreamy peanut butter\n6\ncolis\n18.63\n111.78\n4\nCraisins Original\n96\ncolis\n14.19\n1362.24\n5\nChicken jalfrezi & pilau Rice (M&S)\n36\nboite\n2.27\n81.72\nTotal HT (EUR)\n2156.94\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0073\",\"date\":\"2026-11-11\",\"supplier\":\"Orchard & Vine Imports\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Florida pink grapefruit (Marks And Spencer)\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"3.15\",\"line_total\":\"302.40\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Fufu flour\",\"quantity\":\"36\",\"unit\":\"carton\",\"unit_price\":\"8.30\",\"line_total\":\"298.80\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"creamy peanut butter\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"18.63\",\"line_total\":\"111.78\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Craisins Original\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"14.19\",\"line_total\":\"1362.24\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Chicken jalfrezi & pilau Rice (M&S)\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"2.27\",\"line_total\":\"81.72\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 816,
+  "completion_tokens": 232
+ }
+}

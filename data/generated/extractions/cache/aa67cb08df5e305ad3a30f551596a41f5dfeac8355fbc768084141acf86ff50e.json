@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0036\n Date : 2026-10-12\nÉtablissements Vaquier\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\n6\nRéf.\n0022000015969\nDésignation\nSkittles Wild Berry (Skittles)\nRhubarb & vanilla cheesecake\n(Marks & Spencer)\nORGANIC COCONUT WATER\nSRIRACHA CHILLI SAUCE - FOCO\nMais Sucre Pour Micro-ondes - Jolly\nTime\nORIGINAL SHELL PASTA & CHEESE\nSAUCE - Velveeta\nQté\n 48\n36\n36\n96\n24\n96\nUnité\nunite\nboite\nunite\ncolis\ncolis\nboite\nPU HT\n 1.19\n9.24\n21.98\n 6.75\n15.78\n3.85\nMontant HT\n 57.12\n332.64\n791.28\n648.00\n378.72\n369.60\nTotal HT (EUR)\n2577.36\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0036\",\"date\":\"2026-10-12\",\"supplier\":\"Établissements Vaquier\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0022000015969\",\"designation\":\"Skittles Wild Berry (Skittles)\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"1.19\",\"line_total\":\"57.12\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Rhubarb & vanilla cheesecake (Marks & Spencer)\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"9.24\",\"line_total\":\"332.64\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"ORGANIC COCONUT WATER\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"21.98\",\"line_total\":\"791.28\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"SRIRACHA CHILLI SAUCE - FOCO\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"6.75\",\"line_total\":\"648.00\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Mais Sucre Pour Micro-ondes - Jolly Time\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"15.78\",\"line_total\":\"378.72\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"ORIGINAL SHELL PASTA & CHEESE SAUCE - Velveeta\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"3.85\",\"line_total\":\"369.60\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 878,
+  "completion_tokens": 305
+ }
+}

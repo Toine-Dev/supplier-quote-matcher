@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0035\n                                                                                                        Date : 2026-10-14\n\nSélection Gourmande SAS                                                Client :\n1 rue de l'Exemple, 00000 Villefictive                                 Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                  Qté       Unité        PU HT       Montant HT\n    1                             Trident Sugar Free Gum -                      12       colis          7.88             94.56\n                                  Passionberry Twist - Trident\n    2                             Crispy chickpea crackers                      96       unite        24.45           2347.20\n    3                             Gold Ananas Juice                             96       sachet       15.42           1480.32\n\n                                                                                            Total HT (EUR)            3922.08",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0035\",\"date\":\"2026-10-14\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Trident Sugar Free Gum - Passionberry Twist - Trident\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"7.88\",\"line_total\":\"94.56\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Crispy chickpea crackers\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"24.45\",\"line_total\":\"2347.20\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Gold Ananas Juice\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"15.42\",\"line_total\":\"1480.32\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 796,
+  "completion_tokens": 156
+ }
+}

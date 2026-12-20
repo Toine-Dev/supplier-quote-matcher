@@ -1,0 +1,568 @@
+{
+ "extraction_cost": {
+  "archived": {
+   "n": 170,
+   "recall@1": 0.8733893557422969
+  },
+  "extracted": {
+   "n": 170,
+   "recall@1": 0.8733893557422969
+  }
+ },
+ "guard_test": {
+  "test": {
+   "barcode_lines": 70,
+   "correct_wrongly_blocked": 0,
+   "correct_wrongly_blocked_ci": [
+    0.0,
+    0.05202487486728348
+   ],
+   "lines_all_swaps_caught": 61,
+   "lines_all_swaps_caught_ci": [
+    0.7733503128681549,
+    0.9308597800875773
+   ],
+   "swaps": 6930,
+   "swaps_caught": 6921
+  },
+  "tuning": {
+   "barcode_lines": 30,
+   "correct_wrongly_blocked": 0,
+   "correct_wrongly_blocked_ci": [
+    0.0,
+    0.113517091390478
+   ],
+   "lines_all_swaps_caught": 25,
+   "lines_all_swaps_caught_ci": [
+    0.6643529481431982,
+    0.9266356575964831
+   ],
+   "swaps": 2970,
+   "swaps_caught": 2965
+  }
+ },
+ "model": "text-embedding-3-small",
+ "operating_point": {
+  "chosen_on": "tuning lines, vector path only (eval/split.json)",
+  "embedding_model": "text-embedding-3-small",
+  "guard_k": 5,
+  "signal": "top1 - top2 cosine similarity (decision 011)",
+  "target_precision": 0.99,
+  "threshold": 0.2826180170550594,
+  "tuning": {
+   "coverage": 0.289474,
+   "precision": 1.0,
+   "vector_coverage": 0.15625,
+   "vector_precision": 1.0
+  },
+  "variant": "B"
+ },
+ "split": {
+  "test": 510,
+  "tuning": 190
+ },
+ "test_at_operating_point": {
+  "by_mode": {
+   "absent": {
+    "auto": 1,
+    "correct": 0,
+    "errors": 1,
+    "human": 79,
+    "lines": 80
+   },
+   "ambiguous_targeted": {
+    "auto": 0,
+    "correct": 0,
+    "errors": 0,
+    "human": 80,
+    "lines": 80
+   },
+   "baseline_name": {
+    "auto": 19,
+    "correct": 19,
+    "errors": 0,
+    "human": 51,
+    "lines": 70
+   },
+   "baseline_ref": {
+    "auto": 70,
+    "correct": 70,
+    "errors": 0,
+    "human": 0,
+    "lines": 70
+   },
+   "brand_omitted": {
+    "auto": 10,
+    "correct": 10,
+    "errors": 0,
+    "human": 60,
+    "lines": 70
+   },
+   "name_case": {
+    "auto": 10,
+    "correct": 10,
+    "errors": 0,
+    "human": 60,
+    "lines": 70
+   },
+   "name_deaccent": {
+    "auto": 13,
+    "correct": 13,
+    "errors": 0,
+    "human": 57,
+    "lines": 70
+   }
+  },
+  "gtin14_lookups": 0,
+  "lines": 510,
+  "not_auto_approved": {
+   "absent": {
+    "lines": 80,
+    "not_auto_approved": 79
+   },
+   "ambiguous": {
+    "lines": 100,
+    "not_auto_approved": 100
+   }
+  },
+  "per_reason": {
+   "barcode disagrees with description": 0,
+   "barcode found, no description": 0,
+   "barcode not in catalogue": 0,
+   "low margin": 387
+  },
+  "stats": {
+   "all": {
+    "auto": 123,
+    "correct": 122,
+    "coverage": 0.2411764705882353,
+    "errors": 1,
+    "lines": 510,
+    "precision": 0.991869918699187,
+    "precision_ci": [
+     0.9553822752365938,
+     0.99856343342681
+    ]
+   },
+   "barcode": {
+    "auto": 70,
+    "correct": 70,
+    "coverage": 1.0,
+    "errors": 0,
+    "lines": 70,
+    "precision": 1.0,
+    "precision_ci": [
+     0.9479751251327163,
+     0.9999999999999999
+    ]
+   },
+   "vector": {
+    "auto": 53,
+    "correct": 52,
+    "coverage": 0.12045454545454545,
+    "errors": 1,
+    "lines": 440,
+    "precision": 0.9811320754716981,
+    "precision_ci": [
+     0.9005685649885059,
+     0.9966616326132506
+    ]
+   }
+  }
+ },
+ "tradeoff": [
+  {
+   "target": 0.95,
+   "test": {
+    "all": {
+     "auto": 281,
+     "correct": 263,
+     "coverage": 0.5509803921568628,
+     "errors": 18,
+     "lines": 510,
+     "precision": 0.9359430604982206,
+     "precision_ci": [
+      0.9010265284843898,
+      0.9591006439510971
+     ]
+    },
+    "barcode": {
+     "auto": 70,
+     "correct": 70,
+     "coverage": 1.0,
+     "errors": 0,
+     "lines": 70,
+     "precision": 1.0,
+     "precision_ci": [
+      0.9479751251327163,
+      0.9999999999999999
+     ]
+    },
+    "vector": {
+     "auto": 211,
+     "correct": 193,
+     "coverage": 0.47954545454545455,
+     "errors": 18,
+     "lines": 440,
+     "precision": 0.9146919431279621,
+     "precision_ci": [
+      0.8691945810907971,
+      0.9453590249147437
+     ]
+    }
+   },
+   "test_by_mode": {
+    "absent": {
+     "auto": 13,
+     "correct": 0,
+     "errors": 13,
+     "human": 67,
+     "lines": 80
+    },
+    "ambiguous_targeted": {
+     "auto": 4,
+     "correct": 0,
+     "errors": 4,
+     "human": 76,
+     "lines": 80
+    },
+    "baseline_name": {
+     "auto": 51,
+     "correct": 51,
+     "errors": 0,
+     "human": 19,
+     "lines": 70
+    },
+    "baseline_ref": {
+     "auto": 70,
+     "correct": 70,
+     "errors": 0,
+     "human": 0,
+     "lines": 70
+    },
+    "brand_omitted": {
+     "auto": 46,
+     "correct": 46,
+     "errors": 0,
+     "human": 24,
+     "lines": 70
+    },
+    "name_case": {
+     "auto": 46,
+     "correct": 45,
+     "errors": 1,
+     "human": 24,
+     "lines": 70
+    },
+    "name_deaccent": {
+     "auto": 51,
+     "correct": 51,
+     "errors": 0,
+     "human": 19,
+     "lines": 70
+    }
+   },
+   "threshold": 0.10996453044333898,
+   "tuning": {
+    "all": {
+     "auto": 119,
+     "correct": 115,
+     "coverage": 0.6263157894736842,
+     "errors": 4,
+     "lines": 190,
+     "precision": 0.9663865546218487,
+     "precision_ci": [
+      0.9167502285215104,
+      0.9868524598185958
+     ]
+    },
+    "barcode": {
+     "auto": 30,
+     "correct": 30,
+     "coverage": 1.0,
+     "errors": 0,
+     "lines": 30,
+     "precision": 1.0,
+     "precision_ci": [
+      0.8864829086095221,
+      1.0
+     ]
+    },
+    "vector": {
+     "auto": 89,
+     "correct": 85,
+     "coverage": 0.55625,
+     "errors": 4,
+     "lines": 160,
+     "precision": 0.9550561797752809,
+     "precision_ci": [
+      0.8900679286731532,
+      0.9823857989661808
+     ]
+    }
+   }
+  },
+  {
+   "target": 0.98,
+   "test": {
+    "all": {
+     "auto": 123,
+     "correct": 122,
+     "coverage": 0.2411764705882353,
+     "errors": 1,
+     "lines": 510,
+     "precision": 0.991869918699187,
+     "precision_ci": [
+      0.9553822752365938,
+      0.99856343342681
+     ]
+    },
+    "barcode": {
+     "auto": 70,
+     "correct": 70,
+     "coverage": 1.0,
+     "errors": 0,
+     "lines": 70,
+     "precision": 1.0,
+     "precision_ci": [
+      0.9479751251327163,
+      0.9999999999999999
+     ]
+    },
+    "vector": {
+     "auto": 53,
+     "correct": 52,
+     "coverage": 0.12045454545454545,
+     "errors": 1,
+     "lines": 440,
+     "precision": 0.9811320754716981,
+     "precision_ci": [
+      0.9005685649885059,
+      0.9966616326132506
+     ]
+    }
+   },
+   "test_by_mode": {
+    "absent": {
+     "auto": 1,
+     "correct": 0,
+     "errors": 1,
+     "human": 79,
+     "lines": 80
+    },
+    "ambiguous_targeted": {
+     "auto": 0,
+     "correct": 0,
+     "errors": 0,
+     "human": 80,
+     "lines": 80
+    },
+    "baseline_name": {
+     "auto": 19,
+     "correct": 19,
+     "errors": 0,
+     "human": 51,
+     "lines": 70
+    },
+    "baseline_ref": {
+     "auto": 70,
+     "correct": 70,
+     "errors": 0,
+     "human": 0,
+     "lines": 70
+    },
+    "brand_omitted": {
+     "auto": 10,
+     "correct": 10,
+     "errors": 0,
+     "human": 60,
+     "lines": 70
+    },
+    "name_case": {
+     "auto": 10,
+     "correct": 10,
+     "errors": 0,
+     "human": 60,
+     "lines": 70
+    },
+    "name_deaccent": {
+     "auto": 13,
+     "correct": 13,
+     "errors": 0,
+     "human": 57,
+     "lines": 70
+    }
+   },
+   "threshold": 0.2826180170550594,
+   "tuning": {
+    "all": {
+     "auto": 55,
+     "correct": 55,
+     "coverage": 0.2894736842105263,
+     "errors": 0,
+     "lines": 190,
+     "precision": 1.0,
+     "precision_ci": [
+      0.9347128562105721,
+      0.9999999999999999
+     ]
+    },
+    "barcode": {
+     "auto": 30,
+     "correct": 30,
+     "coverage": 1.0,
+     "errors": 0,
+     "lines": 30,
+     "precision": 1.0,
+     "precision_ci": [
+      0.8864829086095221,
+      1.0
+     ]
+    },
+    "vector": {
+     "auto": 25,
+     "correct": 25,
+     "coverage": 0.15625,
+     "errors": 0,
+     "lines": 160,
+     "precision": 1.0,
+     "precision_ci": [
+      0.8668035060468213,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "target": 0.99,
+   "test": {
+    "all": {
+     "auto": 123,
+     "correct": 122,
+     "coverage": 0.2411764705882353,
+     "errors": 1,
+     "lines": 510,
+     "precision": 0.991869918699187,
+     "precision_ci": [
+      0.9553822752365938,
+      0.99856343342681
+     ]
+    },
+    "barcode": {
+     "auto": 70,
+     "correct": 70,
+     "coverage": 1.0,
+     "errors": 0,
+     "lines": 70,
+     "precision": 1.0,
+     "precision_ci": [
+      0.9479751251327163,
+      0.9999999999999999
+     ]
+    },
+    "vector": {
+     "auto": 53,
+     "correct": 52,
+     "coverage": 0.12045454545454545,
+     "errors": 1,
+     "lines": 440,
+     "precision": 0.9811320754716981,
+     "precision_ci": [
+      0.9005685649885059,
+      0.9966616326132506
+     ]
+    }
+   },
+   "test_by_mode": {
+    "absent": {
+     "auto": 1,
+     "correct": 0,
+     "errors": 1,
+     "human": 79,
+     "lines": 80
+    },
+    "ambiguous_targeted": {
+     "auto": 0,
+     "correct": 0,
+     "errors": 0,
+     "human": 80,
+     "lines": 80
+    },
+    "baseline_name": {
+     "auto": 19,
+     "correct": 19,
+     "errors": 0,
+     "human": 51,
+     "lines": 70
+    },
+    "baseline_ref": {
+     "auto": 70,
+     "correct": 70,
+     "errors": 0,
+     "human": 0,
+     "lines": 70
+    },
+    "brand_omitted": {
+     "auto": 10,
+     "correct": 10,
+     "errors": 0,
+     "human": 60,
+     "lines": 70
+    },
+    "name_case": {
+     "auto": 10,
+     "correct": 10,
+     "errors": 0,
+     "human": 60,
+     "lines": 70
+    },
+    "name_deaccent": {
+     "auto": 13,
+     "correct": 13,
+     "errors": 0,
+     "human": 57,
+     "lines": 70
+    }
+   },
+   "threshold": 0.2826180170550594,
+   "tuning": {
+    "all": {
+     "auto": 55,
+     "correct": 55,
+     "coverage": 0.2894736842105263,
+     "errors": 0,
+     "lines": 190,
+     "precision": 1.0,
+     "precision_ci": [
+      0.9347128562105721,
+      0.9999999999999999
+     ]
+    },
+    "barcode": {
+     "auto": 30,
+     "correct": 30,
+     "coverage": 1.0,
+     "errors": 0,
+     "lines": 30,
+     "precision": 1.0,
+     "precision_ci": [
+      0.8864829086095221,
+      1.0
+     ]
+    },
+    "vector": {
+     "auto": 25,
+     "correct": 25,
+     "coverage": 0.15625,
+     "errors": 0,
+     "lines": 160,
+     "precision": 1.0,
+     "precision_ci": [
+      0.8668035060468213,
+      1.0
+     ]
+    }
+   }
+  }
+ ]
+}

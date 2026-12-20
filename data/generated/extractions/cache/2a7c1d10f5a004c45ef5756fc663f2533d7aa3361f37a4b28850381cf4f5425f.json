@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0012\n Date : 2026-11-29\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\n0014054093055\nDésignation\nBlueberry Monster\nPretzel Milk Candies - Sharing Size\n(M&M's)\nPringles LOUD MIGHTY\nMARGHERITA PIZZA GRAIN\n&VEGETABLE CRISP\nQté\n 12\n24\n48\nUnité\nboite\ncarton\nboite\nPU HT\n 8.08\n17.41\n19.31\nMontant HT\n 96.96\n417.84\n926.88\nTotal HT (EUR)\n1441.68\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0012\",\"date\":\"2026-11-29\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0014054093055\",\"designation\":\"Blueberry Monster Pretzel Milk Candies - Sharing Size (M&M's)\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"8.08\",\"line_total\":\"96.96\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Pringles LOUD MIGHTY MARGHERITA PIZZA GRAIN &VEGETABLE CRISP\",\"quantity\":\"24\",\"unit\":\"carton\",\"unit_price\":\"17.41\",\"line_total\":\"417.84\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"19.31\",\"line_total\":\"926.88\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 799,
+  "completion_tokens": 175
+ }
+}

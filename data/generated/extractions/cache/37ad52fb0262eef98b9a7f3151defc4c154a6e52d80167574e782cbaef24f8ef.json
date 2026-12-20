@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0039\n Date : 2026-10-06\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nCrème de Marrons de l'Ardèche\n48\ncarton\n21.58\n1035.84\n2\nJUS COCKTAIL CANNEBERGES\n(Ocean Spray)\n12\ncarton\n6.11\n73.32\n3\nGuimauve saveur fraise recouverte\nde chocolat au lait\n12\nboite\n15.75\n189.00\n4\nMarrons Glacés Gros Cassés\n96\nsachet\n12.86\n1234.56\n5\ngrilled Cajun chicken breast, spicy\nwedges & sour cream (Count on\nUS, M&S, Marks & Spencer)\n24\nboite\n17.61\n422.64\n6\nMarks & Spencer Freshly Squeezed\nStill Lemonade\n6\nsachet\n7.91\n47.46\nTotal HT (EUR)\n3002.82\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0039\",\"date\":\"2026-10-06\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Crème de Marrons de l'Ardèche\",\"quantity\":\"48\",\"unit\":\"carton\",\"unit_price\":\"21.58\",\"line_total\":\"1035.84\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"JUS COCKTAIL CANNEBERGES (Ocean Spray)\",\"quantity\":\"12\",\"unit\":\"carton\",\"unit_price\":\"6.11\",\"line_total\":\"73.32\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Guimauve saveur fraise recouverte de chocolat au lait\",\"quantity\":\"12\",\"unit\":\"boite\",\"unit_price\":\"15.75\",\"line_total\":\"189.00\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Marrons Glacés Gros Cassés\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"12.86\",\"line_total\":\"1234.56\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"grilled Cajun chicken breast, spicy wedges & sour cream (Count on US, M&S, Marks & Spencer)\",\"quantity\":\"24\",\"unit\":\"boite\",\"unit_price\":\"17.61\",\"line_total\":\"422.64\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Marks & Spencer Freshly Squeezed Still Lemonade\",\"quantity\":\"6\",\"unit\":\"sachet\",\"unit_price\":\"7.91\",\"line_total\":\"47.46\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 886,
+  "completion_tokens": 315
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0056\n Date : 2026-11-07\nComptoir Ferrand\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\nDésignation\nM&m's almond\nCrackers Spelt\nTabasco Mcilhenny Co. Tabasco\nBelgian White Chocolate Chunk\nCookies (Reduced Fat) (Marks &\nSpencer)\nOats 'n Honey Crunchy Granola\nBars (Nature Valley)\nQté\n 36\n96\n96\n36\n36\nUnité\nboite\nboite\nunite\nsachet\ncolis\nPU HT\n24.73\n 8.99\n8.96\n21.22\n0.54\nMontant HT\n 890.28\n863.04\n860.16\n763.92\n19.44\nTotal HT (EUR)\n3396.84\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0056\",\"date\":\"2026-11-07\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"M&m's almond\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"24.73\",\"line_total\":\"890.28\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Crackers Spelt\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"8.99\",\"line_total\":\"863.04\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Tabasco Mcilhenny Co. Tabasco\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"8.96\",\"line_total\":\"860.16\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Belgian White Chocolate Chunk Cookies (Reduced Fat) (Marks & Spencer)\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"21.22\",\"line_total\":\"763.92\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Oats 'n Honey Crunchy Granola Bars (Nature Valley)\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"0.54\",\"line_total\":\"19.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 833,
+  "completion_tokens": 244
+ }
+}

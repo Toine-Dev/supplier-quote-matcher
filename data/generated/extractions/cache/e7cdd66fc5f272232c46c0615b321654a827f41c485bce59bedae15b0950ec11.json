@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                        N° de devis : Q-2026-0014\n                                                                                                       Date : 2026-09-27\n\nSélection Gourmande SAS                                               Client :\n1 rue de l'Exemple, 00000 Villefictive                                Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                 Qté      Unité        PU HT       Montant HT\n   1                              Nut Bar                                       6      carton         0.68              4.08\n   2                              Wholesome Wholesome! Organic                 48      sachet       19.46            934.08\n                                  Coconut Palm Syrup\n   3                              Del Monte FRUIT GUMMIES                       6      unite        19.07            114.42\n   4                              Biscuites danois (Kelsen Group)              96      unite          8.62           827.52\n   5                              Lemon Meringue Pie (Marks &                  96      carton       13.69           1314.24\n                                  Spencer)\n\n                                                                                           Total HT (EUR)           3194.34",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0014\",\"date\":\"2026-09-27\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Nut Bar\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"0.68\",\"line_total\":\"4.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Wholesome Wholesome! Organic Coconut Palm Syrup\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"19.46\",\"line_total\":\"934.08\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Del Monte FRUIT GUMMIES\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"19.07\",\"line_total\":\"114.42\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Biscuites danois (Kelsen Group)\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"8.62\",\"line_total\":\"827.52\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Lemon Meringue Pie (Marks & Spencer)\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"13.69\",\"line_total\":\"1314.24\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 856,
+  "completion_tokens": 242
+ }
+}

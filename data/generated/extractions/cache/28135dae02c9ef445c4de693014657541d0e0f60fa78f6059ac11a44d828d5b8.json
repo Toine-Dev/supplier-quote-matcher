@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                          N° de devis : Q-2026-0142\n                                                                                                          Date : 2026-09-23\n\nComptoir Ferrand                                                        Client :\n1 rue de l'Exemple, 00000 Villefictive                                  Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                     Désignation                                  Qté       Unité        PU HT       Montant HT\n    1                              Smoothie super Berry                          48       sachet       19.64             942.72\n    2                              Pistachios - Wonderful                        24       sachet       15.77             378.48\n    3                              100% PURE SPIRULINE EN                        12       colis        14.67             176.04\n                                   PAILLETTES (Spirulinea)\n    4                              Clement Faugier Pate de marrons               48       boite        17.43             836.64\n                                   confits extra\n    5                              Doritos Doritos Tortilla Chips                96       colis          7.38            708.48\n                                   Flavored, Nacho Cheese\n\n                                                                                             Total HT (EUR)            3042.36",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0142\",\"date\":\"2026-09-23\",\"supplier\":\"Comptoir Ferrand\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Smoothie super Berry\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"19.64\",\"line_total\":\"942.72\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Pistachios - Wonderful\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"15.77\",\"line_total\":\"378.48\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"100% PURE SPIRULINE EN PAILLETTES (Spirulinea)\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"14.67\",\"line_total\":\"176.04\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Clement Faugier Pate de marrons confits extra\",\"quantity\":\"48\",\"unit\":\"boite\",\"unit_price\":\"17.43\",\"line_total\":\"836.64\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Doritos Doritos Tortilla Chips Flavored, Nacho Cheese\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"7.38\",\"line_total\":\"708.48\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 872,
+  "completion_tokens": 253
+ }
+}

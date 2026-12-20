@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0086\n Date : 2026-09-16\nNorthgate Provisions Ltd\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\nRéf.\nDésignation\nLucky Charms\nBeef Lasagne\nItalian prosciutto arrosto - Marks\nAnd Spencer\nQté\n 12\n96\n36\nUnité\ncolis\ncolis\nunite\nPU HT\n19.09\n18.51\n11.09\nMontant HT\n 229.08\n1776.96\n 399.24\nTotal HT (EUR)\n2405.28\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0086\",\"date\":\"2026-09-16\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Lucky Charms\",\"quantity\":\"12\",\"unit\":\"colis\",\"unit_price\":\"19.09\",\"line_total\":\"229.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Beef Lasagne\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"18.51\",\"line_total\":\"1776.96\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Italian prosciutto arrosto - Marks And Spencer\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"11.09\",\"line_total\":\"399.24\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 773,
+  "completion_tokens": 150
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0060\n Date : 2026-10-15\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n0037600106436\n0016000431027\nDésignation\nExtra Smooth (Skippy)\nPreparation bio de miel & gelee\nroyale 8% (Miels Villeneuve)\nFlorida's Natural Orange Juice Most\nPulp - Florida's Natural\nLE CHEF PATISSIER, CHOCOLATE\nCHIPS BRIOCHE - Entertainment\nProduction House Inc.\nSweet & salty nut granola bars\nvariety of peanut and almond\n(Nature Valley)\nQté\n 96\n36\n6\n6\n96\nUnité\ncolis\nboite\ncolis\ncarton\nsachet\nPU HT\n25.04\n24.68\n22.83\n25.17\n12.65\nMontant HT\n 2403.84\n 888.48\n136.98\n151.02\n1214.40\nTotal HT (EUR)\n4794.72\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0060\",\"date\":\"2026-10-15\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0037600106436\",\"designation\":\"Extra Smooth (Skippy)\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"25.04\",\"line_total\":\"2403.84\"},{\"line_no\":\"2\",\"ref\":\"0016000431027\",\"designation\":\"Preparation bio de miel & gelee royale 8% (Miels Villeneuve)\",\"quantity\":\"36\",\"unit\":\"boite\",\"unit_price\":\"24.68\",\"line_total\":\"888.48\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Florida's Natural Orange Juice Most Pulp - Florida's Natural\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"22.83\",\"line_total\":\"136.98\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"LE CHEF PATISSIER, CHOCOLATE CHIPS BRIOCHE - Entertainment Production House Inc.\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"25.17\",\"line_total\":\"151.02\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Sweet & salty nut granola bars variety of peanut and almond (Nature Valley)\",\"quantity\":\"96\",\"unit\":\"sachet\",\"unit_price\":\"12.65\",\"line_total\":\"1214.40\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 877,
+  "completion_tokens": 284
+ }
+}

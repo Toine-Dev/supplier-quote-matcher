@@ -103,6 +103,8 @@ decision is marked *Superseded* and a new entry explains the change.
 
 **Date:** 2026-12-03
 
+→ *Superseded in part* 2026-12-20 by decision 022: the catalogue is now committed.
+
 **Context.** The project needs a product master to match supplier quote lines
 against. A 3,000-row slice exists from `invoices-v1`. The repo becomes public
 at milestone 7.
@@ -1078,3 +1080,36 @@ Limitations, accepted:
   2026-12-18: an email to the plain address with the +triage address in Cc got
   the `triage` label, and Quote intake did not process it. Such a quote is not
   lost: it goes to the triage workflow instead of Quote intake.
+
+## 022 — Publish the catalogue, the extraction cache and the gate outputs
+**Date:** 2026-12-20 · **Status:** Accepted · Partly supersedes 007 ("not committed")
+
+An audit on 2026-12-20 cloned the repo fresh. 124 of 130 tests passed; 6 tests did
+not pass (1 failure, 5 errors), all because of the missing
+`data/raw/catalogue.parquet`. Given the catalogue, the generated data (manifest,
+quotes, PDFs) rebuilt byte-identical at $0, and so did the extractions, but only
+because the extraction cache was present: without it, extraction needs a paid run
+($0.33–0.53) whose results are not identical. That is the reason for committing the
+cache. The embeddings live in the database: a new paid embedding run would not be
+bit-identical, so the exact operating-point check in `match` would stop it.
+
+- **Commit the catalogue, the extraction cache and the gate outputs; do not publish
+  the database.** Exactly `data/raw/catalogue.parquet`, `data/generated/extractions/cache/`
+  and `data/generated/gate/`, with a README in each data folder; nothing else under
+  `data/`. The README will say the gate figures come from the author's run and point to
+  the committed outputs. Reason: the catalogue cannot be re-selected identically from
+  today's source (`LIMIT 3000` without `ORDER BY` on a dataset that changes daily); the
+  cache makes the extraction figures reproducible at $0; committed gate outputs let
+  every figure point to a file.
+- Alternative: a download step from a release asset. Reason: it needs the network and
+  adds moving parts.
+- Alternative: a rebuild script. Reason: it would select different rows, and every
+  figure would change.
+- Alternative: skip the 6 tests on a fresh clone. Reason: the suite would be green, but
+  nothing would run.
+- Alternative: publish a vector export. Reason: about 50 MB plus new code, during the
+  scope freeze (parking lot).
+
+Limitations, accepted:
+- **The gate figures cannot be reproduced from a fresh clone** without the author's
+  database. They can be checked against the committed `data/generated/gate/` files.

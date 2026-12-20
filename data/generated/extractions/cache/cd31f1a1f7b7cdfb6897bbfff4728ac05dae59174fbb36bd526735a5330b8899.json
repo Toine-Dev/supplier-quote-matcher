@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0014\n Date : 2026-09-27\nSélection Gourmande SAS\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\nDésignation\nNut Bar\nWholesome Wholesome! Organic\nCoconut Palm Syrup\nDel Monte FRUIT GUMMIES\nBiscuites danois (Kelsen Group)\nLemon Meringue Pie (Marks &\nSpencer)\nQté\n 6\n48\n6\n96\n96\nUnité\ncarton\nsachet\nunite\nunite\ncarton\nPU HT\n 0.68\n19.46\n19.07\n 8.62\n13.69\nMontant HT\n 4.08\n934.08\n114.42\n827.52\n1314.24\nTotal HT (EUR)\n3194.34\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0014\",\"date\":\"2026-09-27\",\"supplier\":\"Sélection Gourmande SAS\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Nut Bar Wholesome Wholesome! Organic\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"0.68\",\"line_total\":\"4.08\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Coconut Palm Syrup\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"19.46\",\"line_total\":\"934.08\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Del Monte FRUIT GUMMIES\",\"quantity\":\"6\",\"unit\":\"unite\",\"unit_price\":\"19.07\",\"line_total\":\"114.42\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Biscuites danois (Kelsen Group)\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"8.62\",\"line_total\":\"827.52\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Lemon Meringue Pie (Marks & Spencer)\",\"quantity\":\"96\",\"unit\":\"carton\",\"unit_price\":\"13.69\",\"line_total\":\"1314.24\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 832,
+  "completion_tokens": 243
+ }
+}

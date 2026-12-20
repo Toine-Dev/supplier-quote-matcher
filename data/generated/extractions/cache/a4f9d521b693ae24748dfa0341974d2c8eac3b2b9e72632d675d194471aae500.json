@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0140\n Date : 2026-10-02\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\n 1\n2\n3\n4\n5\nRéf.\n0028400642033\nDésignation\nMarks & Spencer Vintage cheddar\nNacho Cheese Flavored Tortilla\nChips - Doritos\nLucky Charms - Lucky Charms\nNoxidrim 5-HTP - 30 Gélules\nVégétales - Solgar\n100% pure juice\nQté\n 6\n6\n96\n48\n48\nUnité\ncarton\nboite\nunite\nunite\nsachet\nPU HT\n 3.88\n22.36\n2.91\n25.95\n15.53\nMontant HT\n 23.28\n134.16\n279.36\n1245.60\n745.44\nTotal HT (EUR)\n2427.84\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0140\",\"date\":\"2026-10-02\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"0028400642033\",\"designation\":\"Marks & Spencer Vintage cheddar Nacho Cheese Flavored Tortilla Chips - Doritos\",\"quantity\":\"6\",\"unit\":\"carton\",\"unit_price\":\"3.88\",\"line_total\":\"23.28\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Lucky Charms - Lucky Charms\",\"quantity\":\"6\",\"unit\":\"boite\",\"unit_price\":\"22.36\",\"line_total\":\"134.16\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Noxidrim 5-HTP - 30 Gélules Végétales - Solgar\",\"quantity\":\"96\",\"unit\":\"unite\",\"unit_price\":\"2.91\",\"line_total\":\"279.36\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"100% pure juice\",\"quantity\":\"48\",\"unit\":\"unite\",\"unit_price\":\"25.95\",\"line_total\":\"1245.60\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"15.53\",\"line_total\":\"745.44\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 845,
+  "completion_tokens": 253
+ }
+}

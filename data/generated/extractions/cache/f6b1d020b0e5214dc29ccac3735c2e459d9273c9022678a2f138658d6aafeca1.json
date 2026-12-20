@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS                                                                                         N° de devis : Q-2026-0132\n                                                                                                         Date : 2026-10-13\n\nNorthgate Provisions Ltd                                                Client :\n1 rue de l'Exemple, 00000 Villefictive                                  Client fictif SARL\nSIRET : 000 000 000 00000\n\n\n\n  N°      Réf.                    Désignation                                   Qté      Unité        PU HT        Montant HT\n    1                             Coconut Jam                                     6      colis         20.61            123.66\n    2                             Wrap poulet piri-piri                          48      sachet         5.86            281.28\n    3                             Brioches Au Haricots Rouge                     96      boite          7.51            720.96\n                                  Congelees\n    4                             Cheese & Multiseed Crackers -                  24      colis         17.03            408.72\n                                  M&S\n    5                             Shortbread cookies (Lorna Doone,               24      sachet        12.95            310.80\n                                  LornaDoone Shortbread Cookies)\n\n                                                                                            Total HT (EUR)            1845.42",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0132\",\"date\":\"2026-10-13\",\"supplier\":\"Northgate Provisions Ltd\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Coconut Jam\",\"quantity\":\"6\",\"unit\":\"colis\",\"unit_price\":\"20.61\",\"line_total\":\"123.66\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"Wrap poulet piri-piri\",\"quantity\":\"48\",\"unit\":\"sachet\",\"unit_price\":\"5.86\",\"line_total\":\"281.28\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Brioches Au Haricots Rouge Congelees\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"7.51\",\"line_total\":\"720.96\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Cheese & Multiseed Crackers - M&S\",\"quantity\":\"24\",\"unit\":\"colis\",\"unit_price\":\"17.03\",\"line_total\":\"408.72\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"Shortbread cookies (Lorna Doone, LornaDoone Shortbread Cookies)\",\"quantity\":\"24\",\"unit\":\"sachet\",\"unit_price\":\"12.95\",\"line_total\":\"310.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 864,
+  "completion_tokens": 247
+ }
+}

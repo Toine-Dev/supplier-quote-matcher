@@ -1,0 +1,14 @@
+{
+ "model": "gpt-4.1-mini",
+ "prompt_version": "1",
+ "prompt_fingerprint": "54645773f9bcbe77f0d2e14b436d98522fb4708946a9f7f79038b751e8271609",
+ "input_text": "DEVIS\nN° de devis : Q-2026-0119\n Date : 2026-09-29\nDelmare Trading SARL\n1 rue de l'Exemple, 00000 Villefictive\nSIRET : 000 000 000 00000\nClient :\nClient fictif SARL\nN°\nRéf.\nDésignation\nQté\nUnité\nPU HT\nMontant HT\n1\nPringles Pringles Cheddar Cheese\nflavored\n36\ncolis\n2.52\n90.72\n2\nHONEY MUSTARD POTATO CRISPS\n96\ncolis\n7.25\n696.00\n3\nTropical Gold Premium Pineapple\n36\nsachet\n25.03\n901.08\n4\nSuper nut fruit & seed flapjack\n(Marks & Spencer)\n36\nunite\n1.26\n45.36\n5\nCOCK BRAND FRUIT JUICE\n96\nboite\n3.54\n339.84\n6\nBoyer Peanutbutter Cup (Boyer)\n24\nunite\n13.95\n334.80\nTotal HT (EUR)\n2407.80\n",
+ "response_model": "gpt-4.1-mini-2025-04-14",
+ "content": "{\"quote_number\":\"Q-2026-0119\",\"date\":\"2026-09-29\",\"supplier\":\"Delmare Trading SARL\",\"lines\":[{\"line_no\":\"1\",\"ref\":\"\",\"designation\":\"Pringles Pringles Cheddar Cheese flavored\",\"quantity\":\"36\",\"unit\":\"colis\",\"unit_price\":\"2.52\",\"line_total\":\"90.72\"},{\"line_no\":\"2\",\"ref\":\"\",\"designation\":\"HONEY MUSTARD POTATO CRISPS\",\"quantity\":\"96\",\"unit\":\"colis\",\"unit_price\":\"7.25\",\"line_total\":\"696.00\"},{\"line_no\":\"3\",\"ref\":\"\",\"designation\":\"Tropical Gold Premium Pineapple\",\"quantity\":\"36\",\"unit\":\"sachet\",\"unit_price\":\"25.03\",\"line_total\":\"901.08\"},{\"line_no\":\"4\",\"ref\":\"\",\"designation\":\"Super nut fruit & seed flapjack (Marks & Spencer)\",\"quantity\":\"36\",\"unit\":\"unite\",\"unit_price\":\"1.26\",\"line_total\":\"45.36\"},{\"line_no\":\"5\",\"ref\":\"\",\"designation\":\"COCK BRAND FRUIT JUICE\",\"quantity\":\"96\",\"unit\":\"boite\",\"unit_price\":\"3.54\",\"line_total\":\"339.84\"},{\"line_no\":\"6\",\"ref\":\"\",\"designation\":\"Boyer Peanutbutter Cup (Boyer)\",\"quantity\":\"24\",\"unit\":\"unite\",\"unit_price\":\"13.95\",\"line_total\":\"334.80\"}]}",
+ "refusal": null,
+ "finish_reason": "stop",
+ "usage": {
+  "prompt_tokens": 851,
+  "completion_tokens": 283
+ }
+}
