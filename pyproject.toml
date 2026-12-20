@@ -3,6 +3,8 @@ name = "supplier-quote-matcher"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Antoine Scarcella", email = "81959022+Toine-Dev@users.noreply.github.com" }
 ]
