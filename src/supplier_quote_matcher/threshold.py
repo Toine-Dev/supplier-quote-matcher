@@ -1,4 +1,10 @@
-"""Can a similarity score decide when to trust a match?
+"""Historical: superseded by `match` (decision 016), which sets and applies the
+operating point. Kept as the record of the first measurement. Running it needs
+data/generated/eval_results.parquet, written by an earlier `evaluate` run against the
+author's database; that file is not published, so this module cannot run from a
+fresh clone.
+
+Can a similarity score decide when to trust a match?
 
 This is the measurement that determines whether the confidence gate in
 milestone 4 is buildable at all. If the scores of correct matches separate
