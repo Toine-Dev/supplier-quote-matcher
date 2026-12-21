@@ -1113,3 +1113,12 @@ bit-identical, so the exact operating-point check in `match` would stop it.
 Limitations, accepted:
 - **The gate figures cannot be reproduced from a fresh clone** without the author's
   database. They can be checked against the committed `data/generated/gate/` files.
+
+Checks:
+- **2026-12-20, at `3cf9df5`:** a fresh clone passed 134 of 134 tests, and the generated
+  data and extractions rebuilt byte-identical, at $0, without a `.env`.
+- **2026-12-21, at `35a7c5e`:** the README's "Running it" on a fresh clone, steps 1–5 as
+  written: 138 of 138 tests, rebuild byte-identical, catalogue embedding $0.0023 (33
+  requests), and the same decisions as `decisions.jsonl` for Q-2026-0001 (5 of 5; every
+  vector line at least 0.17 below the threshold). A first attempt at `26c8645` stopped at
+  the Docker build on an unrelated bug (LICENSE not copied), fixed in 35a7c5e.
