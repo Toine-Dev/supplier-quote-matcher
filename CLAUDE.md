@@ -153,8 +153,8 @@ Each of these comes from a real bug that produced a plausible wrong number, not 
 
 In progress: README and case study (FastAPI + Docker and the n8n workflows are done).
 
-Deliberately out of scope: LangGraph (declared in pyproject.toml for the dropped
-milestone 5; don't import it), brand aliasing (decision 008), cross-language
+Deliberately out of scope: LangGraph (dropped milestone 5; langchain still
+installs it as a dependency; don't import it), brand aliasing (decision 008), cross-language
 retrieval, an ANN index, OCR for scanned PDFs. Don't build these. If one starts to look
 necessary, say so and suggest adding it to `notes/parking-lot.md`.
 

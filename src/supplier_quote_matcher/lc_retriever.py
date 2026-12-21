@@ -1,8 +1,8 @@
 # src/supplier_quote_matcher/lc_retriever.py
 """A LangChain retriever over the hand-written SQL path.
 
-Keeps the schema, the query and the exhaustive search; gains the Runnable
-interface that LangGraph nodes and agents consume. The framework's value here
+Keeps the schema, the query and the exhaustive search; gains LangChain's
+Runnable interface (invoke, batch). The framework's value here
 is the interface, not the retrieval -- so take the interface and nothing else.
 """
 
