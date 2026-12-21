@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from supplier-quote-matcher!")
+"""Match supplier quote lines to a product catalogue; see the README."""
