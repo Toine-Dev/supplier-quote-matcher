@@ -234,13 +234,18 @@ What a fresh clone can do:
 | Run the n8n workflows | the above, your own Google account | as above |
 | Recompute the gate figures | the author's database | not possible; see step 6 |
 
-On 2026-12-20, a fresh clone at commit `3cf9df5` passed all 134 tests, and the rebuild
-below gave files byte-identical to the author's, without a `.env`.
+On 2026-12-21, a fresh clone at commit `35a7c5e` ran steps 1–5 as written, and step 7's
+n8n page opened: 138 tests passed, the rebuild was byte-identical to the author's files,
+embedding the catalogue cost $0.0023, and the API made the same decisions as the
+committed run for Q-2026-0001 (5 of 5).
 
 **Before you start**, install [uv](https://docs.astral.sh/uv/), Docker with the Compose
-plugin, and `openssl`. Then create `.env` and fill in **every** value:
+plugin, and `openssl`. Then clone the repository and run every command below from its
+folder. Create `.env` and fill in **every** value:
 
 ```bash
+git clone https://github.com/Toine-Dev/supplier-quote-matcher.git
+cd supplier-quote-matcher
 cp .env.example .env && chmod 600 .env
 openssl rand -hex 32   # N8N_ENCRYPTION_KEY: generate it first, and keep it
 openssl rand -hex 24   # POSTGRES_PASSWORD
