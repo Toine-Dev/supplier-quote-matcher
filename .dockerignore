@@ -1,5 +1,5 @@
 # Build context for the API image: only pyproject.toml, uv.lock, README.md,
-# src/ and eval/ are copied, but the context itself must not carry secrets or data.
+# LICENSE, src/ and eval/ are copied, but the context itself must not carry secrets or data.
 
 # Secrets
 .env*

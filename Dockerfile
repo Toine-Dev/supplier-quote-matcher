@@ -25,8 +25,9 @@ COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-install-project
 
-# Then the project itself (uv_build needs README.md, named in pyproject.toml).
-COPY README.md ./
+# Then the project itself (uv_build needs README.md and LICENSE, named in
+# pyproject.toml; tests/test_dockerfile.py checks this).
+COPY README.md LICENSE ./
 COPY src/ src/
 COPY eval/ eval/
 RUN --mount=type=cache,target=/root/.cache/uv \

@@ -58,6 +58,9 @@ image, run in compose next to Postgres and n8n (decision 019), and the n8n workf
   it writes stay yours. Another host uid needs `docker compose build --build-arg UID=…`.
 - The project is installed editable at `/app` in the image. Keep it that way: `match`,
   `db` and `generate` find `eval/` and `data/` via `Path(__file__).parents[2]`.
+- Every file `pyproject.toml` names (`readme`, `license-files`) must be copied in the
+  Dockerfile: a build on the host can't catch it (e4f0f66 broke the image build; found
+  by the README test on 2026-12-21). `tests/test_dockerfile.py` checks it.
 - `db.connect` has a 5 s connect timeout (`db.CONNECT_TIMEOUT_S`), so `/health` and the
   container health check fail fast instead of hanging.
 - The n8n workflows live in `n8n/workflows/` (one JSON file per workflow);
